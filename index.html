@@ -5,11 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b2c">
-<meta name="description" content="INSIGHT 保障研究所，透過互動測驗、情境模擬與保障分析，幫助你理解自己的風險與保障。">
+<meta name="description" content="INSIGHT 保障研究所，認識風險、理解保障、整理保單。">
 <title>INSIGHT｜保障研究所</title>
 
 <style>
-:root {
+:root{
   --navy:#101b2c;
   --navy2:#17263b;
   --navy3:#203a57;
@@ -20,39 +20,30 @@
   --paper:#f5f7fa;
   --line:#e6eaf0;
   --white:#fff;
+  --green:#4d9b7a;
+  --orange:#c28b48;
+  --red:#bd6868;
 }
-
-* { box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
-
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
   font-family:Arial,"Noto Sans TC",sans-serif;
 }
-
-a {
-  text-decoration:none;
-  color:inherit;
-}
-
-button {
-  font:inherit;
-  cursor:pointer;
-}
-
-button:focus-visible,
-a:focus-visible,
-.assessment-card:focus-visible {
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
   outline:3px solid var(--blue);
-  outline-offset:4px;
+  outline-offset:3px;
 }
+.hidden{display:none!important}
 
-/* NAVIGATION */
-.nav {
-  height:76px;
+/* NAV */
+.nav{
+  min-height:76px;
   background:var(--navy);
   color:white;
   display:flex;
@@ -62,362 +53,178 @@ a:focus-visible,
   border-bottom:1px solid #ffffff17;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
 }
-
-.logo {
+.logo{
   font-size:20px;
   font-weight:800;
   letter-spacing:3px;
 }
-
-.logo small {
+.logo small{
   display:block;
   font-size:9px;
   letter-spacing:4px;
   color:#9cb5d0;
   margin-top:4px;
 }
-
-.navlinks {
-  display:flex;
-  gap:28px;
-  font-size:12px;
-  color:#c5cfda;
-}
-
-.navlinks a:hover {
-  color:var(--blue);
-}
-
-.navbtn {
+.navlinks{display:flex;gap:25px;font-size:12px;color:#c5cfda}
+.navlinks a:hover{color:var(--blue)}
+.navbtn{
   border:1px solid #8ba9c8;
   border-radius:4px;
   padding:11px 17px;
   color:white;
   font-size:12px;
-}
-
-.navbtn:hover {
-  background:#ffffff12;
+  background:transparent;
 }
 
 /* HERO */
-.hero {
+.hero{
   background:var(--navy);
   color:white;
-  padding:105px 24px 90px;
+  padding:100px 24px 85px;
   position:relative;
   overflow:hidden;
 }
-
-.hero:before {
+.hero:before{
   content:"";
   position:absolute;
-  width:600px;
-  height:600px;
+  width:600px;height:600px;
   border:1px solid #ffffff13;
   border-radius:50%;
-  right:-120px;
-  top:-270px;
+  right:-120px;top:-270px;
   box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05;
 }
-
-.hero:after {
-  content:"";
-  position:absolute;
-  width:350px;
-  height:350px;
-  border-radius:50%;
-  background:#3779b51a;
-  filter:blur(80px);
-  right:12%;
-  bottom:-200px;
-}
-
-.hero-inner {
+.hero-inner{
   max-width:1160px;
   margin:auto;
   position:relative;
   z-index:1;
 }
-
-.eyebrow {
-  font-size:11px;
-  letter-spacing:4px;
-  color:var(--blue);
-  font-weight:bold;
-}
-
-.hero h1 {
-  font-size:clamp(38px,6vw,68px);
-  line-height:1.35;
-  letter-spacing:1px;
-  margin:26px 0 20px;
-  font-weight:700;
-}
-
-.hero h1 span {
-  color:var(--blue);
-}
-
-.hero p {
-  color:#b4c0ce;
-  line-height:2;
-  font-size:15px;
-  max-width:570px;
-}
-
-.hero-actions {
-  display:flex;
-  gap:13px;
-  margin-top:38px;
-  flex-wrap:wrap;
-}
-
-.outline {
-  display:inline-block;
-  background:transparent;
-  border:1px solid #667b92;
-  color:white;
-  padding:15px 23px;
-  border-radius:4px;
-  transition:.2s;
-}
-
-.outline:hover {
-  background:#ffffff12;
-  border-color:var(--blue);
-  transform:translateY(-2px);
-}
-
-.hero-note {
-  font-size:11px!important;
-  color:#8295aa!important;
-  margin-top:30px;
-}
-
-.hero-stats {
-  display:flex;
-  gap:60px;
-  margin-top:65px;
-  border-top:1px solid #ffffff22;
-  padding-top:27px;
-}
-
-.stat strong {
-  display:block;
-  font-size:21px;
-  color:white;
-  margin-bottom:7px;
-}
-
-.stat span {
-  font-size:11px;
-  color:#9aabbd;
-}
-
-/* GENERAL SECTIONS */
-.section {
-  max-width:1160px;
-  margin:auto;
-  padding:85px 24px;
-}
-
-.section-head {
-  margin-bottom:35px;
-}
-
-.kicker {
+.eyebrow,.kicker{
   font-size:10px;
   letter-spacing:3px;
   color:#5687b7;
   font-weight:bold;
 }
-
-.section h2 {
-  font-size:31px;
-  margin:13px 0;
-  font-weight:700;
+.hero .eyebrow{color:var(--blue)}
+.hero h1{
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.35;
+  margin:26px 0 20px;
 }
-
-.desc {
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.9;
+.hero h1 span{color:var(--blue)}
+.hero p{
+  color:#b4c0ce;
+  line-height:2;
+  font-size:15px;
+  max-width:570px;
 }
-
-/* FEATURE CARDS */
-.modules {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-
-.module {
-  display:block;
-  background:white;
-  border:1px solid var(--line);
-  padding:28px 25px;
-  min-height:215px;
-  transition:.25s;
-  position:relative;
-}
-
-.module:hover {
-  transform:translateY(-5px);
-  border-color:#9ab9d7;
-  box-shadow:0 12px 30px #17263b0d;
-}
-
-.module-no {
-  font-size:11px;
-  color:#7c9dbd;
-  letter-spacing:2px;
-}
-
-.module h3 {
-  font-size:18px;
-  margin:22px 0 11px;
-}
-
-.module p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.9;
-  margin:0;
-}
-
-.module-tag {
+.hero-actions{margin-top:35px}
+.outline{
   display:inline-block;
-  margin-top:19px;
-  font-size:10px;
-  color:#527fa9;
-  letter-spacing:.5px;
+  border:1px solid #8299b2;
+  color:white;
+  padding:15px 23px;
+  border-radius:4px;
+  transition:.2s;
 }
-
-.module-arrow {
-  position:absolute;
-  right:23px;
-  bottom:23px;
-  color:#7c9dbd;
-  font-size:18px;
+.outline:hover{background:#ffffff12;transform:translateY(-2px)}
+.hero-note{
+  font-size:10px!important;
+  color:#8295aa!important;
+  margin-top:30px;
 }
-
-/* ASSESSMENT */
-.assessment {
-  background:#fff;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+.hero-stats{
+  display:flex;
+  gap:55px;
+  margin-top:60px;
+  border-top:1px solid #ffffff22;
+  padding-top:25px;
 }
+.stat strong{display:block;font-size:20px;margin-bottom:7px}
+.stat span{font-size:11px;color:#9aabbd}
 
-.assessment-inner {
+/* GENERAL */
+.section{
   max-width:1160px;
   margin:auto;
   padding:80px 24px;
 }
+.section-head{margin-bottom:32px}
+.section h2{font-size:30px;margin:13px 0}
+.desc{font-size:13px;color:var(--muted);line-height:1.9}
 
-.assessment-grid {
+/* MODULES */
+.modules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.module{
+  display:block;
+  background:white;
+  border:1px solid var(--line);
+  padding:27px 24px;
+  min-height:210px;
+  transition:.2s;
+  position:relative;
+  cursor:pointer;
+}
+.module:hover{
+  transform:translateY(-4px);
+  border-color:#9ab9d7;
+  box-shadow:0 12px 30px #17263b0d;
+}
+.module-no{font-size:11px;color:#7c9dbd;letter-spacing:2px}
+.module h3{font-size:18px;margin:22px 0 10px}
+.module p{font-size:12px;color:var(--muted);line-height:1.9}
+.module-tag{font-size:10px;color:#527fa9;display:inline-block;margin-top:12px}
+.module-arrow{position:absolute;right:22px;bottom:20px;color:#7c9dbd}
+
+/* ASSESSMENT CHOICE */
+.assessment{
+  background:white;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.assessment-inner{
+  max-width:1160px;
+  margin:auto;
+  padding:75px 24px;
+}
+.assessment-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:20px;
 }
-
-.assessment-card {
-  display:block;
+.assessment-card{
   padding:32px;
   border:1px solid var(--line);
   background:#fafbfd;
-  transition:.2s;
   cursor:pointer;
-  user-select:none;
+  transition:.2s;
 }
-
-.assessment-card:hover {
+.assessment-card:hover{
   border-color:#9ab9d7;
   transform:translateY(-3px);
   box-shadow:0 12px 30px #17263b0d;
 }
-
-.assessment-card .number {
-  color:#7399bd;
-  font-size:11px;
-  letter-spacing:2px;
-}
-
-.assessment-card h3 {
-  font-size:21px;
-  margin:18px 0 12px;
-}
-
-.assessment-card p {
-  font-size:13px;
-  color:var(--muted);
-  line-height:2;
-}
-
-.assessment-link {
-  display:inline-block;
-  margin-top:12px;
-  color:#426f9c;
-  font-size:12px;
-  font-weight:bold;
-}
+.assessment-card .number{font-size:11px;color:#7399bd;letter-spacing:2px}
+.assessment-card h3{font-size:22px;margin:18px 0 12px}
+.assessment-card p{font-size:13px;color:var(--muted);line-height:2}
+.assessment-link{font-size:12px;color:#426f9c;font-weight:bold}
 
 /* PROCESS */
-.process {
-  background:#f0f3f7;
-}
-
-.steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
-}
-
-.step {
-  border-top:2px solid #9abbdc;
-  padding-top:20px;
-}
-
-.step-no {
-  font-size:12px;
-  color:#7199bf;
-  letter-spacing:2px;
-}
-
-.step h3 {
-  font-size:16px;
-  margin:14px 0 9px;
-}
-
-.step p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.9;
-}
-
-/* CTA */
-.cta {
-  background:var(--navy2);
-  color:white;
-  padding:75px 30px;
-  text-align:center;
-}
-
-.cta h2 {
-  font-size:30px;
-  margin:15px 0;
-}
-
-.cta p {
-  font-size:13px;
-  color:#aebdce;
-  line-height:2;
-}
+.process{background:#f0f3f7}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.step{border-top:2px solid #9abbdc;padding-top:20px}
+.step-no{font-size:12px;color:#7199bf;letter-spacing:2px}
+.step h3{font-size:16px}
+.step p{font-size:12px;color:var(--muted);line-height:1.9}
 
 /* FOOTER */
-.disclaimer {
+.disclaimer{
   max-width:1160px;
   margin:auto;
   padding:30px 24px;
@@ -425,8 +232,7 @@ a:focus-visible,
   font-size:10px;
   line-height:2;
 }
-
-footer {
+footer{
   background:var(--navy);
   color:#9eafc2;
   padding:35px 24px;
@@ -434,138 +240,241 @@ footer {
   font-size:10px;
   letter-spacing:1px;
 }
+.footer-brand{color:white;font-size:17px;font-weight:bold;letter-spacing:3px;margin-bottom:10px}
 
-.footer-brand {
-  color:white;
-  font-size:17px;
-  font-weight:bold;
-  letter-spacing:3px;
-  margin-bottom:10px;
-}
-
-/* POPUP */
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:30;
-  background:#071321b8;
-  padding:20px;
-  align-items:center;
-  justify-content:center;
-}
-
-.modal.show {
-  display:flex;
-}
-
-.modal-box {
-  width:100%;
-  max-width:430px;
-  background:white;
-  padding:35px;
-  border-radius:8px;
-  text-align:center;
-  box-shadow:0 20px 70px #0004;
-}
-
-.modal-box h3 {
-  margin:0 0 12px;
-  font-size:22px;
-}
-
-.modal-box p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
-}
-
-.modal-close {
-  margin-top:20px;
+/* BUTTONS */
+.btn{
   border:0;
   background:var(--navy);
   color:white;
-  padding:12px 25px;
+  padding:14px 23px;
   border-radius:4px;
+  font-size:13px;
+  transition:.2s;
 }
+.btn:hover{background:#284767}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-light{
+  background:white;
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+.btn-light:hover{background:#f1f5f9}
+.btn-blue{background:#8dbce7;color:#10243b}
+.btn-blue:hover{background:#b6d8f5}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+/* APP PAGES */
+.app-page{
+  min-height:calc(100vh - 76px);
+  background:#f5f7fa;
+  padding:45px 20px 80px;
+}
+.app-wrap{max-width:850px;margin:auto}
+.back-link{
+  border:0;
+  background:none;
+  color:#587b9d;
+  padding:0;
+  font-size:13px;
+  margin-bottom:25px;
+}
+.page-title{font-size:30px;margin:0 0 10px;color:var(--navy)}
+.page-subtitle{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 28px}
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  padding:30px;
+  border-radius:8px;
+  box-shadow:0 8px 25px #17263b08;
+}
+.progress-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#71849a;
+  margin-bottom:12px;
+}
+.progress{
+  height:6px;
+  background:#e9eef4;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:30px;
+}
+.progress-bar{
+  height:100%;
+  background:#78a9d8;
+  width:0;
+  transition:width .25s;
+}
+.question-category{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#5e8bb7;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+.question-title{
+  font-size:23px;
+  line-height:1.55;
+  margin:0 0 10px;
+}
+.question-help{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--muted);
+  margin:0 0 24px;
+}
+.answer-list{display:grid;gap:10px}
+.answer-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  background:#fafbfd;
+  border:1px solid var(--line);
+  border-radius:5px;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1.6;
+  transition:.15s;
+}
+.answer-option:hover{border-color:#8eb4d9;background:#f4f8fc}
+.answer-option.selected{
+  border-color:#6799c7;
+  background:#eef6fd;
+}
+.answer-option input{accent-color:#477cae;width:17px;height:17px}
+.field{
+  width:100%;
+  border:1px solid #dce3eb;
+  border-radius:5px;
+  padding:14px;
+  background:white;
+  color:var(--ink);
+  margin-top:8px;
+}
+.field-label{
+  display:block;
+  font-size:12px;
+  color:#64768a;
+  margin:15px 0 5px;
+}
+.field-hint{font-size:11px;color:#96a0ac;line-height:1.7;margin-top:6px}
+.question-nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:28px;
+}
+.small-note{
+  font-size:11px;
+  color:#8995a2;
+  line-height:1.8;
+  margin-top:20px;
+}
+.tag{
+  display:inline-block;
+  padding:6px 10px;
+  background:#edf4fa;
+  color:#557fa5;
+  border-radius:3px;
+  font-size:11px;
+  margin:3px 4px 3px 0;
+}
+
+/* RESULTS */
+.result-header{
+  background:var(--navy);
+  color:white;
+  padding:35px;
+  border-radius:8px 8px 0 0;
+}
+.result-header h2{font-size:28px;margin:12px 0}
+.result-header p{font-size:13px;line-height:1.9;color:#b8c6d4}
+.result-body{
+  background:white;
+  border:1px solid var(--line);
+  border-top:0;
+  padding:30px;
+  border-radius:0 0 8px 8px;
+}
+.result-section{margin-bottom:35px}
+.result-section h3{font-size:18px;margin:0 0 14px}
+.result-section p{font-size:13px;line-height:1.9;color:#667789}
+.result-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.result-item{
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:5px;
+  background:#fbfcfd;
+}
+.result-item strong{display:block;font-size:13px;margin-bottom:7px}
+.result-item span{font-size:12px;color:#778697;line-height:1.7}
+.radar-wrap{
+  max-width:520px;
+  margin:10px auto;
+}
+.radar-wrap svg{width:100%;height:auto;overflow:visible}
+.legend{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:#7b8998;
+}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;background:#6d9dca;display:inline-block}
+.report-list{padding-left:20px;color:#667789;font-size:13px;line-height:2}
+.notice{
+  background:#f4f7fa;
+  border-left:3px solid #8eb4d9;
+  padding:15px 17px;
+  font-size:12px;
+  line-height:1.9;
+  color:#68798b;
+  margin:18px 0;
+}
+.status{
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:3px;
+  display:inline-block;
+}
+.status-good{background:#eaf5ef;color:#438363}
+.status-warn{background:#fff4e7;color:#a5783c}
+.status-unknown{background:#edf1f5;color:#788696}
 
 /* MOBILE */
-@media(max-width:700px) {
-  .nav {
-    height:66px;
-    padding:0 20px;
-  }
-
-  .navlinks {
-    display:none;
-  }
-
-  .hero {
-    padding:75px 22px;
-  }
-
-  .hero-stats {
-    gap:22px;
-    flex-wrap:wrap;
-  }
-
-  .stat strong {
-    font-size:18px;
-  }
-
-  .section {
-    padding:65px 20px;
-  }
-
-  .modules {
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-  }
-
-  .module {
-    padding:19px 15px;
-    min-height:205px;
-  }
-
-  .module h3 {
-    font-size:15px;
-  }
-
-  .module-arrow {
-    right:15px;
-    bottom:15px;
-  }
-
-  .assessment-inner {
-    padding:65px 20px;
-  }
-
-  .assessment-grid {
-    grid-template-columns:1fr;
-  }
-
-  .steps {
-    grid-template-columns:1fr;
-    gap:25px;
-  }
-
-  .cta {
-    padding:60px 20px;
-  }
+@media(max-width:700px){
+  .nav{height:66px;padding:0 18px}
+  .navlinks{display:none}
+  .hero{padding:70px 22px}
+  .hero-stats{gap:20px;flex-wrap:wrap}
+  .stat strong{font-size:17px}
+  .section{padding:60px 20px}
+  .modules{grid-template-columns:1fr 1fr;gap:10px}
+  .module{padding:18px 14px;min-height:210px}
+  .module h3{font-size:15px}
+  .assessment-inner{padding:60px 20px}
+  .assessment-grid,.steps{grid-template-columns:1fr}
+  .app-page{padding:30px 14px 60px}
+  .panel{padding:22px 17px}
+  .question-title{font-size:20px}
+  .result-header,.result-body{padding:23px 18px}
+  .result-grid{grid-template-columns:1fr}
+  .page-title{font-size:25px}
 }
-
-@media(max-width:400px) {
-  .modules {
-    grid-template-columns:1fr;
-  }
-
-  .hero h1 {
-    font-size:36px;
-  }
-
-  .hero-stats {
-    gap:18px;
-  }
+@media(max-width:400px){
+  .modules{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
 }
 </style>
 </head>
@@ -573,237 +482,179 @@ footer {
 <body>
 
 <header class="nav">
-  <a class="logo" href="#home">
+  <a class="logo" href="#home" onclick="goHome(event)">
     INSIGHT
     <small>YOUR PERSONAL PROTECTION LAB</small>
   </a>
-
   <nav class="navlinks">
-    <a href="#modules">六大功能</a>
-    <a href="#assessment">保障評估</a>
-    <a href="#process">使用流程</a>
+    <a href="#modules" onclick="goHome(event,'modules')">六大功能</a>
+    <a href="#assessment" onclick="goHome(event,'assessment')">保障評估</a>
+    <a href="#process" onclick="goHome(event,'process')">使用流程</a>
   </nav>
-
-  <a class="navbtn" href="#assessment">開始探索 ↗</a>
+  <button class="navbtn" onclick="goHome(event,'assessment')">開始探索 ↗</button>
 </header>
 
-<main>
+<main id="homePage">
 
 <section class="hero" id="home">
   <div class="hero-inner">
-
     <div class="eyebrow">YOUR PERSONAL PROTECTION LAB</div>
-
-    <h1>
-      看見風險，<br>
-      <span>理解自己的保障。</span>
-    </h1>
-
+    <h1>看見風險，<br><span>理解自己的保障。</span></h1>
     <p>
       保險不只是購買商品，而是對未來風險的管理。
       從生活情境、保障評估到保單整理，
       一步步認識自己真正需要了解的保障。
     </p>
-
     <div class="hero-actions">
-      <a href="#modules" class="outline">
-        選擇你的探索方向　↓
-      </a>
+      <a href="#modules" class="outline">選擇你的探索方向　↓</a>
     </div>
-
-    <p class="hero-note">
-      INSURANCE EDUCATION · RISK AWARENESS · PERSONAL INSIGHT
-    </p>
-
+    <p class="hero-note">INSURANCE EDUCATION · RISK AWARENESS · PERSONAL INSIGHT</p>
     <div class="hero-stats">
-      <div class="stat">
-        <strong>06 MODULES</strong>
-        <span>六大平台功能</span>
-      </div>
-
-      <div class="stat">
-        <strong>PERSONAL</strong>
-        <span>個人化保障探索</span>
-      </div>
-
-      <div class="stat">
-        <strong>DATA FIRST</strong>
-        <span>以實際資料為分析基礎</span>
-      </div>
+      <div class="stat"><strong>06 MODULES</strong><span>六大平台功能</span></div>
+      <div class="stat"><strong>PERSONAL</strong><span>個人化保障探索</span></div>
+      <div class="stat"><strong>DATA FIRST</strong><span>以實際資料為分析基礎</span></div>
     </div>
-
   </div>
 </section>
 
 <section class="section" id="modules">
-
   <div class="section-head">
     <div class="kicker">INSIGHT PLATFORM</div>
     <h2>探索你的個人保障世界</h2>
-    <p class="desc">
-      從認識自己開始，透過互動、分析與整理，
-      建立更完整的風險管理觀念。
-    </p>
+    <p class="desc">從認識自己開始，透過互動、分析與整理，建立更完整的風險管理觀念。</p>
   </div>
 
   <div class="modules">
-
-    <a class="module" href="#assessment">
+    <a class="module" href="#assessment" onclick="goHome(event,'assessment')">
       <div class="module-no">01 / ASSESSMENT</div>
       <h3>保障評估</h3>
-      <p>無論你是第一次認識保險，或已經擁有多張保單，都能找到適合自己的評估方式。</p>
-      <span class="module-tag">探索版 · 專業分析版</span>
-      <span class="module-arrow">↗</span>
+      <p>認識自己的風險與保障，從生活情境或實際保單資料開始。</p>
+      <span class="module-tag">探索版 · 專業分析版</span><span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#personality" onclick="showFeature(event,'保障人格','透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。')">
+    <a class="module" href="#" onclick="showComing(event,'保障人格','透過趣味心理測驗，了解自己的風險態度與決策傾向。')">
       <div class="module-no">02 / PERSONALITY</div>
       <h3>保障人格</h3>
-      <p>透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。</p>
-      <span class="module-tag">PERSONALITY TEST</span>
-      <span class="module-arrow">↗</span>
+      <p>了解自己的風險態度、保障觀念與決策傾向。</p>
+      <span class="module-tag">PERSONALITY TEST</span><span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#simulation" onclick="showFeature(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件，體驗不同選擇可能帶來的影響。')">
+    <a class="module" href="#" onclick="showComing(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件。')">
       <div class="module-no">03 / SIMULATION</div>
       <h3>情境模擬</h3>
-      <p>模擬疾病、意外及收入中斷等生活事件，看看不同選擇可能帶來什麼影響。</p>
-      <span class="module-tag">RISK SIMULATION</span>
-      <span class="module-arrow">↗</span>
+      <p>體驗不同生活風險可能帶來的經濟影響。</p>
+      <span class="module-tag">RISK SIMULATION</span><span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#analytics" onclick="showFeature(event,'風險分析','透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。')">
+    <a class="module" href="#" onclick="showComing(event,'風險分析','整合保障資料與財務資訊，探索值得進一步確認的風險。')">
       <div class="module-no">04 / ANALYTICS</div>
       <h3>風險分析</h3>
-      <p>透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。</p>
-      <span class="module-tag">RADAR · FINANCIAL ANALYSIS</span>
-      <span class="module-arrow">↗</span>
+      <p>透過保障雷達圖與財務試算，整理風險資訊。</p>
+      <span class="module-tag">RADAR · FINANCIAL ANALYSIS</span><span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#ai" onclick="showFeature(event,'AI 保單研究室','將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。')">
+    <a class="module" href="#" onclick="showComing(event,'AI 保單研究室','協助將複雜保單條款轉換成容易理解的文字。')">
       <div class="module-no">05 / AI RESEARCH</div>
       <h3>AI 保單研究室</h3>
-      <p>將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。</p>
-      <span class="module-tag">AI POLICY TRANSLATOR</span>
-      <span class="module-arrow">↗</span>
+      <p>將複雜的保單條款轉換成容易理解的文字。</p>
+      <span class="module-tag">AI POLICY TRANSLATOR</span><span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#management" onclick="showFeature(event,'我的保障','整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。')">
+    <a class="module" href="#" onclick="showComing(event,'我的保障','整理自己與父母的保單，建立保障清單。')">
       <div class="module-no">06 / MY PROTECTION</div>
       <h3>我的保障</h3>
-      <p>整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。</p>
-      <span class="module-tag">POLICY MANAGEMENT</span>
-      <span class="module-arrow">↗</span>
+      <p>整理保單、建立保障清單，追蹤每年的變化。</p>
+      <span class="module-tag">POLICY MANAGEMENT</span><span class="module-arrow">↗</span>
     </a>
-
   </div>
 </section>
 
 <section class="assessment" id="assessment">
-
   <div class="assessment-inner">
-
     <div class="section-head">
       <div class="kicker">START YOUR ASSESSMENT</div>
       <h2>選擇適合你的評估方式</h2>
-      <p class="desc">
-        不需要先懂保險，也不需要一次準備好所有保單。
-        從你目前知道的事情開始即可。
-      </p>
+      <p class="desc">不需要先懂保險，也不需要一次準備好所有保單。從你目前知道的事情開始即可。</p>
     </div>
 
     <div class="assessment-grid">
-
-      <div class="assessment-card"
-           role="button"
-           tabindex="0"
-           onclick="showFeature(event,'探索版評估','探索版問卷正在規劃中，之後會以生活情境帶你認識保障。')"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showFeature(event,'探索版評估','探索版問卷正在規劃中，之後會以生活情境帶你認識保障。')}">
-
+      <div class="assessment-card" onclick="startAssessment('explore')">
         <div class="number">PATH 01 / EXPLORATION</div>
         <h3>探索版評估</h3>
-
-        <p>
-          適合不熟悉保險、從未整理過保單，
-          或不知道父母幫自己買了什麼的人。
-          透過生活情境與簡單問題，認識自己的風險。
-        </p>
-
-        <span class="assessment-link">進入探索版　→</span>
+        <p>適合不熟悉保險、從未整理過保單，或不知道父母幫自己買了什麼的人。透過生活情境與簡單問題，認識自己的風險。</p>
+        <span class="assessment-link">開始探索版　→</span>
       </div>
 
-      <div class="assessment-card"
-           role="button"
-           tabindex="0"
-           onclick="showFeature(event,'專業分析版','專業分析版問卷正在規劃中，之後可依照實際保單資料進行分析。')"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showFeature(event,'專業分析版','專業分析版問卷正在規劃中，之後可依照實際保單資料進行分析。')}">
-
+      <div class="assessment-card" onclick="startAssessment('advanced')">
         <div class="number">PATH 02 / ADVANCED</div>
         <h3>專業分析版</h3>
-
-        <p>
-          適合已經了解保單內容的人。
-          可以依照險種、保額、保障期間、續保條件
-          與相關條款進行更深入的整理。
-        </p>
-
-        <span class="assessment-link">進入專業分析　→</span>
+        <p>適合已經了解保單內容的人。依照六大保障類別、保額及條款資訊，整理目前已知與待確認的資料。</p>
+        <span class="assessment-link">開始專業分析　→</span>
       </div>
-
     </div>
   </div>
 </section>
 
 <section class="process" id="process">
-
   <div class="section">
-
     <div class="section-head">
       <div class="kicker">HOW IT WORKS</div>
       <h2>從認識自己開始，建立保障觀念</h2>
-      <p class="desc">
-        讓複雜的保障資訊，變成容易理解的生活知識。
-      </p>
+      <p class="desc">讓複雜的保障資訊，變成容易理解的生活知識。</p>
     </div>
-
     <div class="steps">
-
-      <article class="step">
-        <div class="step-no">STEP 01</div>
-        <h3>認識自己的風險</h3>
-        <p>透過問卷或情境遊戲，了解自己的生活條件、家庭責任與風險意識。</p>
-      </article>
-
-      <article class="step">
-        <div class="step-no">STEP 02</div>
-        <h3>整理保障資訊</h3>
-        <p>依照目前知道的資料，整理保障內容、未知項目及需要進一步確認的地方。</p>
-      </article>
-
-      <article class="step">
-        <div class="step-no">STEP 03</div>
-        <h3>理解分析結果</h3>
-        <p>透過視覺化報告，認識保障狀態與值得進一步了解的風險。</p>
-      </article>
-
+      <article class="step"><div class="step-no">STEP 01</div><h3>認識自己的風險</h3><p>透過問卷或情境遊戲，了解生活條件、家庭責任與風險意識。</p></article>
+      <article class="step"><div class="step-no">STEP 02</div><h3>整理保障資訊</h3><p>依照目前知道的資料，整理保障內容、未知項目及待確認事項。</p></article>
+      <article class="step"><div class="step-no">STEP 03</div><h3>理解分析結果</h3><p>透過視覺化報告，認識保障狀態與值得進一步了解的風險。</p></article>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="eyebrow">YOUR PROTECTION JOURNEY</div>
-  <h2>保障的第一步，是了解自己。</h2>
-  <p>不需要一次弄懂所有保險，從一個問題開始就好。</p>
-</section>
-
 </main>
 
+<!-- ASSESSMENT QUESTIONNAIRE -->
+<section class="app-page hidden" id="questionPage">
+  <div class="app-wrap">
+    <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
+    <div class="kicker" id="pathKicker">INSIGHT ASSESSMENT</div>
+    <h1 class="page-title" id="pathTitle">保障評估</h1>
+    <p class="page-subtitle" id="pathIntro"></p>
+
+    <div class="panel">
+      <div class="progress-top">
+        <span id="progressLabel">第 1 題</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div id="questionArea"></div>
+
+      <div class="question-nav">
+        <button class="btn btn-light" id="prevBtn" onclick="previousQuestion()">← 上一題</button>
+        <button class="btn btn-blue" id="nextBtn" onclick="nextQuestion()">下一題 →</button>
+      </div>
+      <div class="small-note">你的回答只會暫存在目前使用的瀏覽器中。你可以選擇「不清楚」，不需要猜測答案。</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="app-page hidden" id="resultPage">
+  <div class="app-wrap">
+    <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
+    <div id="resultContent"></div>
+    <div class="btn-row">
+      <button class="btn btn-blue" onclick="window.print()">列印／另存 PDF</button>
+      <button class="btn btn-light" onclick="downloadReport()">下載文字報告</button>
+      <button class="btn btn-light" onclick="restartAssessment()">重新評估</button>
+      <button class="btn" onclick="goHome()">回到首頁</button>
+    </div>
+    <p class="small-note">報告為自我檢視與教育用途，不代表保單理賠認定、保障充足性或個別投保建議。</p>
+  </div>
+</section>
+
 <div class="disclaimer">
-  重要聲明：INSIGHT 為保險教育與保障資訊整理平台。
-  本網站提供之資訊僅供一般教育及自我檢視參考，
-  不構成個別保險建議、商品推薦或投保邀約。
-  實際保障內容應以保單條款、契約及保險公司正式文件為準。
-  請勿在公開網站輸入身分證字號、完整保單號碼或其他敏感個人資料。
+  重要聲明：INSIGHT 為保險教育與保障資訊整理平台。本網站內容僅供一般教育及自我檢視參考，不構成個別保險建議、商品推薦或投保邀約。實際保障內容應以保單條款、契約及保險公司正式文件為準。請勿在公開網站輸入身分證字號、完整保單號碼或其他敏感個人資料。
 </div>
 
 <footer>
@@ -815,43 +666,722 @@ footer {
   © 2026 INSIGHT. FOR EDUCATIONAL PURPOSES.
 </footer>
 
-<div class="modal" id="featureModal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="modalTitle"
-     onclick="closeOutside(event)">
-
-  <div class="modal-box">
-    <div class="kicker">INSIGHT FEATURE</div>
+<!-- MODAL -->
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#071321b8;z-index:50;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeModal()">
+  <div style="background:white;padding:30px;border-radius:8px;max-width:420px;width:100%;text-align:center">
+    <div class="kicker">INSIGHT</div>
     <h3 id="modalTitle">功能準備中</h3>
-    <p id="modalText">此功能正在規劃中。</p>
-    <button class="modal-close" onclick="closeFeature()">我知道了</button>
+    <p id="modalText" style="font-size:13px;color:#8290a2;line-height:1.9"></p>
+    <button class="btn" onclick="closeModal()">我知道了</button>
   </div>
 </div>
 
 <script>
-function showFeature(event,title,description) {
+/* ------------------------------
+   QUESTION BANK
+-------------------------------- */
+
+const categories = [
+  "醫療保障",
+  "意外保障",
+  "壽險保障",
+  "重大疾病保障",
+  "失能與長照保障",
+  "責任與財產風險"
+];
+
+const exploreQuestions = [
+  {
+    category:"PERSONAL PROFILE",
+    title:"你目前的生活狀態比較接近哪一種？",
+    help:"這能幫助我們理解你的生活與財務責任。",
+    key:"life",
+    type:"radio",
+    options:[
+      ["student","學生"],
+      ["employee","受雇工作者"],
+      ["self","自由工作者／自營工作者"],
+      ["other","其他"],
+      ["unknown","不方便回答"]
+    ]
+  },
+  {
+    category:"FAMILY RESPONSIBILITY",
+    title:"目前有沒有人需要依靠你的收入生活？",
+    help:"例如父母、伴侶、子女或其他家人。",
+    key:"dependents",
+    type:"radio",
+    options:[
+      ["yes","有，而且主要依靠我的收入"],
+      ["partial","有，但家人也有其他收入來源"],
+      ["no","目前沒有"],
+      ["unknown","不清楚／不方便回答"]
+    ]
+  },
+  {
+    category:"EMERGENCY FUND",
+    title:"如果突然沒有收入，你目前的存款大約能支撐多久？",
+    help:"這裡指日常生活費，不包含借款或預期中的收入。",
+    key:"savings",
+    type:"radio",
+    options:[
+      ["none","不到一個月"],
+      ["1-3","約 1～3 個月"],
+      ["3-6","約 3～6 個月"],
+      ["6plus","超過 6 個月"],
+      ["unknown","不清楚／不方便回答"]
+    ]
+  },
+  {
+    category:"MEDICAL RISK",
+    title:"如果突然需要住院或接受手術，你覺得目前的經濟準備如何？",
+    help:"先不用考慮保險名稱，只想想自己是否有能力負擔。",
+    key:"medical",
+    type:"radio",
+    options:[
+      ["ready","有存款或其他資源可以應付"],
+      ["some","可以負擔一部分，但可能有壓力"],
+      ["hard","可能會造成明顯經濟負擔"],
+      ["unknown","不清楚"]
+    ]
+  },
+  {
+    category:"ACCIDENT RISK",
+    title:"如果因為意外而暫時無法工作，你的生活會受到多大影響？",
+    help:"例如受傷休養一段時間，暫時沒有工作收入。",
+    key:"accident",
+    type:"radio",
+    options:[
+      ["low","影響不大，有其他收入或存款"],
+      ["medium","會有壓力，但還能應付"],
+      ["high","會很難維持生活"],
+      ["unknown","不清楚"]
+    ]
+  },
+  {
+    category:"CRITICAL ILLNESS",
+    title:"如果罹患需要長期治療的重大疾病，你有準備相關費用嗎？",
+    help:"包含治療期間的生活費、交通費與可能的收入減少。",
+    key:"critical",
+    type:"radio",
+    options:[
+      ["ready","有預備金或其他資源"],
+      ["some","有一些準備，但可能不足"],
+      ["none","目前沒有特別準備"],
+      ["unknown","不清楚"]
+    ]
+  },
+  {
+    category:"LONG-TERM CARE",
+    title:"如果未來因健康問題，需要長期有人照顧，你覺得家中有能力安排嗎？",
+    help:"例如長期復健、照顧人力或生活協助。",
+    key:"care",
+    type:"radio",
+    options:[
+      ["ready","有家人或資源可以安排"],
+      ["some","可能可以，但還沒有具體計畫"],
+      ["hard","目前很難安排"],
+      ["unknown","不清楚"]
+    ]
+  },
+  {
+    category:"LIABILITY RISK",
+    title:"如果不小心造成別人受傷或財物損失，你知道可能需要負擔賠償嗎？",
+    help:"例如交通事故、生活中不小心造成他人損失。",
+    key:"liability",
+    type:"radio",
+    options:[
+      ["know","知道，也有想過如何處理"],
+      ["some","知道可能要賠，但不清楚金額"],
+      ["no","以前沒有想過這件事"],
+      ["unknown","不清楚"]
+    ]
+  },
+  {
+    category:"POLICY AWARENESS",
+    title:"你知道自己目前有哪些保險嗎？",
+    help:"如果是父母幫你安排的，也可以選擇不清楚。",
+    key:"policy",
+    type:"radio",
+    options:[
+      ["clear","知道，而且看過保單內容"],
+      ["some","大概知道有買哪些保險"],
+      ["unknown","知道可能有買，但不清楚內容"],
+      ["none","目前知道自己沒有保險"],
+      ["not_sure","完全不清楚"]
+    ]
+  },
+  {
+    category:"NEXT STEP",
+    title:"你最想先了解哪一件事？",
+    help:"這會放進你的個人報告，作為下一步整理方向。",
+    key:"priority",
+    type:"radio",
+    options:[
+      ["medical","住院、手術與醫療費用"],
+      ["accident","意外、受傷與收入中斷"],
+      ["life","家庭責任與家人生活"],
+      ["critical","重大疾病與長期治療"],
+      ["care","失能、長照與照顧安排"],
+      ["policy","了解自己或父母買了什麼保險"]
+    ]
+  }
+];
+
+const advancedQuestions = [
+  {
+    category:"PERSONAL PROFILE",
+    title:"目前是否有人需要依靠你的收入？",
+    help:"這會影響家庭責任的整理，不會直接推算你的壽險需求。",
+    key:"dependents",
+    type:"radio",
+    options:[
+      ["yes","有"],
+      ["partial","部分依靠"],
+      ["no","沒有"],
+      ["unknown","不清楚／不方便回答"]
+    ]
+  },
+  {
+    category:"FINANCIAL PROFILE",
+    title:"你的每月必要生活支出大約是多少？",
+    help:"可填估計值；不方便回答可留空。",
+    key:"monthlyExpense",
+    type:"number",
+    placeholder:"例如 25000",
+    suffix:"元／月"
+  },
+  {
+    category:"EMERGENCY FUND",
+    title:"目前可動用的緊急預備金約可支撐多久？",
+    help:"只計算可實際動用的存款，不包含借款。",
+    key:"savings",
+    type:"radio",
+    options:[
+      ["none","不到一個月"],
+      ["1-3","1～3 個月"],
+      ["3-6","3～6 個月"],
+      ["6plus","超過 6 個月"],
+      ["unknown","不清楚"]
+    ]
+  },
+  ...categories.map((name,index)=>({
+    category:"POLICY DATA · "+String(index+1).padStart(2,"0"),
+    title:"你的「"+name+"」目前有哪些資料？",
+    help:"請依照實際保單或正式文件回答。沒有資料可以選擇不清楚，不需要猜測。",
+    key:"coverage"+index,
+    type:"coverage",
+    index:index
+  }))
+];
+
+/* ------------------------------
+   APP STATE
+-------------------------------- */
+
+let currentPath = "explore";
+let questions = [];
+let answers = {};
+let currentIndex = 0;
+let latestReport = null;
+
+function $(id){return document.getElementById(id)}
+
+function hideMainPages(){
+  $("homePage").classList.add("hidden");
+  $("questionPage").classList.add("hidden");
+  $("resultPage").classList.add("hidden");
+}
+
+function goHome(event,section){
   if(event) event.preventDefault();
-
-  document.getElementById("modalTitle").textContent=title;
-  document.getElementById("modalText").textContent=description;
-  document.getElementById("featureModal").classList.add("show");
-}
-
-function closeFeature() {
-  document.getElementById("featureModal").classList.remove("show");
-}
-
-function closeOutside(event) {
-  if(event.target.id==="featureModal") {
-    closeFeature();
+  hideMainPages();
+  $("homePage").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(section){
+    setTimeout(()=>{
+      const target=$(section);
+      if(target) target.scrollIntoView({behavior:"smooth"});
+    },100);
   }
 }
 
-document.addEventListener("keydown",function(event) {
-  if(event.key==="Escape") {
-    closeFeature();
+function backToChoice(){
+  hideMainPages();
+  $("homePage").classList.remove("hidden");
+  setTimeout(()=> $("assessment").scrollIntoView({behavior:"smooth"}),50);
+}
+
+function startAssessment(path){
+  currentPath=path;
+  questions=path==="explore"?exploreQuestions:advancedQuestions;
+  answers={};
+  currentIndex=0;
+
+  $("homePage").classList.add("hidden");
+  $("resultPage").classList.add("hidden");
+  $("questionPage").classList.remove("hidden");
+
+  if(path==="explore"){
+    $("pathKicker").textContent="PATH 01 · EXPLORATION";
+    $("pathTitle").textContent="探索版保障評估";
+    $("pathIntro").textContent="從生活情境開始，不需要懂保險，也能逐步認識自己的風險與財務準備。";
+  }else{
+    $("pathKicker").textContent="PATH 02 · ADVANCED";
+    $("pathTitle").textContent="專業分析版";
+    $("pathIntro").textContent="依照你目前掌握的保單資料，整理六大保障類別的資訊完整程度與待確認項目。";
   }
+
+  renderQuestion();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ------------------------------
+   QUESTION RENDERING
+-------------------------------- */
+
+function renderQuestion(){
+  const q=questions[currentIndex];
+  const total=questions.length;
+  const percent=Math.round((currentIndex/total)*100);
+
+  $("progressLabel").textContent="第 "+(currentIndex+1)+" 題，共 "+total+" 題";
+  $("progressPercent").textContent=percent+"%";
+  $("progressBar").style.width=percent+"%";
+  $("prevBtn").disabled=currentIndex===0;
+  $("nextBtn").textContent=currentIndex===total-1?"查看分析報告 →":"下一題 →";
+
+  let html=`
+    <div class="question-category">${q.category}</div>
+    <h2 class="question-title">${q.title}</h2>
+    <p class="question-help">${q.help||""}</p>
+  `;
+
+  if(q.type==="radio"){
+    const value=answers[q.key]||"";
+    html+=`<div class="answer-list">`;
+    q.options.forEach(([v,label])=>{
+      html+=`
+        <label class="answer-option ${value===v?"selected":""}">
+          <input type="radio" name="answer" value="${v}" ${value===v?"checked":""}
+            onchange="saveRadio('${q.key}',this.value)">
+          <span>${label}</span>
+        </label>`;
+    });
+    html+=`</div>`;
+  }
+
+  if(q.type==="number"){
+    html+=`
+      <label class="field-label" for="numberAnswer">金額（新台幣）</label>
+      <input class="field" id="numberAnswer" type="number" min="0" max="999999999"
+        placeholder="${q.placeholder||"請輸入金額"}"
+        value="${answers[q.key]??""}"
+        oninput="answers['${q.key}']=this.value">
+      <div class="field-hint">可以留空，這不會影響你完成評估。</div>`;
+  }
+
+  if(q.type==="coverage"){
+    const a=answers[q.key]||{};
+    html+=`
+      <label class="field-label">目前保障狀態</label>
+      <select class="field" id="coverageStatus" onchange="updateCoverage('${q.key}','status',this.value)">
+        <option value="">請選擇</option>
+        <option value="yes" ${a.status==="yes"?"selected":""}>有這類保障，已確認保單</option>
+        <option value="no" ${a.status==="no"?"selected":""}>已確認目前沒有這類保障</option>
+        <option value="unknown" ${a.status==="unknown"?"selected":""}>不清楚，需要確認</option>
+        <option value="na" ${a.status==="na"?"selected":""}>不適用／暫不評估</option>
+      </select>
+
+      <label class="field-label">保障額度或給付內容（選填）</label>
+      <input class="field" type="text" placeholder="例如：住院日額 2,000 元、醫療雜費 20 萬元"
+        value="${escapeAttr(a.amount||"")}"
+        oninput="updateCoverage('${q.key}','amount',this.value)">
+
+      <label class="field-label">保障期間／續保條件（選填）</label>
+      <input class="field" type="text" placeholder="例如：至 75 歲、保證續保至 80 歲"
+        value="${escapeAttr(a.term||"")}"
+        oninput="updateCoverage('${q.key}','term',this.value)">
+
+      <label class="field-label">條款、除外責任或其他備註（選填）</label>
+      <textarea class="field" rows="3" placeholder="可填寫自己已確認的條款重點，勿輸入保單號碼或個資"
+        oninput="updateCoverage('${q.key}','notes',this.value)">${escapeHtml(a.notes||"")}</textarea>
+
+      <div class="field-hint">請不要填寫身分證字號、完整保單號碼、地址或其他敏感資料。</div>
+    `;
+  }
+
+  $("questionArea").innerHTML=html;
+}
+
+function saveRadio(key,value){
+  answers[key]=value;
+  renderQuestion();
+  // 選擇後保留目前題目，避免畫面跳動
+  const selected=document.querySelector('input[name="answer"][value="'+value+'"]');
+  if(selected) selected.focus();
+}
+
+function updateCoverage(key,field,value){
+  if(!answers[key]) answers[key]={};
+  answers[key][field]=value;
+}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function escapeAttr(value){return escapeHtml(value)}
+
+function nextQuestion(){
+  const q=questions[currentIndex];
+
+  if(q.type==="radio"&&!answers[q.key]){
+    showModal("還差一個答案","請選擇一個選項，或選擇「不清楚」。");
+    return;
+  }
+
+  if(q.type==="coverage"&&(!answers[q.key]||!answers[q.key].status)){
+    showModal("請確認保障狀態","可以選擇有保障、沒有保障、不清楚或不適用。");
+    return;
+  }
+
+  if(q.type==="number"){
+    const value=answers[q.key];
+    if(value!==undefined&&value!==""&&Number(value)<0){
+      showModal("金額格式不正確","請輸入 0 或正數。");
+      return;
+    }
+  }
+
+  if(currentIndex<questions.length-1){
+    currentIndex++;
+    renderQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    buildReport();
+  }
+}
+
+function previousQuestion(){
+  if(currentIndex>0){
+    currentIndex--;
+    renderQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+/* ------------------------------
+   REPORT DATA
+-------------------------------- */
+
+function labelFor(key,options){
+  const found=options.find(x=>x[0]===key);
+  return found?found[1]:"未提供";
+}
+
+function exploreRadar(){
+  const map=[
+    {name:"醫療準備",key:"medical",scores:{ready:90,some:55,hard:20,unknown:null}},
+    {name:"意外準備",key:"accident",scores:{low:90,medium:55,high:20,unknown:null}},
+    {name:"家庭責任",key:"dependents",scores:{no:85,partial:60,yes:45,unknown:null}},
+    {name:"重大疾病",key:"critical",scores:{ready:90,some:55,none:20,unknown:null}},
+    {name:"長期照顧",key:"care",scores:{ready:90,some:55,hard:20,unknown:null}},
+    {name:"責任風險",key:"liability",scores:{know:90,some:55,no:20,unknown:null}}
+  ];
+  return map.map(x=>({
+    name:x.name,
+    score:x.scores[answers[x.key]]??null
+  }));
+}
+
+function advancedRadar(){
+  return categories.map((name,index)=>{
+    const a=answers["coverage"+index]||{};
+    let score=null;
+    if(a.status==="na") score=null;
+    else if(a.status==="unknown"||!a.status) score=0;
+    else if(a.status==="no") score=100;
+    else{
+      score=35;
+      if(a.amount&&a.amount.trim()) score+=35;
+      if(a.term&&a.term.trim()) score+=20;
+      if(a.notes&&a.notes.trim()) score+=10;
+      score=Math.min(score,100);
+    }
+    return {name,score};
+  });
+}
+
+function scoreText(score){
+  if(score===null)return "不適用／未納入";
+  if(score>=80)return "資料較完整";
+  if(score>=50)return "部分資料已掌握";
+  if(score>0)return "仍有資料待補";
+  return "尚未掌握";
+}
+
+function createRadar(data){
+  const width=500,height=420,cx=250,cy=205,r=140;
+  const n=data.length;
+  const angles=data.map((_,i)=>-Math.PI/2+i*2*Math.PI/n);
+
+  function point(radius,i){
+    return [
+      cx+radius*Math.cos(angles[i]),
+      cy+radius*Math.sin(angles[i])
+    ];
+  }
+
+  let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="六大保障雷達圖">`;
+
+  [0.25,0.5,0.75,1].forEach(level=>{
+    const pts=data.map((_,i)=>point(r*level,i).join(",")).join(" ");
+    svg+=`<polygon points="${pts}" fill="none" stroke="#e1e8ef" stroke-width="1"/>`;
+  });
+
+  data.forEach((d,i)=>{
+    const p=point(r,i);
+    svg+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#dce4ed"/>`;
+  });
+
+  const values=data.map(d=>d.score===null?0:d.score);
+  const pts=values.map((v,i)=>point(r*v/100,i).join(",")).join(" ");
+  svg+=`<polygon points="${pts}" fill="#80acd333" stroke="#5c91c2" stroke-width="2"/>`;
+
+  data.forEach((d,i)=>{
+    if(d.score!==null){
+      const p=point(r*d.score/100,i);
+      svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#477eaf" stroke="white" stroke-width="2"/>`;
+    }
+    const label=point(r+32,i);
+    let anchor="middle";
+    if(label[0]<cx-10)anchor="end";
+    if(label[0]>cx+10)anchor="start";
+    svg+=`<text x="${label[0]}" y="${label[1]}" text-anchor="${anchor}" dominant-baseline="middle" font-size="12" fill="#53677b">${d.name}</text>`;
+  });
+
+  svg+=`</svg>`;
+  return svg;
+}
+
+/* ------------------------------
+   REPORT GENERATION
+-------------------------------- */
+
+function buildReport(){
+  const radar=currentPath==="explore"?exploreRadar():advancedRadar();
+  const isExplore=currentPath==="explore";
+
+  const known=radar.filter(x=>x.score!==null).length;
+  const average=known?Math.round(radar.reduce((sum,x)=>sum+(x.score===null?0:x.score),0)/known):0;
+
+  let title=isExplore?"你的風險準備探索報告":"你的保障資料整理報告";
+  let subtitle=isExplore?
+    "這份報告呈現你目前對生活風險的認知與財務準備情況。":
+    "這份報告呈現你目前掌握的保單資料完整程度，不代表保障是否充足。";
+
+  let summary=isExplore?
+    "探索版不是保單健檢，也不會判斷你有沒有買足保險。它的目的是協助你發現哪些生活風險已經有準備，哪些部分值得再了解。":
+    "專業分析版會依照你提供的資料，整理各類保障資訊是否已掌握。資料完整不代表保障一定足夠；資料不完整也不代表沒有保障。";
+
+  let items=radar.map(d=>`
+    <div class="result-item">
+      <strong>${d.name}</strong>
+      <span>${d.score===null?"不適用／未納入":d.score+"% · "+scoreText(d.score)}</span>
+    </div>
+  `).join("");
+
+  let recommendations=[];
+
+  if(isExplore){
+    if(answers.policy==="unknown"||answers.policy==="not_sure"){
+      recommendations.push("向家人確認是否曾替你投保，並找出保單或保險公司資料。");
+    }
+    if(answers.savings==="none"||answers.savings==="1-3"){
+      recommendations.push("整理每月必要支出，評估是否能逐步建立緊急預備金。");
+    }
+    if(answers.dependents==="yes"||answers.dependents==="partial"){
+      recommendations.push("盤點家庭經濟責任，以及收入中斷時家人的生活安排。");
+    }
+    if(answers.medical==="hard"||answers.medical==="some"){
+      recommendations.push("了解醫療支出可能包含的項目，並確認目前可運用的資源。");
+    }
+    if(answers.care==="hard"||answers.care==="some"){
+      recommendations.push("與家人討論長期照顧可能需要的人力、費用與安排。");
+    }
+    if(recommendations.length===0){
+      recommendations.push("可以開始整理實際保單資料，確認保障內容與條款。");
+    }
+  }else{
+    categories.forEach((name,index)=>{
+      const a=answers["coverage"+index]||{};
+      if(a.status==="unknown"){
+        recommendations.push("確認「"+name+"」是否有相關保障，並查看正式保單內容。");
+      }else if(a.status==="yes"&&(!a.amount||!a.term)){
+        recommendations.push("補充「"+name+"」的保障額度、保障期間或續保條件。");
+      }else if(a.status==="no"){
+        recommendations.push("已記錄「"+name+"」目前沒有相關保障；是否需要安排，仍須依個人需求與條件評估。");
+      }
+    });
+    if(recommendations.length===0){
+      recommendations.push("目前填寫的六大類別資料相對完整，建議再核對保單條款、除外責任與理賠定義。");
+    }
+  }
+
+  let details="";
+  if(isExplore){
+    details=`
+      <div class="result-section">
+        <h3>你的生活風險概況</h3>
+        <div class="result-grid">
+          <div class="result-item"><strong>生活狀態</strong><span>${labelFor(answers.life,[["student","學生"],["employee","受雇工作者"],["self","自由工作者／自營工作者"],["other","其他"],["unknown","不方便回答"]])}</span></div>
+          <div class="result-item"><strong>家庭責任</strong><span>${labelFor(answers.dependents,[["yes","有人主要依靠你的收入"],["partial","部分依靠"],["no","目前沒有"],["unknown","不清楚"]])}</span></div>
+          <div class="result-item"><strong>緊急預備金</strong><span>${labelFor(answers.savings,[["none","不到一個月"],["1-3","約 1～3 個月"],["3-6","約 3～6 個月"],["6plus","超過 6 個月"],["unknown","不清楚"]])}</span></div>
+          <div class="result-item"><strong>保單認知</strong><span>${labelFor(answers.policy,[["clear","知道並看過保單"],["some","大概知道"],["unknown","可能有但不清楚"],["none","知道目前沒有"],["not_sure","完全不清楚"]])}</span></div>
+        </div>
+      </div>
+    `;
+  }else{
+    details=`
+      <div class="result-section">
+        <h3>六大保障資料明細</h3>
+        <div class="result-grid">
+          ${categories.map((name,index)=>{
+            const a=answers["coverage"+index]||{};
+            const status=labelFor(a.status,[["yes","有，已確認保單"],["no","已確認沒有"],["unknown","不清楚／待確認"],["na","不適用"]]);
+            return `<div class="result-item">
+              <strong>${name}</strong>
+              <span>狀態：${status}<br>
+              額度：${escapeHtml(a.amount||"未填寫")}<br>
+              期間：${escapeHtml(a.term||"未填寫")}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  const radarMeaning=isExplore?
+    "雷達圖呈現的是生活風險認知與準備情況，不是保險保障額度。":
+    "雷達圖呈現的是保單資料完整程度：已確認沒有保障也代表狀態已知，因此資料完整度可能較高，但不代表保障充足。";
+
+  const now=new Date();
+  const dateText=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate();
+
+  $("resultContent").innerHTML=`
+    <div class="result-header">
+      <div class="eyebrow">INSIGHT PERSONAL REPORT · ${dateText}</div>
+      <h2>${title}</h2>
+      <p>${subtitle}</p>
+    </div>
+    <div class="result-body">
+
+      <div class="result-section">
+        <h3>報告摘要</h3>
+        <p>${summary}</p>
+        <div class="notice">${radarMeaning}</div>
+      </div>
+
+      <div class="result-section">
+        <h3>${isExplore?"風險準備雷達圖":"保障資料完整度雷達圖"}</h3>
+        <div class="radar-wrap">${createRadar(radar)}</div>
+        <div class="legend"><span><i></i>資料／準備程度</span><span>空白代表不適用或未納入計算</span></div>
+      </div>
+
+      <div class="result-section">
+        <h3>六大面向整理</h3>
+        <div class="result-grid">${items}</div>
+      </div>
+
+      ${details}
+
+      <div class="result-section">
+        <h3>建議下一步</h3>
+        <ol class="report-list">${recommendations.map(x=>`<li>${x}</li>`).join("")}</ol>
+      </div>
+
+      <div class="notice">
+        本報告依照你本次填寫的答案產生，未經保單文件與實際條款核對。
+        不代表保險公司理賠認定、保障充足性評估或個別保險建議。
+        若要判斷保障是否符合需求，仍需進一步了解年齡、健康狀況、家庭責任、財務能力及完整保單條款。
+      </div>
+    </div>
+  `;
+
+  latestReport={
+    title,
+    date:dateText,
+    path:isExplore?"探索版":"專業分析版",
+    radar,
+    recommendations,
+    answers:JSON.parse(JSON.stringify(answers))
+  };
+
+  $("questionPage").classList.add("hidden");
+  $("resultPage").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  try{
+    localStorage.setItem("insight_latest_report",JSON.stringify(latestReport));
+  }catch(e){}
+}
+
+/* ------------------------------
+   DOWNLOAD / RESTART
+-------------------------------- */
+
+function downloadReport(){
+  if(!latestReport)return;
+  const lines=[
+    "INSIGHT 保障研究所",
+    latestReport.title,
+    "日期："+latestReport.date,
+    "評估版本："+latestReport.path,
+    "",
+    "六大面向：",
+    ...latestReport.radar.map(x=>x.name+"："+(x.score===null?"不適用":x.score+"%")),
+    "",
+    "建議下一步：",
+    ...latestReport.recommendations.map((x,i)=>(i+1)+". "+x),
+    "",
+    "本報告僅供教育及自我檢視參考，不代表保障充足性或理賠認定。"
+  ];
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="INSIGHT_保障評估報告.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function restartAssessment(){
+  startAssessment(currentPath);
+}
+
+/* ------------------------------
+   MODAL
+-------------------------------- */
+
+function showModal(title,text){
+  $("modalTitle").textContent=title;
+  $("modalText").textContent=text;
+  $("modal").classList.remove("hidden");
+  $("modal").style.display="flex";
+}
+function closeModal(){
+  $("modal").classList.add("hidden");
+  $("modal").style.display="none";
+}
+function showComing(event,title,text){
+  if(event)event.preventDefault();
+  showModal(title,text+" 此功能將在後續版本開放。");
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeModal();
 });
 </script>
 
