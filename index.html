@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的保險保障檢測</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans TC",sans-serif;
+  background:#f3f5f8;
+  color:#182334;
+}
+.container{max-width:650px;margin:35px auto;padding:20px}
+.card{
+  background:white;padding:28px;border-radius:18px;
+  box-shadow:0 8px 30px #14233b12;margin-bottom:18px;
+}
+.brand{font-size:12px;letter-spacing:3px;color:#3478bd;font-weight:bold}
+h1{font-size:29px;line-height:1.4;margin:15px 0}
+.subtitle{color:#697789;line-height:1.8}
+.question{font-weight:bold;margin:23px 0 10px}
+select{
+  width:100%;padding:13px;border:1px solid #dce2e9;
+  border-radius:9px;background:white;font-size:15px;
+}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{
+  padding:13px;border:1px solid #dce2e9;border-radius:10px;
+  cursor:pointer;font-size:14px;
+}
+.option:has(input:checked){
+  border-color:#3478bd;background:#edf5ff;color:#205d9d;
+}
+.option input{margin-right:6px}
+button{
+  border:0;border-radius:10px;padding:14px 18px;
+  font-size:15px;font-weight:bold;cursor:pointer;
+}
+.primary{background:#205e9e;color:white;width:100%;margin-top:25px}
+.secondary{background:#edf2f7;color:#26384d;width:100%;margin-top:10px}
+.result{text-align:center}
+.score{font-size:68px;font-weight:bold;color:#2467a6;margin:15px}
+.progress{height:10px;background:#e9edf2;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#3478bd;width:0;transition:.5s}
+.result-item{
+  text-align:left;padding:14px;background:#f5f7fa;
+  border-radius:10px;margin:10px 0;line-height:1.7
+}
+.hidden{display:none}
+.notice{font-size:12px;color:#8993a0;line-height:1.7;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+  <div class="brand">INSURANCE CHECK</div>
+  <h1>你的保險保障，<br>真的足夠嗎？</h1>
+  <p class="subtitle">
+    花 2 分鐘了解自己的保障狀況。<br>
+    不需要提供姓名、身分證或保單號碼。
+  </p>
+  <p class="subtitle">這是一項保險知識互動測驗，不是正式保單審查。</p>
+</div>
+
+<div class="card" id="quiz">
+  <div class="question">01｜你的年齡區間</div>
+  <select id="age">
+    <option value="">請選擇</option>
+    <option>18歲以下</option>
+    <option>18－25歲</option>
+    <option>26－35歲</option>
+    <option>36－45歲</option>
+    <option>46－55歲</option>
+    <option>56歲以上</option>
+  </select>
+
+  <div class="question">02｜你目前有醫療保障嗎？</div>
+  <div class="options">
+    <label class="option"><input type="radio" name="medical" value="1">有</label>
+    <label class="option"><input type="radio" name="medical" value="0">沒有</label>
+    <label class="option"><input type="radio" name="medical" value="0.5">不確定</label>
+  </div>
+
+  <div class="question">03｜你目前有以下哪些保障？（可複選）</div>
+  <div class="options">
+    <label class="option"><input type="checkbox" name="coverage" value="accident">意外險</label>
+    <label class="option"><input type="checkbox" name="coverage" value="cancer">癌症險</label>
+    <label class="option"><input type="checkbox" name="coverage" value="critical">重大傷病險</label>
+    <label class="option"><input type="checkbox" name="coverage" value="life">壽險</label>
+    <label class="option"><input type="checkbox" name="coverage" value="disability">失能保障</label>
+    <label class="option"><input type="checkbox" name="coverage" value="medical">醫療險</label>
+  </div>
+
+  <div class="question">04｜如果突然需要一筆醫療費用，你有緊急預備金嗎？</div>
+  <div class="options">
+    <label class="option"><input type="radio" name="fund" value="1">有，足以應付</label>
+    <label class="option"><input type="radio" name="fund" value="0.5">有，但不多</label>
+    <label class="option"><input type="radio" name="fund" value="0">沒有</label>
+  </div>
+
+  <div class="question">05｜你了解自己保單的保障額度嗎？</div>
+  <div class="options">
+    <label class="option"><input type="radio" name="knowledge" value="1">非常了解</label>
+    <label class="option"><input type="radio" name="knowledge" value="0.5">了解一部分</label>
+    <label class="option"><input type="radio" name="knowledge" value="0">完全不了解</label>
+  </div>
+
+  <button class="primary" onclick="calculate()">查看我的保障評分 →</button>
+  <p class="notice">本測驗僅供教育與自我檢視，題目分數不代表實際保險保障程度、理賠機率或專業保險建議。</p>
+</div>
+
+<div class="card hidden result" id="result">
+  <div class="brand">YOUR INSURANCE REPORT</div>
+  <h1>你的保障檢測結果</h1>
+  <div class="score" id="score">0</div>
+  <div>保障檢視分數 / 100</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h2 id="level"></h2>
+  <div id="details"></div>
+  <button class="primary" onclick="downloadCard()">下載我的評分圖片</button>
+  <button class="secondary" onclick="copyPrompt()">複製 AI 分析提示詞</button>
+  <button class="secondary" onclick="location.reload()">重新測驗</button>
+  <p class="notice">評分為本遊戲設定的自我檢視指標，並非正式保障評估。實際保障需檢視保單條款、額度、除外責任及個人需求。</p>
+</div>
+
+</div>
+
+<script>
+let report = {};
+
+function selected(name){
+  return document.querySelector('input[name="'+name+'"]:checked');
+}
+
+function calculate(){
+  const age=document.getElementById('age').value;
+  const medical=selected('medical');
+  const fund=selected('fund');
+  const knowledge=selected('knowledge');
+
+  if(!age||!medical||!fund||!knowledge){
+    alert('請完成所有題目再查看結果！');
+    return;
+  }
+
+  const coverages=[...document.querySelectorAll('input[name="coverage"]:checked')].map(x=>x.value);
+
+  // 自我檢視指標，非精算或專業保險評估
+  const score=Math.round(
+    Number(medical.value)*25+
+    Math.min(coverages.length/4,1)*35+
+    Number(fund.value)*20+
+    Number(knowledge.value)*20
+  );
+
+  let level=score>=80?'自我檢視表現良好':score>=60?'仍有檢視空間':'建議進一步了解保障';
+
+  report={age,medical:medical.value,coverages,fund:fund.value,knowledge:knowledge.value,score,level};
+
+  document.getElementById('score').textContent=score;
+  document.getElementById('level').textContent=level;
+  document.getElementById('bar').style.width=score+'%';
+
+  const names={
+    accident:'意外險',
+    cancer:'癌症險',
+    critical:'重大傷病險',
+    life:'壽險',
+    disability:'失能保障',
+    medical:'醫療險'
+  };
+
+  document.getElementById('details').innerHTML=`
+    <div class="result-item"><b>年齡區間：</b>${age}</div>
+    <div class="result-item"><b>醫療保障：</b>${medical.value==='1'?'有':medical.value==='0.5'?'不確定':'沒有'}</div>
+    <div class="result-item"><b>已勾選保障：</b>${coverages.length?coverages.map(x=>names[x]).join('、'):'尚未勾選'}</div>
+    <div class="result-item"><b>緊急預備金：</b>${fund.value==='1'?'足以應付':fund.value==='0.5'?'有但不多':'沒有'}</div>
+    <div class="result-item"><b>保單了解程度：</b>${knowledge.value==='1'?'非常了解':knowledge.value==='0.5'?'了解一部分':'完全不了解'}</div>
+  `;
+
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function makePrompt(){
+  const names={
+    accident:'意外險',cancer:'癌症險',critical:'重大傷病險',
+    life:'壽險',disability:'失能保障',medical:'醫療險'
+  };
+  return `請你扮演客觀、中立的保險教育分析助手，協助我了解自己的保障狀況。
+
+我的自我檢視資料：
+年齡區間：${report.age}
+醫療保障：${report.medical==='1'?'有':report.medical==='0.5'?'不確定':'沒有'}
+目前勾選的保障：${report.coverages.map(x=>names[x]).join('、')||'尚未勾選'}
+緊急預備金：${report.fund==='1'?'足以應付':report.fund==='0.5'?'有但不多':'沒有'}
+保單了解程度：${report.knowledge==='1'?'非常了解':report.knowledge==='0.5'?'了解一部分':'完全不了解'}
+遊戲自我檢視分數：${report.score}/100
+
+請協助我：
+1. 分析目前保障認知上的優點。
+2. 提醒我可能需要進一步了解的保障類型。
+3. 解釋各種保障的主要功能與差異。
+4. 列出我應該檢查保單的項目。
+5. 提供不帶銷售目的的保障檢視方向。
+
+注意：我沒有提供實際保單條款與保額，請勿假設我一定有足夠或不足的保障，也不要直接推薦特定商品。請明確指出目前資料不足的地方。`;
+}
+
+async function copyPrompt(){
+  try{
+    await navigator.clipboard.writeText(makePrompt());
+    alert('AI 分析提示詞已複製！可以貼到 ChatGPT 使用。');
+  }catch(e){
+    prompt('請複製以下提示詞：',makePrompt());
+  }
+}
+
+function downloadCard(){
+  const canvas=document.createElement('canvas');
+  canvas.width=1000;
+  canvas.height=1150;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#111e30';
+  ctx.fillRect(0,0,1000,1150);
+  ctx.fillStyle='#8fc7ff';
+  ctx.font='bold 30px Arial';
+  ctx.fillText('INSURANCE CHECK',80,105);
+  ctx.fillStyle='#ffffff';
+  ctx.font='bold 55px Arial';
+  ctx.fillText('你的保障檢測結果',80,230);
+  ctx.font='bold 190px Arial';
+  ctx.fillStyle='#8fc7ff';
+  ctx.fillText(report.score,80,510);
+  ctx.font='32px Arial';
+  ctx.fillStyle='#ffffff';
+  ctx.fillText('自我檢視分數 / 100',85,580);
+  ctx.font='bold 42px Arial';
+  ctx.fillText(report.level,80,740);
+  ctx.font='26px Arial';
+  ctx.fillStyle='#bdc9d8';
+  ctx.fillText('了解保障，從認識自己開始。',80,860);
+  ctx.font='22px Arial';
+  ctx.fillText('本圖僅供教育與自我檢視，非正式保險建議。',80,1030);
+  const link=document.createElement('a');
+  link.download='我的保障檢測.png';
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
