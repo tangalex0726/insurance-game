@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -85,18 +84,16 @@ button{cursor:pointer}
 .module-tag{font-size:10px;color:#527fa9;display:inline-block;margin-top:12px}
 .module-arrow{position:absolute;right:22px;bottom:20px;color:#7c9dbd}
 
-/* ASSESSMENT SELECTION PAGE */
+/* ASSESSMENT */
 .assessment-page{
   min-height:calc(100vh - 76px);
-  background:#f5f7fa;
-  padding:70px 20px 90px;
+  background:#f5f7fa;padding:70px 20px 90px;
 }
 .assessment-inner{max-width:1160px;margin:auto}
 .assessment-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .assessment-card{
   padding:32px;border:1px solid var(--line);
-  background:white;cursor:pointer;transition:.2s;
-  border-radius:6px;
+  background:white;cursor:pointer;transition:.2s;border-radius:6px;
 }
 .assessment-card:hover{
   border-color:#9ab9d7;transform:translateY(-3px);
@@ -175,41 +172,62 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 .report-list{padding-left:20px;color:#667789;font-size:13px;line-height:2}
 .notice{background:#f4f7fa;border-left:3px solid #8eb4d9;padding:15px 17px;font-size:12px;line-height:1.9;color:#68798b;margin:18px 0}
 .status{font-size:11px;padding:4px 8px;border-radius:3px;display:inline-block}
-.status-good{background:#eaf5ef;color:#438363}
-.status-warn{background:#fff4e7;color:#a5783c}
-.status-unknown{background:#edf1f5;color:#788696}
+
+/* PERSONALITY */
+.personality-intro{
+  background:linear-gradient(135deg,#101b2c,#203b59);
+  color:white;padding:35px;border-radius:8px;margin-bottom:22px;
+}
+.personality-intro h2{font-size:27px;margin:12px 0}
+.personality-intro p{font-size:13px;line-height:2;color:#c1d0df}
+.personality-result-top{
+  background:linear-gradient(135deg,#101b2c,#1e3855);
+  color:white;padding:38px;border-radius:8px 8px 0 0;
+}
+.personality-result-top .type-label{font-size:11px;letter-spacing:3px;color:#9fc8ed}
+.personality-result-top h2{font-size:32px;margin:16px 0}
+.personality-result-top p{color:#c1d0df;font-size:13px;line-height:2}
+.personality-symbol{
+  width:76px;height:76px;border:1px solid #8eb9df;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;color:#a9d2f5;margin-bottom:20px;
+}
+.personality-result-body{
+  background:white;border:1px solid var(--line);
+  border-top:0;padding:30px;border-radius:0 0 8px 8px;
+}
+.personality-score{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0;
+}
+.personality-score-item{
+  background:#f5f8fb;border:1px solid var(--line);
+  padding:15px 10px;text-align:center;border-radius:5px;
+}
+.personality-score-item strong{display:block;font-size:22px;color:#345f86}
+.personality-score-item span{font-size:11px;color:#778697}
+.personality-feature{
+  padding:20px;border:1px solid var(--line);
+  border-radius:6px;background:#fbfcfd;margin-bottom:12px;
+}
+.personality-feature h4{font-size:14px;margin:0 0 8px;color:#24415e}
+.personality-feature p{font-size:13px;line-height:1.9;color:#68798b;margin:0}
+.share-card-wrap{margin:20px auto;max-width:380px}
+#personalityCanvas{width:100%;height:auto;display:block;border-radius:8px}
+.personality-tip{font-size:11px;color:#8995a2;line-height:1.8;margin-top:12px}
 
 /* PRINT */
 @page{size:A4;margin:15mm 14mm 17mm}
 @media print{
-  html,body{
-    background:white!important;color:#192638!important;
-    font-size:11pt;-webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-  }
-  .nav,.disclaimer,footer,#homePage,#assessmentPage,#questionPage,
-  .back-link,.btn-row,.small-note{display:none!important}
-  #resultPage{
-    display:block!important;min-height:0!important;
-    padding:0!important;background:white!important;
-  }
+  html,body{background:white!important;color:#192638!important;font-size:11pt;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .nav,.disclaimer,footer,#homePage,#assessmentPage,#questionPage,.back-link,.btn-row,.small-note{display:none!important}
+  #resultPage{display:block!important;min-height:0!important;padding:0!important;background:white!important}
   #resultPage .app-wrap{max-width:none!important;width:100%!important}
-  .result-header{
-    background:#101b2c!important;color:white!important;
-    border-radius:0!important;padding:24px 28px!important;
-    break-after:avoid;
-  }
+  .result-header{background:#101b2c!important;color:white!important;border-radius:0!important;padding:24px 28px!important;break-after:avoid}
   .result-header h2{font-size:23pt!important}
   .result-header p{color:#d4deea!important}
-  .result-body{
-    border:0!important;padding:22px 4px!important;
-    border-radius:0!important;
-  }
+  .result-body{border:0!important;padding:22px 4px!important;border-radius:0!important}
   .result-section{margin-bottom:25px!important}
-  .result-section h3{
-    font-size:14pt!important;border-bottom:1px solid #dce4ed;
-    padding-bottom:8px;
-  }
+  .result-section h3{font-size:14pt!important;border-bottom:1px solid #dce4ed;padding-bottom:8px}
   .result-grid{grid-template-columns:1fr 1fr!important;gap:9px!important}
   .result-item{background:#fafbfd!important;padding:12px!important;border:1px solid #dce4ed!important}
   .radar-wrap{max-width:390px!important;margin:0 auto!important}
@@ -239,6 +257,9 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   .result-header,.result-body{padding:23px 18px}
   .result-grid{grid-template-columns:1fr}
   .page-title{font-size:25px}
+  .personality-score{grid-template-columns:1fr 1fr}
+  .personality-intro{padding:25px 20px}
+  .personality-result-top,.personality-result-body{padding:25px 20px}
 }
 @media(max-width:400px){
   .modules{grid-template-columns:1fr}
@@ -262,6 +283,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   <button class="navbtn" onclick="openAssessment(event)">開始探索 ↗</button>
 </header>
 
+<!-- HOME -->
 <main id="homePage">
 <section class="hero" id="home">
   <div class="hero-inner">
@@ -292,26 +314,31 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
       <p>認識自己的風險與保障，從生活情境或實際保單資料開始。</p>
       <span class="module-tag">探索版 · 專業分析版</span><span class="module-arrow">↗</span>
     </a>
-    <a class="module" href="#" onclick="showComing(event,'保障人格','透過趣味心理測驗，了解自己的風險態度與決策傾向。')">
+
+    <a class="module" href="#personality" onclick="openPersonality(event)">
       <div class="module-no">02 / PERSONALITY</div><h3>保障人格</h3>
       <p>了解自己的風險態度、保障觀念與決策傾向。</p>
       <span class="module-tag">PERSONALITY TEST</span><span class="module-arrow">↗</span>
     </a>
+
     <a class="module" href="#" onclick="showComing(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件。')">
       <div class="module-no">03 / SIMULATION</div><h3>情境模擬</h3>
       <p>體驗不同生活風險可能帶來的經濟影響。</p>
       <span class="module-tag">RISK SIMULATION</span><span class="module-arrow">↗</span>
     </a>
+
     <a class="module" href="#" onclick="showComing(event,'風險分析','整合保障資料與財務資訊，探索值得進一步確認的風險。')">
       <div class="module-no">04 / ANALYTICS</div><h3>風險分析</h3>
       <p>透過保障雷達圖與財務試算，整理風險資訊。</p>
       <span class="module-tag">RADAR · FINANCIAL ANALYSIS</span><span class="module-arrow">↗</span>
     </a>
+
     <a class="module" href="#" onclick="showComing(event,'AI 保單研究室','協助將複雜保單條款轉換成容易理解的文字。')">
       <div class="module-no">05 / AI RESEARCH</div><h3>AI 保單研究室</h3>
       <p>將複雜的保單條款轉換成容易理解的文字。</p>
       <span class="module-tag">AI POLICY TRANSLATOR</span><span class="module-arrow">↗</span>
     </a>
+
     <a class="module" href="#" onclick="showComing(event,'我的保障','整理自己與父母的保單，建立保障清單。')">
       <div class="module-no">06 / MY PROTECTION</div><h3>我的保障</h3>
       <p>整理保單、建立保障清單，追蹤每年的變化。</p>
@@ -336,7 +363,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 </section>
 </main>
 
-<!-- 獨立的保障評估選擇頁 -->
+<!-- ASSESSMENT CHOICE -->
 <section class="assessment-page hidden" id="assessmentPage">
   <div class="assessment-inner">
     <button class="back-link" onclick="goHome()">← 返回首頁</button>
@@ -362,7 +389,69 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   </div>
 </section>
 
-<!-- QUESTION PAGE -->
+<!-- PERSONALITY INTRO -->
+<section class="app-page hidden" id="personalityPage">
+  <div class="app-wrap">
+    <button class="back-link" onclick="goHome()">← 返回首頁</button>
+    <div class="personality-intro">
+      <div class="eyebrow">INSIGHT PERSONALITY TEST</div>
+      <h2>你的保障人格是什麼？</h2>
+      <p>每個人面對風險的方式都不同。有人習慣提前準備，有人優先考慮家人，也有人重視自由與彈性。透過 8 道生活情境題，探索你面對風險時的思考方式。</p>
+      <p>這不是知識考試，沒有標準答案。請選擇最接近真實自己的選項。</p>
+      <button class="btn btn-blue" onclick="startPersonality()">開始人格測驗 →</button>
+    </div>
+    <div class="panel">
+      <div class="kicker">FOUR PERSONALITY TYPES</div>
+      <h2 style="font-size:22px">四種保障人格</h2>
+      <div class="result-grid" style="margin-top:20px">
+        <div class="result-item"><strong>01｜穩健規劃型</strong><span>重視提前準備、長期穩定與風險控制。</span></div>
+        <div class="result-item"><strong>02｜家庭守護型</strong><span>做決定時，優先考慮家人與重要的人。</span></div>
+        <div class="result-item"><strong>03｜自主彈性型</strong><span>重視自由、彈性與資金運用。</span></div>
+        <div class="result-item"><strong>04｜風險覺察型</strong><span>喜歡先理解未知風險，再做出選擇。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONALITY QUESTIONS -->
+<section class="app-page hidden" id="personalityQuestionPage">
+  <div class="app-wrap">
+    <button class="back-link" onclick="openPersonality()">← 返回介紹</button>
+    <div class="kicker">INSIGHT PERSONALITY TEST</div>
+    <h1 class="page-title">保障人格測驗</h1>
+    <p class="page-subtitle">沒有正確答案，請依照你平常真實的想法作答。</p>
+    <div class="panel">
+      <div class="progress-top">
+        <span id="personalityProgressLabel">第 1 題，共 8 題</span>
+        <span id="personalityProgressPercent">13%</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="personalityProgressBar"></div></div>
+      <div id="personalityQuestionArea"></div>
+      <div class="question-nav">
+        <button class="btn btn-light" id="personalityPrevBtn" onclick="previousPersonalityQuestion()">← 上一題</button>
+        <button class="btn btn-blue" id="personalityNextBtn" onclick="nextPersonalityQuestion()">下一題 →</button>
+      </div>
+      <div class="small-note">測驗結果反映本次回答所呈現的傾向，不代表固定人格，也不代表保障充足程度。</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONALITY RESULT -->
+<section class="app-page hidden" id="personalityResultPage">
+  <div class="app-wrap">
+    <button class="back-link" onclick="openPersonality()">← 返回保障人格</button>
+    <div id="personalityResultContent"></div>
+    <div class="btn-row">
+      <button class="btn btn-blue" onclick="downloadPersonalityCard()">下載人格分享卡</button>
+      <button class="btn btn-light" onclick="window.print()">列印報告</button>
+      <button class="btn btn-light" onclick="startPersonality()">重新測驗</button>
+      <button class="btn" onclick="goHome()">回到首頁</button>
+    </div>
+    <p class="small-note">分享卡只會包含人格類型及簡短描述，不會包含你的測驗答案。</p>
+  </div>
+</section>
+
+<!-- EXISTING ASSESSMENT QUESTIONS -->
 <section class="app-page hidden" id="questionPage">
   <div class="app-wrap">
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
@@ -382,7 +471,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   </div>
 </section>
 
-<!-- RESULT PAGE -->
+<!-- EXISTING ASSESSMENT RESULT -->
 <section class="app-page hidden" id="resultPage">
   <div class="app-wrap">
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
@@ -406,7 +495,6 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   <br><br>© 2026 INSIGHT. FOR EDUCATIONAL PURPOSES.
 </footer>
 
-<!-- MODAL -->
 <div id="modal" class="hidden" style="position:fixed;inset:0;background:#071321b8;z-index:50;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeModal()">
   <div style="background:white;padding:30px;border-radius:8px;max-width:420px;width:100%;text-align:center">
     <div class="kicker">INSIGHT</div>
@@ -417,36 +505,17 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 </div>
 
 <script>
-const categories=["醫療保障","意外保障","壽險保障","重大疾病保障","失能與長照保障","責任與財產風險"];
-
-const exploreQuestions=[
-{category:"PERSONAL PROFILE",title:"你目前的生活狀態比較接近哪一種？",help:"這能幫助我們理解你的生活與財務責任。",key:"life",type:"radio",options:[["student","學生"],["employee","受雇工作者"],["self","自由工作者／自營工作者"],["other","其他"],["unknown","不方便回答"]]},
-{category:"FAMILY RESPONSIBILITY",title:"目前有沒有人需要依靠你的收入生活？",help:"例如父母、伴侶、子女或其他家人。",key:"dependents",type:"radio",options:[["yes","有，而且主要依靠我的收入"],["partial","有，但家人也有其他收入來源"],["no","目前沒有"],["unknown","不清楚／不方便回答"]]},
-{category:"EMERGENCY FUND",title:"如果突然沒有收入，你目前的存款大約能支撐多久？",help:"這裡指日常生活費，不包含借款或預期中的收入。",key:"savings",type:"radio",options:[["none","不到一個月"],["1-3","約 1～3 個月"],["3-6","約 3～6 個月"],["6plus","超過 6 個月"],["unknown","不清楚／不方便回答"]]},
-{category:"MEDICAL RISK",title:"如果突然需要住院或接受手術，你覺得目前的經濟準備如何？",help:"先不用考慮保險名稱，只想想自己是否有能力負擔。",key:"medical",type:"radio",options:[["ready","有存款或其他資源可以應付"],["some","可以負擔一部分，但可能有壓力"],["hard","可能會造成明顯經濟負擔"],["unknown","不清楚"]]},
-{category:"ACCIDENT RISK",title:"如果因為意外而暫時無法工作，你的生活會受到多大影響？",help:"例如受傷休養一段時間，暫時沒有工作收入。",key:"accident",type:"radio",options:[["low","影響不大，有其他收入或存款"],["medium","會有壓力，但還能應付"],["high","會很難維持生活"],["unknown","不清楚"]]},
-{category:"CRITICAL ILLNESS",title:"如果罹患需要長期治療的重大疾病，你有準備相關費用嗎？",help:"包含治療期間的生活費、交通費與可能的收入減少。",key:"critical",type:"radio",options:[["ready","有預備金或其他資源"],["some","有一些準備，但可能不足"],["none","目前沒有特別準備"],["unknown","不清楚"]]},
-{category:"LONG-TERM CARE",title:"如果未來因健康問題，需要長期有人照顧，你覺得家中有能力安排嗎？",help:"例如長期復健、照顧人力或生活協助。",key:"care",type:"radio",options:[["ready","有家人或資源可以安排"],["some","可能可以，但還沒有具體計畫"],["hard","目前很難安排"],["unknown","不清楚"]]},
-{category:"LIABILITY RISK",title:"如果不小心造成別人受傷或財物損失，你知道可能需要負擔賠償嗎？",help:"例如交通事故、生活中不小心造成他人損失。",key:"liability",type:"radio",options:[["know","知道，也有想過如何處理"],["some","知道可能要賠，但不清楚金額"],["no","以前沒有想過這件事"],["unknown","不清楚"]]},
-{category:"POLICY AWARENESS",title:"你知道自己目前有哪些保險嗎？",help:"如果是父母幫你安排的，也可以選擇不清楚。",key:"policy",type:"radio",options:[["clear","知道，而且看過保單內容"],["some","大概知道有買哪些保險"],["unknown","知道可能有買，但不清楚內容"],["none","目前知道自己沒有保險"],["not_sure","完全不清楚"]]},
-{category:"NEXT STEP",title:"你最想先了解哪一件事？",help:"這會放進你的個人報告，作為下一步整理方向。",key:"priority",type:"radio",options:[["medical","住院、手術與醫療費用"],["accident","意外、受傷與收入中斷"],["life","家庭責任與家人生活"],["critical","重大疾病與長期治療"],["care","失能、長照與照顧安排"],["policy","了解自己或父母買了什麼保險"]]}
+/* ==================================================
+   PAGE CONTROL
+================================================== */
+const pageIds=[
+  "homePage","assessmentPage","questionPage","resultPage",
+  "personalityPage","personalityQuestionPage","personalityResultPage"
 ];
-
-const advancedQuestions=[
-{category:"PERSONAL PROFILE",title:"目前是否有人需要依靠你的收入？",help:"這會影響家庭責任的整理，不會直接推算你的壽險需求。",key:"dependents",type:"radio",options:[["yes","有"],["partial","部分依靠"],["no","沒有"],["unknown","不清楚／不方便回答"]]},
-{category:"FINANCIAL PROFILE",title:"你的每月必要生活支出大約是多少？",help:"可填估計值；不方便回答可留空。",key:"monthlyExpense",type:"number",placeholder:"例如 25000"},
-{category:"EMERGENCY FUND",title:"目前可動用的緊急預備金約可支撐多久？",help:"只計算可實際動用的存款，不包含借款。",key:"savings",type:"radio",options:[["none","不到一個月"],["1-3","1～3 個月"],["3-6","3～6 個月"],["6plus","超過 6 個月"],["unknown","不清楚"]]},
-...categories.map((name,index)=>({category:"POLICY DATA · "+String(index+1).padStart(2,"0"),title:"你的「"+name+"」目前有哪些資料？",help:"請依照實際保單或正式文件回答。沒有資料可以選擇不清楚，不需要猜測。",key:"coverage"+index,type:"coverage",index}))
-];
-
-let currentPath="explore",questions=[],answers={},currentIndex=0,latestReport=null;
 const $=id=>document.getElementById(id);
 
 function hideMainPages(){
-  $("homePage").classList.add("hidden");
-  $("assessmentPage").classList.add("hidden");
-  $("questionPage").classList.add("hidden");
-  $("resultPage").classList.add("hidden");
+  pageIds.forEach(id=>$(id).classList.add("hidden"));
 }
 
 function goHome(event,section){
@@ -470,14 +539,503 @@ function backToChoice(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function openPersonality(event){
+  if(event)event.preventDefault();
+  hideMainPages();
+  $("personalityPage").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ==================================================
+   PERSONALITY TEST
+================================================== */
+const personalityTypes={
+  planner:{
+    name:"穩健規劃型",
+    english:"THE STRATEGIC PLANNER",
+    symbol:"◇",
+    description:"你傾向先做好準備，再面對未知。比起臨時應變，你更重視長期穩定、計畫與可預期性。",
+    strengths:[
+      "習慣提前思考可能發生的問題。",
+      "重視長期安排，不容易只看眼前。",
+      "願意花時間整理資訊，再做決定。"
+    ],
+    blindspots:[
+      "有時可能因為想準備得更完整，而延後真正採取行動。",
+      "容易希望所有事情都在掌握之中，面對未知時可能比較焦慮。"
+    ],
+    advice:"可以先從最重要的生活風險開始整理，不必一次把所有事情準備到完美。建立緊急預備金、整理保單及定期檢視，都是可以逐步執行的方向。"
+  },
+  family:{
+    name:"家庭守護型",
+    english:"THE FAMILY GUARDIAN",
+    symbol:"✧",
+    description:"你做決定時，往往不只想到自己，也會考慮家人與重要的人。你重視責任感，希望自己有能力在需要時照顧身邊的人。",
+    strengths:[
+      "有明確的責任感，會考慮家人的處境。",
+      "願意為重要的人提前做準備。",
+      "能注意到家庭成員之間的相互依賴。"
+    ],
+    blindspots:[
+      "可能太重視家人的需求，而忽略自己的財務與保障狀態。",
+      "有時會把照顧責任全部放在自己身上。"
+    ],
+    advice:"除了關心家人的需要，也要確認自己的財務安全。可以先整理家庭收入來源、固定支出、緊急預備金，以及家人彼此之間的經濟依賴關係。"
+  },
+  flexible:{
+    name:"自主彈性型",
+    english:"THE INDEPENDENT EXPLORER",
+    symbol:"△",
+    description:"你重視自主權與生活彈性，不喜歡被過多規則限制。面對風險時，你傾向保留選擇空間，依照實際狀況調整。",
+    strengths:[
+      "能依照生活變化調整自己的安排。",
+      "重視資源運用與選擇的自由。",
+      "不容易盲目跟從別人的決定。"
+    ],
+    blindspots:[
+      "可能因為目前沒有迫切需求，而延後整理保障資訊。",
+      "有時過度依賴臨場應變，忽略長期準備。"
+    ],
+    advice:"不需要追求複雜的規劃，可以先建立基本的緊急預備金，並了解自己目前有哪些保障。保留彈性，也可以同時做好必要準備。"
+  },
+  aware:{
+    name:"風險覺察型",
+    english:"THE RISK OBSERVER",
+    symbol:"◎",
+    description:"你對未知的事情保持敏感，習慣先理解可能發生什麼，再決定怎麼行動。你重視資訊，也希望自己的選擇有足夠依據。",
+    strengths:[
+      "會主動留意生活中可能發生的風險。",
+      "願意了解資訊，不輕易忽略問題。",
+      "做決定前通常會考慮不同情況。"
+    ],
+    blindspots:[
+      "可能因為注意到太多可能性，而感到猶豫。",
+      "有時會花很多時間蒐集資料，卻遲遲沒有整理出行動順序。"
+    ],
+    advice:"把注意到的風險分成「現在需要處理」、「有空再確認」與「目前不適用」三類。先處理最重要的事情，不必要求自己一次解決所有問題。"
+  }
+};
+
+const personalityQuestions=[
+{
+  category:"01 · DAILY LIFE",
+  title:"如果明天突然發生一件意料之外的事，你通常會怎麼做？",
+  help:"想像原本安排好的生活突然被打亂。",
+  options:[
+    ["planner","先確認手邊資源，重新安排接下來的計畫。"],
+    ["family","先確認家人或重要的人有沒有受到影響。"],
+    ["flexible","看當下情況，找到最方便的方式處理。"],
+    ["aware","先了解事情可能造成什麼影響，再決定怎麼做。"]
+  ]
+},
+{
+  category:"02 · FINANCIAL HABITS",
+  title:"如果突然收到一筆額外收入，你比較可能怎麼運用？",
+  help:"沒有標準答案，依照平常的習慣選擇。",
+  options:[
+    ["planner","先存起來，或安排長期用途。"],
+    ["family","拿來改善家人的生活，或為家人準備。"],
+    ["flexible","保留一部分自由運用，享受現在的生活。"],
+    ["aware","先了解自己的財務狀況，再決定怎麼分配。"]
+  ]
+},
+{
+  category:"03 · FAMILY",
+  title:"如果家人突然需要一筆較大的費用，你會怎麼想？",
+  help:"例如醫療、照顧或其他突發支出。",
+  options:[
+    ["planner","平常就應該準備一筆緊急資金。"],
+    ["family","我會優先想辦法協助家人。"],
+    ["flexible","先看實際金額與能力，再調整支出。"],
+    ["aware","先了解費用來源、後續影響及可以運用的資源。"]
+  ]
+},
+{
+  category:"04 · RISK ATTITUDE",
+  title:"當你聽到一個可能影響未來生活的風險時，你通常會？",
+  help:"例如疾病、意外、失業或家庭經濟變化。",
+  options:[
+    ["planner","開始思考怎麼提前準備。"],
+    ["family","想到這件事會不會影響身邊重要的人。"],
+    ["flexible","先不過度擔心，真的遇到再調整。"],
+    ["aware","想先了解發生機率、可能影響與處理方式。"]
+  ]
+},
+{
+  category:"05 · DECISION",
+  title:"面對一個不熟悉的重要決定，你最重視什麼？",
+  help:"例如簽約、財務安排或長期規劃。",
+  options:[
+    ["planner","是否符合長期目標，未來是否穩定。"],
+    ["family","是否會影響家人，以及家人是否能接受。"],
+    ["flexible","是否保有彈性，未來能不能調整。"],
+    ["aware","資訊是否充分，可能的風險是否清楚。"]
+  ]
+},
+{
+  category:"06 · PREPARATION",
+  title:"如果有一天你暫時不能工作，你希望自己目前有什麼準備？",
+  help:"想像收入中斷一段時間的情況。",
+  options:[
+    ["planner","已經準備好的存款與財務計畫。"],
+    ["family","不會讓家人的生活因此受到太大影響。"],
+    ["flexible","有可以自由運用的資金與替代方案。"],
+    ["aware","知道自己有哪些資源，以及可以尋求哪些協助。"]
+  ]
+},
+{
+  category:"07 · INFORMATION",
+  title:"當你拿到一份複雜的文件或合約時，你通常會？",
+  help:"例如保單、租約或其他重要文件。",
+  options:[
+    ["planner","整理重點，確認重要日期與長期影響。"],
+    ["family","確認是否會影響家人或共同生活的人。"],
+    ["flexible","先看和自己目前需求最有關的部分。"],
+    ["aware","仔細研究內容、條件與可能的例外。"]
+  ]
+},
+{
+  category:"08 · FUTURE",
+  title:"你希望未來的自己，最接近哪一種狀態？",
+  help:"選擇最符合你期待的生活方式。",
+  options:[
+    ["planner","生活有計畫，遇到變化也有準備。"],
+    ["family","自己與重要的人都能獲得安心照顧。"],
+    ["flexible","保有選擇自由，可以依照人生階段調整。"],
+    ["aware","能理解風險，面對未知時有判斷依據。"]
+  ]
+}
+];
+
+let personalityAnswers={};
+let personalityIndex=0;
+let personalityScores={planner:0,family:0,flexible:0,aware:0};
+let personalityMain="planner";
+let personalitySecondary="family";
+
+function startPersonality(){
+  personalityAnswers={};
+  personalityIndex=0;
+  hideMainPages();
+  $("personalityQuestionPage").classList.remove("hidden");
+  renderPersonalityQuestion();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderPersonalityQuestion(){
+  const q=personalityQuestions[personalityIndex];
+  const total=personalityQuestions.length;
+  const percent=Math.round((personalityIndex+1)/total*100);
+
+  $("personalityProgressLabel").textContent="第 "+(personalityIndex+1)+" 題，共 "+total+" 題";
+  $("personalityProgressPercent").textContent=percent+"%";
+  $("personalityProgressBar").style.width=percent+"%";
+  $("personalityPrevBtn").disabled=personalityIndex===0;
+  $("personalityNextBtn").textContent=personalityIndex===total-1?"查看我的人格 →":"下一題 →";
+
+  let html=`
+    <div class="question-category">${q.category}</div>
+    <h2 class="question-title">${q.title}</h2>
+    <p class="question-help">${q.help}</p>
+    <div class="answer-list">
+  `;
+
+  q.options.forEach(([type,label])=>{
+    const selected=personalityAnswers[personalityIndex]===type;
+    html+=`
+      <label class="answer-option ${selected?"selected":""}">
+        <input type="radio" name="personalityAnswer" value="${type}"
+          ${selected?"checked":""}
+          onchange="savePersonalityAnswer('${type}')">
+        <span>${label}</span>
+      </label>
+    `;
+  });
+
+  html+="</div>";
+  $("personalityQuestionArea").innerHTML=html;
+}
+
+function savePersonalityAnswer(type){
+  personalityAnswers[personalityIndex]=type;
+  renderPersonalityQuestion();
+}
+
+function previousPersonalityQuestion(){
+  if(personalityIndex>0){
+    personalityIndex--;
+    renderPersonalityQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+function nextPersonalityQuestion(){
+  if(!personalityAnswers[personalityIndex]){
+    return showModal("請選擇答案","選擇最符合你平常想法的選項，就可以繼續。");
+  }
+
+  if(personalityIndex<personalityQuestions.length-1){
+    personalityIndex++;
+    renderPersonalityQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    calculatePersonality();
+  }
+}
+
+function calculatePersonality(){
+  personalityScores={planner:0,family:0,flexible:0,aware:0};
+
+  Object.values(personalityAnswers).forEach(type=>{
+    personalityScores[type]++;
+  });
+
+  const sorted=Object.entries(personalityScores).sort((a,b)=>b[1]-a[1]);
+  personalityMain=sorted[0][0];
+  personalitySecondary=sorted[1][0];
+
+  renderPersonalityResult();
+}
+
+function renderPersonalityResult(){
+  const main=personalityTypes[personalityMain];
+  const secondary=personalityTypes[personalitySecondary];
+
+  const scoreLabels={
+    planner:"穩健規劃",
+    family:"家庭守護",
+    flexible:"自主彈性",
+    aware:"風險覺察"
+  };
+
+  const scoresHtml=Object.entries(personalityScores).map(([key,value])=>`
+    <div class="personality-score-item">
+      <strong>${value}</strong>
+      <span>${scoreLabels[key]}</span>
+    </div>
+  `).join("");
+
+  const strengthsHtml=main.strengths.map(x=>`<li>${x}</li>`).join("");
+  const blindspotsHtml=main.blindspots.map(x=>`<li>${x}</li>`).join("");
+
+  $("personalityResultContent").innerHTML=`
+    <div class="personality-result-top">
+      <div class="type-label">${main.english}</div>
+      <div class="personality-symbol">${main.symbol}</div>
+      <h2>${main.name}</h2>
+      <p>${main.description}</p>
+      <div class="tag">你的主要人格</div>
+      <div class="tag">次要傾向：${secondary.name}</div>
+    </div>
+
+    <div class="personality-result-body">
+      <div class="result-section">
+        <h3>你的四種人格傾向</h3>
+        <p>以下數字代表你在本次 8 題測驗中，各類型選項被選擇的次數，不是能力分數或保障評分。</p>
+        <div class="personality-score">${scoresHtml}</div>
+      </div>
+
+      <div class="result-section">
+        <h3>你的主要人格特質</h3>
+        <div class="personality-feature">
+          <h4>${main.name}</h4>
+          <p>${main.description}</p>
+        </div>
+        <div class="personality-feature">
+          <h4>你的次要傾向：${secondary.name}</h4>
+          <p>${secondary.description}</p>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3>你的優勢</h3>
+        <ul class="report-list">${strengthsHtml}</ul>
+      </div>
+
+      <div class="result-section">
+        <h3>值得留意的地方</h3>
+        <ul class="report-list">${blindspotsHtml}</ul>
+      </div>
+
+      <div class="result-section">
+        <h3>給你的下一步建議</h3>
+        <div class="notice">${main.advice}</div>
+      </div>
+
+      <div class="result-section">
+        <h3>你的專屬分享卡</h3>
+        <p>可以下載這張人格卡，分享你的保障人格。</p>
+        <div class="share-card-wrap">
+          <canvas id="personalityCanvas" width="900" height="1200"></canvas>
+        </div>
+        <p class="personality-tip">分享卡不包含你的個人答案，只顯示人格類型與簡短描述。</p>
+      </div>
+
+      <div class="notice">
+        人格測驗僅供自我認識與保險教育用途。測驗結果不代表個人保障是否充足、風險高低、投保需求或適合購買的保險商品。每個人的想法也可能隨生活階段改變。
+      </div>
+    </div>
+  `;
+
+  hideMainPages();
+  $("personalityResultPage").classList.remove("hidden");
+  drawPersonalityCard();
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  try{
+    localStorage.setItem("insight_personality_result",JSON.stringify({
+      main:personalityMain,
+      secondary:personalitySecondary,
+      scores:personalityScores,
+      date:new Date().toISOString()
+    }));
+  }catch(e){}
+}
+
+/* PERSONALITY SHARE IMAGE */
+function drawPersonalityCard(){
+  const canvas=$("personalityCanvas");
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const main=personalityTypes[personalityMain];
+  const secondary=personalityTypes[personalitySecondary];
+
+  const gradient=ctx.createLinearGradient(0,0,900,1200);
+  gradient.addColorStop(0,"#101b2c");
+  gradient.addColorStop(1,"#203c5c");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,900,1200);
+
+  ctx.strokeStyle="rgba(160,200,235,.18)";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.arc(750,180,230,0,Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(750,180,290,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.fillStyle="#9fc8ed";
+  ctx.font="bold 28px Arial";
+  ctx.fillText("INSIGHT",75,95);
+
+  ctx.fillStyle="#a9bcd0";
+  ctx.font="20px Arial";
+  ctx.fillText("YOUR PERSONAL PROTECTION LAB",75,135);
+
+  ctx.fillStyle="#9fc8ed";
+  ctx.font="bold 24px Arial";
+  ctx.fillText("MY PROTECTION PERSONALITY",75,280);
+
+  ctx.strokeStyle="#8dbce7";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.arc(450,465,82,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.fillStyle="#b9d9f5";
+  ctx.font="72px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(main.symbol,450,490);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 58px Arial";
+  ctx.fillText(main.name,450,635);
+
+  ctx.fillStyle="#a9c7e5";
+  ctx.font="bold 23px Arial";
+  ctx.fillText(main.english,450,690);
+
+  ctx.fillStyle="#d2dce7";
+  ctx.font="26px Arial";
+  wrapCanvasText(ctx,main.description,450,790,700,44);
+
+  ctx.fillStyle="#9fc8ed";
+  ctx.font="bold 24px Arial";
+  ctx.fillText("SECONDARY TYPE",450,1000);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 32px Arial";
+  ctx.fillText(secondary.name,450,1055);
+
+  ctx.fillStyle="#8fa5bb";
+  ctx.font="19px Arial";
+  ctx.fillText("KNOW YOUR RISK. UNDERSTAND YOUR PROTECTION.",450,1140);
+
+  ctx.textAlign="left";
+}
+
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+  const words=Array.from(text);
+  let line="";
+  let currentY=y;
+  ctx.textAlign="center";
+
+  for(let i=0;i<words.length;i++){
+    const test=line+words[i];
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,currentY);
+      line=words[i];
+      currentY+=lineHeight;
+    }else{
+      line=test;
+    }
+  }
+  if(line)ctx.fillText(line,x,currentY);
+}
+
+function downloadPersonalityCard(){
+  const canvas=$("personalityCanvas");
+  if(!canvas)return;
+  drawPersonalityCard();
+
+  canvas.toBlob(blob=>{
+    if(!blob)return;
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="INSIGHT-保障人格分享卡.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  },"image/png");
+}
+
+/* ==================================================
+   EXISTING INSURANCE ASSESSMENT
+================================================== */
+const categories=["醫療保障","意外保障","壽險保障","重大疾病保障","失能與長照保障","責任與財產風險"];
+
+const exploreQuestions=[
+{category:"PERSONAL PROFILE",title:"你目前的生活狀態比較接近哪一種？",help:"這能幫助我們理解你的生活與財務責任。",key:"life",type:"radio",options:[["student","學生"],["employee","受雇工作者"],["self","自由工作者／自營工作者"],["other","其他"],["unknown","不方便回答"]]},
+{category:"FAMILY RESPONSIBILITY",title:"目前有沒有人需要依靠你的收入生活？",help:"例如父母、伴侶、子女或其他家人。",key:"dependents",type:"radio",options:[["yes","有，而且主要依靠我的收入"],["partial","有，但家人也有其他收入來源"],["no","目前沒有"],["unknown","不清楚／不方便回答"]]},
+{category:"EMERGENCY FUND",title:"如果突然沒有收入，你目前的存款大約能支撐多久？",help:"這裡指日常生活費，不包含借款或預期中的收入。",key:"savings",type:"radio",options:[["none","不到一個月"],["1-3","約 1～3 個月"],["3-6","約 3～6 個月"],["6plus","超過 6 個月"],["unknown","不清楚"]]},
+{category:"MEDICAL RISK",title:"如果突然需要住院或接受手術，你覺得目前的經濟準備如何？",help:"先不用考慮保險名稱，只想想自己是否有能力負擔。",key:"medical",type:"radio",options:[["ready","有存款或其他資源可以應付"],["some","可以負擔一部分，但可能有壓力"],["hard","可能會造成明顯經濟負擔"],["unknown","不清楚"]]},
+{category:"ACCIDENT RISK",title:"如果因為意外而暫時無法工作，你的生活會受到多大影響？",help:"例如受傷休養一段時間，暫時沒有工作收入。",key:"accident",type:"radio",options:[["low","影響不大，有其他收入或存款"],["medium","會有壓力，但還能應付"],["high","會很難維持生活"],["unknown","不清楚"]]},
+{category:"CRITICAL ILLNESS",title:"如果罹患需要長期治療的重大疾病，你有準備相關費用嗎？",help:"包含治療期間的生活費、交通費與可能的收入減少。",key:"critical",type:"radio",options:[["ready","有預備金或其他資源"],["some","有一些準備，但可能不足"],["none","目前沒有特別準備"],["unknown","不清楚"]]},
+{category:"LONG-TERM CARE",title:"如果未來因健康問題，需要長期有人照顧，你覺得家中有能力安排嗎？",help:"例如長期復健、照顧人力或生活協助。",key:"care",type:"radio",options:[["ready","有家人或資源可以安排"],["some","可能可以，但還沒有具體計畫"],["hard","目前很難安排"],["unknown","不清楚"]]},
+{category:"LIABILITY RISK",title:"如果不小心造成別人受傷或財物損失，你知道可能需要負擔賠償嗎？",help:"例如交通事故、生活中不小心造成他人損失。",key:"liability",type:"radio",options:[["know","知道，也有想過如何處理"],["some","知道可能要賠，但不清楚金額"],["no","以前沒有想過這件事"],["unknown","不清楚"]]},
+{category:"POLICY AWARENESS",title:"你知道自己目前有哪些保險嗎？",help:"如果是父母幫你安排的，也可以選擇不清楚。",key:"policy",type:"radio",options:[["clear","知道，而且看過保單內容"],["some","大概知道有買哪些保險"],["unknown","知道可能有買，但不清楚內容"],["none","目前知道自己沒有保險"],["not_sure","完全不清楚"]]},
+{category:"NEXT STEP",title:"你最想先了解哪一件事？",help:"這會放進你的個人報告，作為下一步整理方向。",key:"priority",type:"radio",options:[["medical","住院、手術與醫療費用"],["accident","意外、受傷與收入中斷"],["life","家庭責任與家人生活"],["critical","重大疾病與長期治療"],["care","失能、長照與照顧安排"],["policy","了解自己或父母買了什麼保險"]]}
+];
+
+const advancedQuestions=[
+{category:"PERSONAL PROFILE",title:"目前是否有人需要依靠你的收入？",help:"這會影響家庭責任的整理，不會直接推算你的壽險需求。",key:"dependents",type:"radio",options:[["yes","有"],["partial","部分依靠"],["no","沒有"],["unknown","不清楚／不方便回答"]]},
+{category:"FINANCIAL PROFILE",title:"你的每月必要生活支出大約是多少？",help:"可填估計值；不方便回答可留空。",key:"monthlyExpense",type:"number",placeholder:"例如 25000"},
+{category:"EMERGENCY FUND",title:"目前可動用的緊急預備金約可支撐多久？",help:"只計算可實際動用的存款，不包含借款。",key:"savings",type:"radio",options:[["none","不到一個月"],["1-3","1～3 個月"],["3-6","3～6 個月"],["6plus","超過 6 個月"],["unknown","不清楚"]]},
+...categories.map((name,index)=>({category:"POLICY DATA · "+String(index+1).padStart(2,"0"),title:"你的「"+name+"」目前有哪些資料？",help:"請依照實際保單或正式文件回答。沒有資料可以選擇不清楚，不需要猜測。",key:"coverage"+index,type:"coverage",index}))
+];
+
+let currentPath="explore",questions=[],answers={},currentIndex=0,latestReport=null;
+
 function startAssessment(path){
   currentPath=path;
   questions=path==="explore"?exploreQuestions:advancedQuestions;
   answers={};currentIndex=0;
-  $("homePage").classList.add("hidden");
-  $("assessmentPage").classList.add("hidden");
-  $("resultPage").classList.add("hidden");
+  hideMainPages();
   $("questionPage").classList.remove("hidden");
+
   if(path==="explore"){
     $("pathKicker").textContent="PATH 01 · EXPLORATION";
     $("pathTitle").textContent="探索版保障評估";
@@ -499,7 +1057,9 @@ function renderQuestion(){
   $("progressBar").style.width=percent+"%";
   $("prevBtn").disabled=currentIndex===0;
   $("nextBtn").textContent=currentIndex===total-1?"查看分析報告 →":"下一題 →";
+
   let html=`<div class="question-category">${q.category}</div><h2 class="question-title">${q.title}</h2><p class="question-help">${q.help||""}</p>`;
+
   if(q.type==="radio"){
     const value=answers[q.key]||"";
     html+='<div class="answer-list">';
@@ -510,11 +1070,13 @@ function renderQuestion(){
     });
     html+="</div>";
   }
+
   if(q.type==="number"){
     html+=`<label class="field-label" for="numberAnswer">金額（新台幣）</label>
     <input class="field" id="numberAnswer" type="number" min="0" max="999999999" placeholder="${q.placeholder}" value="${answers[q.key]??""}" oninput="answers['${q.key}']=this.value">
     <div class="field-hint">可以留空，這不會影響你完成評估。</div>`;
   }
+
   if(q.type==="coverage"){
     const a=answers[q.key]||{};
     html+=`<label class="field-label">目前保障狀態</label>
@@ -546,6 +1108,7 @@ function nextQuestion(){
   if(q.type==="radio"&&!answers[q.key])return showModal("還差一個答案","請選擇一個選項，或選擇「不清楚」。");
   if(q.type==="coverage"&&(!answers[q.key]||!answers[q.key].status))return showModal("請確認保障狀態","可以選擇有保障、沒有保障、不清楚或不適用。");
   if(q.type==="number"&&answers[q.key]!==undefined&&answers[q.key]!==""&&Number(answers[q.key])<0)return showModal("金額格式不正確","請輸入 0 或正數。");
+
   if(currentIndex<questions.length-1){
     currentIndex++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
   }else buildReport();
@@ -601,9 +1164,7 @@ function scoreText(score){
 function createRadar(data){
   const width=500,height=420,cx=250,cy=205,r=140,n=data.length;
   const angles=data.map((_,i)=>-Math.PI/2+i*2*Math.PI/n);
-  function point(radius,i){
-    return [cx+radius*Math.cos(angles[i]),cy+radius*Math.sin(angles[i])];
-  }
+  function point(radius,i){return [cx+radius*Math.cos(angles[i]),cy+radius*Math.sin(angles[i])];}
   let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="六大保障雷達圖">`;
   [0.25,0.5,0.75,1].forEach(level=>{
     const pts=data.map((_,i)=>point(r*level,i).join(",")).join(" ");
@@ -613,8 +1174,7 @@ function createRadar(data){
     const p=point(r,i);
     svg+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="#dce4ed"/>`;
   });
-  const valid=data.map(d=>d.score===null?null:d.score);
-  const pts=valid.map((v,i)=>point(r*(v??0)/100,i).join(",")).join(" ");
+  const pts=data.map((d,i)=>point(r*(d.score??0)/100,i).join(",")).join(" ");
   svg+=`<polygon points="${pts}" fill="#80acd333" stroke="#5c91c2" stroke-width="2"/>`;
   data.forEach((d,i)=>{
     if(d.score!==null){
@@ -734,25 +1294,18 @@ function buildReport(){
       </div>
     </div>`;
 
-  latestReport={
-    title,date:dateText,
-    path:isExplore?"探索版":"專業分析版",
-    radar,recommendations,
-    answers:JSON.parse(JSON.stringify(answers))
-  };
+  latestReport={title,date:dateText,path:isExplore?"探索版":"專業分析版",radar,recommendations,answers:JSON.parse(JSON.stringify(answers))};
 
-  $("questionPage").classList.add("hidden");
-  $("assessmentPage").classList.add("hidden");
+  hideMainPages();
   $("resultPage").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
 
-  try{
-    localStorage.setItem("insight_latest_report",JSON.stringify(latestReport));
-  }catch(e){}
+  try{localStorage.setItem("insight_latest_report",JSON.stringify(latestReport));}catch(e){}
 }
 
 function restartAssessment(){startAssessment(currentPath)}
 
+/* MODAL */
 function showModal(title,text){
   $("modalTitle").textContent=title;
   $("modalText").textContent=text;
