@@ -5,237 +5,626 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b2c">
+<meta name="description" content="INSIGHT 保障研究所，透過互動測驗、情境模擬與保障分析，幫助你理解自己的風險與保障。">
 <title>INSIGHT｜保障研究所</title>
+
 <style>
-:root{
+:root {
   --navy:#101b2c;
   --navy2:#17263b;
+  --navy3:#203a57;
   --blue:#83b9ed;
+  --blue2:#b6d8f5;
   --ink:#192638;
   --muted:#8290a2;
   --paper:#f5f7fa;
   --line:#e6eaf0;
   --white:#fff;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
   font-family:Arial,"Noto Sans TC",sans-serif;
 }
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-.nav{
-  height:76px;background:var(--navy);color:white;
-  display:flex;align-items:center;justify-content:space-between;
+a { text-decoration:none;color:inherit; }
+button { font:inherit;cursor:pointer; }
+button:focus-visible,a:focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:4px;
+}
+
+/* NAVIGATION */
+.nav {
+  height:76px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   padding:0 max(calc((100% - 1160px)/2),6%);
   border-bottom:1px solid #ffffff17;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-.logo{font-size:19px;font-weight:800;letter-spacing:3px}
-.logo small{display:block;font-size:9px;letter-spacing:4px;color:#9cb5d0;margin-top:4px}
-.navlinks{display:flex;gap:32px;font-size:12px;color:#c5cfda}
-.navlinks a:hover{color:var(--blue)}
-.navbtn{
-  border:1px solid #8ba9c8;border-radius:5px;
-  padding:11px 17px;color:white;font-size:12px;
+.logo {
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:3px;
 }
-.hero{
-  background:var(--navy);color:white;
-  padding:100px 24px 115px;
-  position:relative;overflow:hidden;
+.logo small {
+  display:block;
+  font-size:9px;
+  letter-spacing:4px;
+  color:#9cb5d0;
+  margin-top:4px;
 }
-.hero:before{
-  content:"";position:absolute;width:600px;height:600px;
-  border:1px solid #ffffff13;border-radius:50%;
-  right:-120px;top:-270px;
+.navlinks {
+  display:flex;
+  gap:28px;
+  font-size:12px;
+  color:#c5cfda;
+}
+.navlinks a:hover { color:var(--blue); }
+.navbtn {
+  border:1px solid #8ba9c8;
+  border-radius:4px;
+  padding:11px 17px;
+  color:white;
+  font-size:12px;
+}
+.navbtn:hover { background:#ffffff12; }
+
+/* HERO */
+.hero {
+  background:var(--navy);
+  color:white;
+  padding:105px 24px 90px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border:1px solid #ffffff13;
+  border-radius:50%;
+  right:-120px;
+  top:-270px;
   box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05;
 }
-.hero-inner{max-width:1160px;margin:auto;position:relative}
-.eyebrow{
-  font-size:11px;letter-spacing:4px;color:var(--blue);
+.hero:after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#3779b51a;
+  filter:blur(80px);
+  right:12%;
+  bottom:-200px;
+}
+.hero-inner {
+  max-width:1160px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:4px;
+  color:var(--blue);
   font-weight:bold;
 }
-.hero h1{
-  font-size:clamp(38px,6vw,68px);line-height:1.35;
-  letter-spacing:1px;margin:26px 0 20px;font-weight:700;
+.hero h1 {
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.35;
+  letter-spacing:1px;
+  margin:26px 0 20px;
+  font-weight:700;
 }
-.hero h1 span{color:var(--blue)}
-.hero p{
-  color:#b4c0ce;line-height:2;font-size:15px;
+.hero h1 span { color:var(--blue); }
+.hero p {
+  color:#b4c0ce;
+  line-height:2;
+  font-size:15px;
   max-width:570px;
 }
-.hero-actions{display:flex;gap:13px;margin-top:38px;flex-wrap:wrap}
-.primary{
-  background:#9bc7ef;color:#10243b;border:0;
-  padding:16px 25px;border-radius:4px;font-weight:700;
+.hero-actions {
+  display:flex;
+  gap:13px;
+  margin-top:38px;
+  flex-wrap:wrap;
 }
-.outline{
-  background:transparent;border:1px solid #667b92;
-  color:white;padding:15px 23px;border-radius:4px;
-}
-.hero-note{font-size:11px!important;color:#8295aa!important;margin-top:30px}
-.hero-stats{
-  display:flex;gap:60px;margin-top:65px;
-  border-top:1px solid #ffffff22;padding-top:27px;
-}
-.stat strong{display:block;font-size:21px;color:white;margin-bottom:7px}
-.stat span{font-size:11px;color:#9aabbd}
-.section{max-width:1160px;margin:auto;padding:85px 24px}
-.section-head{margin-bottom:35px}
-.kicker{font-size:10px;letter-spacing:3px;color:#5687b7;font-weight:bold}
-.section h2{font-size:31px;margin:13px 0;font-weight:700}
-.desc{font-size:13px;color:var(--muted);line-height:1.9}
-.modules{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-.module{
-  background:white;border:1px solid var(--line);
-  padding:26px 24px;min-height:190px;
+.primary {
+  display:inline-block;
+  background:#9bc7ef;
+  color:#10243b;
+  border:0;
+  padding:16px 25px;
+  border-radius:4px;
+  font-weight:700;
   transition:.2s;
 }
-.module:hover{transform:translateY(-4px);border-color:#9ab9d7}
-.module-no{font-size:11px;color:#7c9dbd;letter-spacing:2px}
-.module h3{font-size:17px;margin:20px 0 10px}
-.module p{font-size:12px;color:var(--muted);line-height:1.9;margin:0}
-.module-tag{display:inline-block;margin-top:17px;font-size:10px;color:#527fa9}
-.process{
-  background:white;border-top:1px solid var(--line);
+.primary:hover {
+  background:#c0e0fb;
+  transform:translateY(-2px);
+}
+.outline {
+  display:inline-block;
+  background:transparent;
+  border:1px solid #667b92;
+  color:white;
+  padding:15px 23px;
+  border-radius:4px;
+}
+.outline:hover { background:#ffffff12; }
+.hero-note {
+  font-size:11px!important;
+  color:#8295aa!important;
+  margin-top:30px;
+}
+.hero-stats {
+  display:flex;
+  gap:60px;
+  margin-top:65px;
+  border-top:1px solid #ffffff22;
+  padding-top:27px;
+}
+.stat strong {
+  display:block;
+  font-size:21px;
+  color:white;
+  margin-bottom:7px;
+}
+.stat span {
+  font-size:11px;
+  color:#9aabbd;
+}
+
+/* GENERAL SECTIONS */
+.section {
+  max-width:1160px;
+  margin:auto;
+  padding:85px 24px;
+}
+.section-head { margin-bottom:35px; }
+.kicker {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#5687b7;
+  font-weight:bold;
+}
+.section h2 {
+  font-size:31px;
+  margin:13px 0;
+  font-weight:700;
+}
+.desc {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+/* FEATURE CARDS */
+.modules {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.module {
+  display:block;
+  background:white;
+  border:1px solid var(--line);
+  padding:28px 25px;
+  min-height:215px;
+  transition:.25s;
+  position:relative;
+}
+.module:hover {
+  transform:translateY(-5px);
+  border-color:#9ab9d7;
+  box-shadow:0 12px 30px #17263b0d;
+}
+.module-no {
+  font-size:11px;
+  color:#7c9dbd;
+  letter-spacing:2px;
+}
+.module h3 {
+  font-size:18px;
+  margin:22px 0 11px;
+}
+.module p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.9;
+  margin:0;
+}
+.module-tag {
+  display:inline-block;
+  margin-top:19px;
+  font-size:10px;
+  color:#527fa9;
+  letter-spacing:.5px;
+}
+.module-arrow {
+  position:absolute;
+  right:23px;
+  bottom:23px;
+  color:#7c9dbd;
+  font-size:18px;
+}
+
+/* ASSESSMENT */
+.assessment {
+  background:#fff;
+  border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
 }
-.steps{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+.assessment-inner {
+  max-width:1160px;
+  margin:auto;
+  padding:80px 24px;
 }
-.step{border-top:2px solid #9abbdc;padding-top:20px}
-.step-no{font-size:12px;color:#7199bf;letter-spacing:2px}
-.step h3{font-size:16px;margin:14px 0 9px}
-.step p{font-size:12px;color:var(--muted);line-height:1.9}
-.cta{
-  background:var(--navy2);color:white;
-  padding:65px 30px;text-align:center;
+.assessment-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
 }
-.cta h2{font-size:30px;margin:12px 0}
-.cta p{font-size:13px;color:#aebdce;line-height:2}
-.cta .primary{margin-top:18px}
-.disclaimer{
-  max-width:1160px;margin:auto;padding:30px 24px;
-  color:#8793a1;font-size:10px;line-height:2;
+.assessment-card {
+  padding:32px;
+  border:1px solid var(--line);
+  background:#fafbfd;
+  transition:.2s;
 }
-footer{
-  background:var(--navy);color:#9eafc2;
-  padding:30px 24px;text-align:center;font-size:10px;
+.assessment-card:hover {
+  border-color:#9ab9d7;
+  transform:translateY(-3px);
+}
+.assessment-card .number {
+  color:#7399bd;
+  font-size:11px;
+  letter-spacing:2px;
+}
+.assessment-card h3 {
+  font-size:21px;
+  margin:18px 0 12px;
+}
+.assessment-card p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:2;
+}
+.assessment-card a {
+  display:inline-block;
+  margin-top:12px;
+  color:#426f9c;
+  font-size:12px;
+  font-weight:bold;
+}
+
+/* PROCESS */
+.process {
+  background:#f0f3f7;
+}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.step {
+  border-top:2px solid #9abbdc;
+  padding-top:20px;
+}
+.step-no {
+  font-size:12px;
+  color:#7199bf;
+  letter-spacing:2px;
+}
+.step h3 {
+  font-size:16px;
+  margin:14px 0 9px;
+}
+.step p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+/* CTA */
+.cta {
+  background:var(--navy2);
+  color:white;
+  padding:75px 30px;
+  text-align:center;
+}
+.cta h2 {
+  font-size:30px;
+  margin:15px 0;
+}
+.cta p {
+  font-size:13px;
+  color:#aebdce;
+  line-height:2;
+}
+.cta .primary { margin-top:18px; }
+
+/* FOOTER */
+.disclaimer {
+  max-width:1160px;
+  margin:auto;
+  padding:30px 24px;
+  color:#8793a1;
+  font-size:10px;
+  line-height:2;
+}
+footer {
+  background:var(--navy);
+  color:#9eafc2;
+  padding:35px 24px;
+  text-align:center;
+  font-size:10px;
   letter-spacing:1px;
 }
-@media(max-width:700px){
-  .nav{height:66px;padding:0 20px}
-  .navlinks{display:none}
-  .hero{padding:75px 22px 75px}
-  .hero-stats{gap:22px;flex-wrap:wrap}
-  .stat strong{font-size:18px}
-  .section{padding:65px 20px}
-  .modules{grid-template-columns:1fr 1fr;gap:10px}
-  .module{padding:19px 15px;min-height:180px}
-  .module h3{font-size:15px}
-  .steps{grid-template-columns:1fr;gap:25px}
+.footer-brand {
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:10px;
 }
-@media(max-width:400px){
-  .modules{grid-template-columns:1fr}
+
+/* POPUP */
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#071321b8;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+.modal.show { display:flex; }
+.modal-box {
+  width:100%;
+  max-width:430px;
+  background:white;
+  padding:35px;
+  border-radius:8px;
+  text-align:center;
+  box-shadow:0 20px 70px #0004;
+}
+.modal-box h3 {
+  margin:0 0 12px;
+  font-size:22px;
+}
+.modal-box p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+.modal-close {
+  margin-top:20px;
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:12px 25px;
+  border-radius:4px;
+}
+
+/* MOBILE */
+@media(max-width:700px) {
+  .nav {
+    height:66px;
+    padding:0 20px;
+  }
+  .navlinks { display:none; }
+  .hero { padding:75px 22px; }
+  .hero-stats { gap:22px;flex-wrap:wrap; }
+  .stat strong { font-size:18px; }
+  .section { padding:65px 20px; }
+  .modules {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .module {
+    padding:19px 15px;
+    min-height:205px;
+  }
+  .module h3 { font-size:15px; }
+  .module-arrow { right:15px;bottom:15px; }
+  .assessment-inner { padding:65px 20px; }
+  .assessment-grid { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr;gap:25px; }
+  .cta { padding:60px 20px; }
+}
+@media(max-width:400px) {
+  .modules { grid-template-columns:1fr; }
+  .hero h1 { font-size:36px; }
+  .hero-stats { gap:18px; }
 }
 </style>
 </head>
+
 <body>
 
 <header class="nav">
-  <a class="logo" href="#">
+  <a class="logo" href="#home">
     INSIGHT
-    <small>INSURANCE RESEARCH</small>
+    <small>YOUR PERSONAL PROTECTION LAB</small>
   </a>
+
   <nav class="navlinks">
     <a href="#about">關於平台</a>
-    <a href="#modules">保障分析</a>
-    <a href="#process">評估流程</a>
+    <a href="#modules">六大功能</a>
+    <a href="#assessment">保障評估</a>
+    <a href="#process">使用流程</a>
   </nav>
-  <a class="navbtn" href="#start">開始評估 ↗</a>
+
+  <a class="navbtn" href="#assessment">開始探索 ↗</a>
 </header>
 
 <main>
-<section class="hero" id="about">
+
+<section class="hero" id="home">
   <div class="hero-inner">
-    <div class="eyebrow">INSURANCE PROTECTION ANALYSIS</div>
-    <h1>真正了解保障，<br><span>從認識風險開始。</span></h1>
+    <div class="eyebrow">YOUR PERSONAL PROTECTION LAB</div>
+
+    <h1>
+      看見風險，<br>
+      <span>理解自己的保障。</span>
+    </h1>
+
     <p>
       保險不只是購買商品，而是對未來風險的管理。
-      透過系統化的保障盤點，了解自己的保障配置、
-      潛在風險與值得進一步檢視的方向。
+      從生活情境、保障評估到保單整理，
+      一步步認識自己真正需要了解的保障。
     </p>
+
     <div class="hero-actions">
-      <a href="#start" class="primary">開始保障盤點　→</a>
-      <a href="#modules" class="outline">了解評估項目</a>
+      <a href="#assessment" class="primary">開始我的保障評估　→</a>
+      <a href="#modules" class="outline">探索六大功能</a>
     </div>
+
     <p class="hero-note">
-      INDEPENDENT EDUCATION · PERSONAL RISK AWARENESS
+      INSURANCE EDUCATION · RISK AWARENESS · PERSONAL INSIGHT
     </p>
+
     <div class="hero-stats">
       <div class="stat">
-        <strong>01 — 06</strong>
-        <span>六大保障分析模組</span>
+        <strong>06 MODULES</strong>
+        <span>六大平台功能</span>
       </div>
       <div class="stat">
         <strong>PERSONAL</strong>
-        <span>個人化保障盤點</span>
+        <span>個人化保障探索</span>
       </div>
       <div class="stat">
         <strong>DATA FIRST</strong>
-        <span>以實際資料為評估基礎</span>
+        <span>以實際資料為分析基礎</span>
       </div>
     </div>
   </div>
 </section>
 
+<section class="section" id="about">
+  <div class="section-head">
+    <div class="kicker">ABOUT INSIGHT</div>
+    <h2>讓保險知識變得更容易理解</h2>
+    <p class="desc">
+      不論你是第一次接觸保險，還是已經擁有多張保單，
+      都能從適合自己的方式開始探索。
+    </p>
+  </div>
+</section>
+
 <section class="section" id="modules">
   <div class="section-head">
-    <div class="kicker">PROTECTION FRAMEWORK</div>
-    <h2>六大保障分析領域</h2>
-    <p class="desc">從個人條件到財務風險，建立完整的保障檢視架構。</p>
+    <div class="kicker">INSIGHT PLATFORM</div>
+    <h2>探索你的個人保障世界</h2>
+    <p class="desc">
+      從認識自己開始，透過互動、分析與整理，
+      建立更完整的風險管理觀念。
+    </p>
   </div>
 
   <div class="modules">
-    <article class="module">
-      <div class="module-no">01 / PROFILE</div>
-      <h3>個人基本資料</h3>
-      <p>年齡、職業、收入與個人生活條件，建立分析基礎。</p>
-      <span class="module-tag">PERSONAL PROFILE</span>
-    </article>
-    <article class="module">
-      <div class="module-no">02 / FAMILY</div>
-      <h3>家庭經濟責任</h3>
-      <p>扶養人口、家庭責任、貸款與收入依賴程度。</p>
-      <span class="module-tag">FAMILY RESPONSIBILITY</span>
-    </article>
-    <article class="module">
-      <div class="module-no">03 / MEDICAL</div>
-      <h3>醫療保障</h3>
-      <p>住院、手術、醫療費用與相關保障內容。</p>
-      <span class="module-tag">MEDICAL PROTECTION</span>
-    </article>
-    <article class="module">
-      <div class="module-no">04 / ACCIDENT</div>
-      <h3>意外與失能</h3>
-      <p>意外事故、工作能力中斷及長期收入風險。</p>
-      <span class="module-tag">ACCIDENT & DISABILITY</span>
-    </article>
-    <article class="module">
-      <div class="module-no">05 / CRITICAL</div>
-      <h3>重大疾病保障</h3>
-      <p>癌症、重大傷病與疾病期間的資金需求。</p>
-      <span class="module-tag">CRITICAL ILLNESS</span>
-    </article>
-    <article class="module">
-      <div class="module-no">06 / FINANCE</div>
-      <h3>財務安全能力</h3>
-      <p>緊急預備金、保費負擔及家庭財務承受能力。</p>
-      <span class="module-tag">FINANCIAL SECURITY</span>
-    </article>
+
+    <a class="module" href="#assessment">
+      <div class="module-no">01 / ASSESSMENT</div>
+      <h3>保障評估</h3>
+      <p>無論你是第一次認識保險，或已經擁有多張保單，都能找到適合自己的評估方式。</p>
+      <span class="module-tag">探索版 · 專業分析版</span>
+      <span class="module-arrow">↗</span>
+    </a>
+
+    <a class="module" href="#personality" onclick="showFeature(event,'保障人格','透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。')">
+      <div class="module-no">02 / PERSONALITY</div>
+      <h3>保障人格</h3>
+      <p>透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。</p>
+      <span class="module-tag">PERSONALITY TEST</span>
+      <span class="module-arrow">↗</span>
+    </a>
+
+    <a class="module" href="#simulation" onclick="showFeature(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件，體驗不同選擇可能帶來的影響。')">
+      <div class="module-no">03 / SIMULATION</div>
+      <h3>情境模擬</h3>
+      <p>模擬疾病、意外及收入中斷等生活事件，看看不同選擇可能帶來什麼影響。</p>
+      <span class="module-tag">RISK SIMULATION</span>
+      <span class="module-arrow">↗</span>
+    </a>
+
+    <a class="module" href="#analytics" onclick="showFeature(event,'風險分析','透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。')">
+      <div class="module-no">04 / ANALYTICS</div>
+      <h3>風險分析</h3>
+      <p>透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。</p>
+      <span class="module-tag">RADAR · FINANCIAL ANALYSIS</span>
+      <span class="module-arrow">↗</span>
+    </a>
+
+    <a class="module" href="#ai" onclick="showFeature(event,'AI 保單研究室','將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。')">
+      <div class="module-no">05 / AI RESEARCH</div>
+      <h3>AI 保單研究室</h3>
+      <p>將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。</p>
+      <span class="module-tag">AI POLICY TRANSLATOR</span>
+      <span class="module-arrow">↗</span>
+    </a>
+
+    <a class="module" href="#management" onclick="showFeature(event,'我的保障','整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。')">
+      <div class="module-no">06 / MY PROTECTION</div>
+      <h3>我的保障</h3>
+      <p>整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。</p>
+      <span class="module-tag">POLICY MANAGEMENT</span>
+      <span class="module-arrow">↗</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="assessment" id="assessment">
+  <div class="assessment-inner">
+    <div class="section-head">
+      <div class="kicker">START YOUR ASSESSMENT</div>
+      <h2>選擇適合你的評估方式</h2>
+      <p class="desc">
+        不需要先懂保險，也不需要一次準備好所有保單。
+        從你目前知道的事情開始即可。
+      </p>
+    </div>
+
+    <div class="assessment-grid">
+      <div class="assessment-card">
+        <div class="number">PATH 01 / EXPLORATION</div>
+        <h3>探索版評估</h3>
+        <p>
+          適合不熟悉保險、從未整理過保單，
+          或不知道父母幫自己買了什麼的人。
+          透過生活情境與簡單問題，認識自己的風險。
+        </p>
+        <a href="#" onclick="showFeature(event,'探索版評估','探索版問卷正在規劃中，之後會以生活情境帶你認識保障。')">
+          進入探索版　→
+        </a>
+      </div>
+
+      <div class="assessment-card">
+        <div class="number">PATH 02 / ADVANCED</div>
+        <h3>專業分析版</h3>
+        <p>
+          適合已經了解保單內容的人。
+          可以依照險種、保額、保障期間、續保條件
+          與相關條款進行更深入的整理。
+        </p>
+        <a href="#" onclick="showFeature(event,'專業分析版','專業分析版問卷正在規劃中，之後可依照實際保單資料進行分析。')">
+          進入專業分析　→
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -243,47 +632,84 @@ footer{
   <div class="section">
     <div class="section-head">
       <div class="kicker">HOW IT WORKS</div>
-      <h2>三個步驟，認識自己的保障</h2>
-      <p class="desc">以資料為基礎，逐步建立個人保障檢視報告。</p>
+      <h2>從認識自己開始，建立保障觀念</h2>
+      <p class="desc">讓複雜的保障資訊，變成容易理解的生活知識。</p>
     </div>
+
     <div class="steps">
       <article class="step">
         <div class="step-no">STEP 01</div>
-        <h3>填寫個人資料</h3>
-        <p>提供必要的年齡、家庭與保障資訊，不需要輸入身分證字號。</p>
+        <h3>認識自己的風險</h3>
+        <p>透過問卷或情境遊戲，了解自己的生活條件、家庭責任與風險意識。</p>
       </article>
+
       <article class="step">
         <div class="step-no">STEP 02</div>
-        <h3>檢視保障配置</h3>
-        <p>依據實際填寫內容，整理各類保障及目前尚待確認的資訊。</p>
+        <h3>整理保障資訊</h3>
+        <p>依照目前知道的資料，整理保障內容、未知項目及需要進一步確認的地方。</p>
       </article>
+
       <article class="step">
         <div class="step-no">STEP 03</div>
-        <h3>取得分析報告</h3>
-        <p>查看保障分析、待確認項目與個人化檢視方向。</p>
+        <h3>理解分析結果</h3>
+        <p>透過視覺化報告，認識保障狀態與值得進一步了解的風險。</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="cta" id="start">
+<section class="cta">
   <div class="eyebrow">YOUR PROTECTION JOURNEY</div>
   <h2>保障的第一步，是了解自己。</h2>
-  <p>從認識風險開始，建立更清楚的保障觀念。</p>
-  <button class="primary" onclick="alert('正式評估問卷將於下一階段開放，敬請期待。')">
-    評估系統即將推出　→
-  </button>
+  <p>不需要一次弄懂所有保險，從一個問題開始就好。</p>
+  <a href="#assessment" class="primary">開始探索我的保障　→</a>
 </section>
+
 </main>
 
 <div class="disclaimer">
-  重要聲明：INSIGHT 為保險教育與保障資訊整理平台。本網站提供之資訊僅供一般教育及自我檢視參考，不構成個別保險建議、商品推薦或投保邀約。實際保障內容應以保單條款、契約及保險公司正式文件為準。
+  重要聲明：INSIGHT 為保險教育與保障資訊整理平台。
+  本網站提供之資訊僅供一般教育及自我檢視參考，
+  不構成個別保險建議、商品推薦或投保邀約。
+  實際保障內容應以保單條款、契約及保險公司正式文件為準。
+  請勿在公開網站輸入身分證字號、完整保單號碼或其他敏感個人資料。
 </div>
 
 <footer>
-  INSIGHT · INSURANCE RESEARCH<br><br>
+  <div class="footer-brand">INSIGHT</div>
+  INSURANCE RESEARCH · YOUR PERSONAL PROTECTION LAB
+  <br><br>
   KNOW YOUR RISK. UNDERSTAND YOUR PROTECTION.
+  <br><br>
+  © 2026 INSIGHT. FOR EDUCATIONAL PURPOSES.
 </footer>
+
+<div class="modal" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeOutside(event)">
+  <div class="modal-box">
+    <div class="kicker">INSIGHT FEATURE</div>
+    <h3 id="modalTitle">功能準備中</h3>
+    <p id="modalText">此功能正在規劃中。</p>
+    <button class="modal-close" onclick="closeFeature()">我知道了</button>
+  </div>
+</div>
+
+<script>
+function showFeature(event,title,description) {
+  event.preventDefault();
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=description;
+  document.getElementById("featureModal").classList.add("show");
+}
+function closeFeature() {
+  document.getElementById("featureModal").classList.remove("show");
+}
+function closeOutside(event) {
+  if(event.target.id==="featureModal") closeFeature();
+}
+document.addEventListener("keydown",function(event) {
+  if(event.key==="Escape") closeFeature();
+});
+</script>
 
 </body>
 </html>
