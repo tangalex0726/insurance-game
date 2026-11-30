@@ -24,10 +24,7 @@
 
 * { box-sizing:border-box; }
 
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
+html { scroll-behavior:smooth; }
 
 body {
   margin:0;
@@ -41,22 +38,21 @@ a {
   color:inherit;
 }
 
-button { font:inherit; cursor:pointer; }
+button {
+  font:inherit;
+  cursor:pointer;
+}
 
 button:focus-visible,
 a:focus-visible,
-.assessment-card:focus-visible,
-.module:focus-visible {
+.assessment-card:focus-visible {
   outline:3px solid var(--blue);
   outline-offset:4px;
 }
 
-.page-hidden { display:none!important; }
-
 /* NAVIGATION */
-
 .nav {
-  min-height:76px;
+  height:76px;
   background:var(--navy);
   color:white;
   display:flex;
@@ -90,7 +86,9 @@ a:focus-visible,
   color:#c5cfda;
 }
 
-.navlinks a:hover { color:var(--blue); }
+.navlinks a:hover {
+  color:var(--blue);
+}
 
 .navbtn {
   border:1px solid #8ba9c8;
@@ -98,13 +96,13 @@ a:focus-visible,
   padding:11px 17px;
   color:white;
   font-size:12px;
-  background:transparent;
 }
 
-.navbtn:hover { background:#ffffff12; }
+.navbtn:hover {
+  background:#ffffff12;
+}
 
 /* HERO */
-
 .hero {
   background:var(--navy);
   color:white;
@@ -123,7 +121,6 @@ a:focus-visible,
   right:-120px;
   top:-270px;
   box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05;
-  pointer-events:none;
 }
 
 .hero:after {
@@ -136,7 +133,6 @@ a:focus-visible,
   filter:blur(80px);
   right:12%;
   bottom:-200px;
-  pointer-events:none;
 }
 
 .hero-inner {
@@ -161,7 +157,9 @@ a:focus-visible,
   font-weight:700;
 }
 
-.hero h1 span { color:var(--blue); }
+.hero h1 span {
+  color:var(--blue);
+}
 
 .hero p {
   color:#b4c0ce;
@@ -177,22 +175,6 @@ a:focus-visible,
   flex-wrap:wrap;
 }
 
-.primary {
-  display:inline-block;
-  background:#9bc7ef;
-  color:#10243b;
-  border:0;
-  padding:16px 25px;
-  border-radius:4px;
-  font-weight:700;
-  transition:.2s;
-}
-
-.primary:hover {
-  background:#c0e0fb;
-  transform:translateY(-2px);
-}
-
 .outline {
   display:inline-block;
   background:transparent;
@@ -205,7 +187,8 @@ a:focus-visible,
 
 .outline:hover {
   background:#ffffff12;
-  border-color:#9bc7ef;
+  border-color:var(--blue);
+  transform:translateY(-2px);
 }
 
 .hero-note {
@@ -235,14 +218,15 @@ a:focus-visible,
 }
 
 /* GENERAL SECTIONS */
-
 .section {
   max-width:1160px;
   margin:auto;
   padding:85px 24px;
 }
 
-.section-head { margin-bottom:35px; }
+.section-head {
+  margin-bottom:35px;
+}
 
 .kicker {
   font-size:10px;
@@ -263,8 +247,7 @@ a:focus-visible,
   line-height:1.9;
 }
 
-/* SIX MODULES */
-
+/* FEATURE CARDS */
 .modules {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -279,7 +262,6 @@ a:focus-visible,
   min-height:215px;
   transition:.25s;
   position:relative;
-  cursor:pointer;
 }
 
 .module:hover {
@@ -322,34 +304,17 @@ a:focus-visible,
   font-size:18px;
 }
 
-/* ASSESSMENT PAGE */
-
-.assessment-page {
-  min-height:75vh;
-  background:#f5f7fa;
-  padding:75px 24px 90px;
+/* ASSESSMENT */
+.assessment {
+  background:#fff;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
 }
 
 .assessment-inner {
-  max-width:1000px;
+  max-width:1160px;
   margin:auto;
-}
-
-.back-button {
-  display:inline-block;
-  background:transparent;
-  border:1px solid #cbd4df;
-  color:#52677e;
-  padding:11px 18px;
-  border-radius:4px;
-  margin-bottom:35px;
-  font-size:12px;
-  cursor:pointer;
-}
-
-.back-button:hover {
-  border-color:#7fa8cf;
-  color:#315e89;
+  padding:80px 24px;
 }
 
 .assessment-grid {
@@ -360,13 +325,12 @@ a:focus-visible,
 
 .assessment-card {
   display:block;
-  padding:35px;
+  padding:32px;
   border:1px solid var(--line);
-  background:white;
+  background:#fafbfd;
   transition:.2s;
   cursor:pointer;
   user-select:none;
-  min-height:260px;
 }
 
 .assessment-card:hover {
@@ -383,7 +347,7 @@ a:focus-visible,
 
 .assessment-card h3 {
   font-size:21px;
-  margin:20px 0 12px;
+  margin:18px 0 12px;
 }
 
 .assessment-card p {
@@ -394,15 +358,16 @@ a:focus-visible,
 
 .assessment-link {
   display:inline-block;
-  margin-top:15px;
+  margin-top:12px;
   color:#426f9c;
   font-size:12px;
   font-weight:bold;
 }
 
 /* PROCESS */
-
-.process { background:#f0f3f7; }
+.process {
+  background:#f0f3f7;
+}
 
 .steps {
   display:grid;
@@ -433,7 +398,6 @@ a:focus-visible,
 }
 
 /* CTA */
-
 .cta {
   background:var(--navy2);
   color:white;
@@ -452,10 +416,7 @@ a:focus-visible,
   line-height:2;
 }
 
-.cta .primary { margin-top:18px; }
-
 /* FOOTER */
-
 .disclaimer {
   max-width:1160px;
   margin:auto;
@@ -483,7 +444,6 @@ footer {
 }
 
 /* POPUP */
-
 .modal {
   display:none;
   position:fixed;
@@ -495,7 +455,9 @@ footer {
   justify-content:center;
 }
 
-.modal.show { display:flex; }
+.modal.show {
+  display:flex;
+}
 
 .modal-box {
   width:100%;
@@ -528,25 +490,32 @@ footer {
 }
 
 /* MOBILE */
-
 @media(max-width:700px) {
   .nav {
-    min-height:66px;
+    height:66px;
     padding:0 20px;
   }
 
-  .navlinks { display:none; }
+  .navlinks {
+    display:none;
+  }
 
-  .hero { padding:75px 22px; }
+  .hero {
+    padding:75px 22px;
+  }
 
   .hero-stats {
     gap:22px;
     flex-wrap:wrap;
   }
 
-  .stat strong { font-size:18px; }
+  .stat strong {
+    font-size:18px;
+  }
 
-  .section { padding:65px 20px; }
+  .section {
+    padding:65px 20px;
+  }
 
   .modules {
     grid-template-columns:1fr 1fr;
@@ -558,29 +527,45 @@ footer {
     min-height:205px;
   }
 
-  .module h3 { font-size:15px; }
+  .module h3 {
+    font-size:15px;
+  }
 
   .module-arrow {
     right:15px;
     bottom:15px;
   }
 
-  .assessment-page { padding:50px 20px 70px; }
+  .assessment-inner {
+    padding:65px 20px;
+  }
 
-  .assessment-grid { grid-template-columns:1fr; }
+  .assessment-grid {
+    grid-template-columns:1fr;
+  }
 
   .steps {
     grid-template-columns:1fr;
     gap:25px;
   }
 
-  .cta { padding:60px 20px; }
+  .cta {
+    padding:60px 20px;
+  }
 }
 
 @media(max-width:400px) {
-  .modules { grid-template-columns:1fr; }
-  .hero h1 { font-size:36px; }
-  .hero-stats { gap:18px; }
+  .modules {
+    grid-template-columns:1fr;
+  }
+
+  .hero h1 {
+    font-size:36px;
+  }
+
+  .hero-stats {
+    gap:18px;
+  }
 }
 </style>
 </head>
@@ -588,26 +573,25 @@ footer {
 <body>
 
 <header class="nav">
-  <a class="logo" href="#" onclick="showHome(event)">
+  <a class="logo" href="#home">
     INSIGHT
     <small>YOUR PERSONAL PROTECTION LAB</small>
   </a>
 
   <nav class="navlinks">
-    <a href="#modules" onclick="showHome(event,true)">六大功能</a>
-    <a href="#" onclick="openAssessment(event)">保障評估</a>
-    <a href="#process" onclick="showHome(event,true)">使用流程</a>
+    <a href="#modules">六大功能</a>
+    <a href="#assessment">保障評估</a>
+    <a href="#process">使用流程</a>
   </nav>
 
-  <a class="navbtn" href="#" onclick="openAssessment(event)">開始探索 ↗</a>
+  <a class="navbtn" href="#assessment">開始探索 ↗</a>
 </header>
 
-<!-- HOME PAGE -->
-
-<main id="homePage">
+<main>
 
 <section class="hero" id="home">
   <div class="hero-inner">
+
     <div class="eyebrow">YOUR PERSONAL PROTECTION LAB</div>
 
     <h1>
@@ -622,10 +606,6 @@ footer {
     </p>
 
     <div class="hero-actions">
-      <a href="#" class="primary" onclick="openAssessment(event)">
-        開始我的保障評估　→
-      </a>
-
       <a href="#modules" class="outline">
         選擇你的探索方向　↓
       </a>
@@ -651,85 +631,67 @@ footer {
         <span>以實際資料為分析基礎</span>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- SIX FEATURES -->
-
 <section class="section" id="modules">
+
   <div class="section-head">
     <div class="kicker">INSIGHT PLATFORM</div>
-    <h2>選擇你想探索的方向</h2>
+    <h2>探索你的個人保障世界</h2>
     <p class="desc">
-      不需要按照固定順序，也不必一次完成所有功能。
-      選擇現在最感興趣的項目，從自己的需求開始。
+      從認識自己開始，透過互動、分析與整理，
+      建立更完整的風險管理觀念。
     </p>
   </div>
 
   <div class="modules">
 
-    <a class="module" href="#" onclick="openAssessment(event)">
+    <a class="module" href="#assessment">
       <div class="module-no">01 / ASSESSMENT</div>
       <h3>保障評估</h3>
-      <p>
-        無論你是第一次認識保險，或已經擁有多張保單，
-        都能找到適合自己的評估方式。
-      </p>
+      <p>無論你是第一次認識保險，或已經擁有多張保單，都能找到適合自己的評估方式。</p>
       <span class="module-tag">探索版 · 專業分析版</span>
       <span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#" onclick="showFeature(event,'保障人格','透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。')">
+    <a class="module" href="#personality" onclick="showFeature(event,'保障人格','透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。')">
       <div class="module-no">02 / PERSONALITY</div>
       <h3>保障人格</h3>
-      <p>
-        透過趣味心理測驗，了解自己的風險態度、
-        保障觀念與決策傾向。
-      </p>
+      <p>透過趣味心理測驗，了解自己的風險態度、保障觀念與決策傾向。</p>
       <span class="module-tag">PERSONALITY TEST</span>
       <span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#" onclick="showFeature(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件，體驗不同選擇可能帶來的影響。')">
+    <a class="module" href="#simulation" onclick="showFeature(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件，體驗不同選擇可能帶來的影響。')">
       <div class="module-no">03 / SIMULATION</div>
       <h3>情境模擬</h3>
-      <p>
-        模擬疾病、意外及收入中斷等生活事件，
-        看看不同選擇可能帶來什麼影響。
-      </p>
+      <p>模擬疾病、意外及收入中斷等生活事件，看看不同選擇可能帶來什麼影響。</p>
       <span class="module-tag">RISK SIMULATION</span>
       <span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#" onclick="showFeature(event,'風險分析','透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。')">
+    <a class="module" href="#analytics" onclick="showFeature(event,'風險分析','透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。')">
       <div class="module-no">04 / ANALYTICS</div>
       <h3>風險分析</h3>
-      <p>
-        透過保障雷達圖與財務模擬，
-        整理目前的保障狀態與待確認風險。
-      </p>
+      <p>透過保障雷達圖與財務模擬，整理目前的保障狀態與待確認風險。</p>
       <span class="module-tag">RADAR · FINANCIAL ANALYSIS</span>
       <span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#" onclick="showFeature(event,'AI 保單研究室','將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。')">
+    <a class="module" href="#ai" onclick="showFeature(event,'AI 保單研究室','將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。')">
       <div class="module-no">05 / AI RESEARCH</div>
       <h3>AI 保單研究室</h3>
-      <p>
-        將複雜的保單條款轉換成容易理解的文字，
-        協助你認識保障內容。
-      </p>
+      <p>將複雜的保單條款轉換成容易理解的文字，協助你認識保障內容。</p>
       <span class="module-tag">AI POLICY TRANSLATOR</span>
       <span class="module-arrow">↗</span>
     </a>
 
-    <a class="module" href="#" onclick="showFeature(event,'我的保障','整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。')">
+    <a class="module" href="#management" onclick="showFeature(event,'我的保障','整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。')">
       <div class="module-no">06 / MY PROTECTION</div>
       <h3>我的保障</h3>
-      <p>
-        整理自己與父母的保單、
-        建立保障清單，追蹤每年的保障變化。
-      </p>
+      <p>整理自己與父母的保單、建立保障清單，追蹤每年的保障變化。</p>
       <span class="module-tag">POLICY MANAGEMENT</span>
       <span class="module-arrow">↗</span>
     </a>
@@ -737,68 +699,9 @@ footer {
   </div>
 </section>
 
-<!-- PROCESS -->
+<section class="assessment" id="assessment">
 
-<section class="process" id="process">
-  <div class="section">
-    <div class="section-head">
-      <div class="kicker">HOW IT WORKS</div>
-      <h2>從認識自己開始，建立保障觀念</h2>
-      <p class="desc">
-        讓複雜的保障資訊，變成容易理解的生活知識。
-      </p>
-    </div>
-
-    <div class="steps">
-      <article class="step">
-        <div class="step-no">STEP 01</div>
-        <h3>認識自己的風險</h3>
-        <p>
-          透過問卷或情境遊戲，了解自己的生活條件、
-          家庭責任與風險意識。
-        </p>
-      </article>
-
-      <article class="step">
-        <div class="step-no">STEP 02</div>
-        <h3>整理保障資訊</h3>
-        <p>
-          依照目前知道的資料，整理保障內容、
-          未知項目及需要進一步確認的地方。
-        </p>
-      </article>
-
-      <article class="step">
-        <div class="step-no">STEP 03</div>
-        <h3>理解分析結果</h3>
-        <p>
-          透過視覺化報告，認識保障狀態
-          與值得進一步了解的風險。
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="eyebrow">YOUR PROTECTION JOURNEY</div>
-  <h2>保障的第一步，是了解自己。</h2>
-  <p>不需要一次弄懂所有保險，從一個問題開始就好。</p>
-  <a href="#" class="primary" onclick="openAssessment(event)">
-    開始我的保障評估　→
-  </a>
-</section>
-
-</main>
-
-<!-- ASSESSMENT SELECTION PAGE -->
-
-<section class="assessment-page page-hidden" id="assessmentPage">
   <div class="assessment-inner">
-
-    <button class="back-button" onclick="showHome(event)">
-      ← 返回首頁
-    </button>
 
     <div class="section-head">
       <div class="kicker">START YOUR ASSESSMENT</div>
@@ -819,11 +722,13 @@ footer {
 
         <div class="number">PATH 01 / EXPLORATION</div>
         <h3>探索版評估</h3>
+
         <p>
           適合不熟悉保險、從未整理過保單，
           或不知道父母幫自己買了什麼的人。
           透過生活情境與簡單問題，認識自己的風險。
         </p>
+
         <span class="assessment-link">進入探索版　→</span>
       </div>
 
@@ -835,11 +740,13 @@ footer {
 
         <div class="number">PATH 02 / ADVANCED</div>
         <h3>專業分析版</h3>
+
         <p>
           適合已經了解保單內容的人。
           可以依照險種、保額、保障期間、續保條件
           與相關條款進行更深入的整理。
         </p>
+
         <span class="assessment-link">進入專業分析　→</span>
       </div>
 
@@ -847,7 +754,49 @@ footer {
   </div>
 </section>
 
-<!-- DISCLAIMER -->
+<section class="process" id="process">
+
+  <div class="section">
+
+    <div class="section-head">
+      <div class="kicker">HOW IT WORKS</div>
+      <h2>從認識自己開始，建立保障觀念</h2>
+      <p class="desc">
+        讓複雜的保障資訊，變成容易理解的生活知識。
+      </p>
+    </div>
+
+    <div class="steps">
+
+      <article class="step">
+        <div class="step-no">STEP 01</div>
+        <h3>認識自己的風險</h3>
+        <p>透過問卷或情境遊戲，了解自己的生活條件、家庭責任與風險意識。</p>
+      </article>
+
+      <article class="step">
+        <div class="step-no">STEP 02</div>
+        <h3>整理保障資訊</h3>
+        <p>依照目前知道的資料，整理保障內容、未知項目及需要進一步確認的地方。</p>
+      </article>
+
+      <article class="step">
+        <div class="step-no">STEP 03</div>
+        <h3>理解分析結果</h3>
+        <p>透過視覺化報告，認識保障狀態與值得進一步了解的風險。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="eyebrow">YOUR PROTECTION JOURNEY</div>
+  <h2>保障的第一步，是了解自己。</h2>
+  <p>不需要一次弄懂所有保險，從一個問題開始就好。</p>
+</section>
+
+</main>
 
 <div class="disclaimer">
   重要聲明：INSIGHT 為保險教育與保障資訊整理平台。
@@ -866,10 +815,7 @@ footer {
   © 2026 INSIGHT. FOR EDUCATIONAL PURPOSES.
 </footer>
 
-<!-- FEATURE POPUP -->
-
-<div class="modal"
-     id="featureModal"
+<div class="modal" id="featureModal"
      role="dialog"
      aria-modal="true"
      aria-labelledby="modalTitle"
@@ -879,52 +825,11 @@ footer {
     <div class="kicker">INSIGHT FEATURE</div>
     <h3 id="modalTitle">功能準備中</h3>
     <p id="modalText">此功能正在規劃中。</p>
-    <button class="modal-close" onclick="closeFeature()">
-      我知道了
-    </button>
+    <button class="modal-close" onclick="closeFeature()">我知道了</button>
   </div>
 </div>
 
 <script>
-
-/* OPEN ASSESSMENT PAGE */
-
-function openAssessment(event) {
-  if(event) event.preventDefault();
-
-  document.getElementById("homePage").classList.add("page-hidden");
-  document.getElementById("assessmentPage").classList.remove("page-hidden");
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-}
-
-/* RETURN HOME */
-
-function showHome(event,scrollToModules=false) {
-  if(event) event.preventDefault();
-
-  document.getElementById("assessmentPage").classList.add("page-hidden");
-  document.getElementById("homePage").classList.remove("page-hidden");
-
-  if(scrollToModules) {
-    setTimeout(function() {
-      document.getElementById("modules").scrollIntoView({
-        behavior:"smooth"
-      });
-    },100);
-  } else {
-    window.scrollTo({
-      top:0,
-      behavior:"smooth"
-    });
-  }
-}
-
-/* FEATURE POPUP */
-
 function showFeature(event,title,description) {
   if(event) event.preventDefault();
 
@@ -948,7 +853,6 @@ document.addEventListener("keydown",function(event) {
     closeFeature();
   }
 });
-
 </script>
 
 </body>
