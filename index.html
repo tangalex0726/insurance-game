@@ -276,15 +276,26 @@ button:focus-visible,a:focus-visible {
   grid-template-columns:1fr 1fr;
   gap:20px;
 }
+
+/* 整張評估卡片都可以點擊 */
 .assessment-card {
+  display:block;
   padding:32px;
   border:1px solid var(--line);
   background:#fafbfd;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
   transition:.2s;
 }
 .assessment-card:hover {
   border-color:#9ab9d7;
   transform:translateY(-3px);
+  box-shadow:0 12px 30px #17263b0d;
+}
+.assessment-card:focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:4px;
 }
 .assessment-card .number {
   color:#7399bd;
@@ -300,7 +311,7 @@ button:focus-visible,a:focus-visible {
   color:var(--muted);
   line-height:2;
 }
-.assessment-card a {
+.assessment-link {
   display:inline-block;
   margin-top:12px;
   color:#426f9c;
@@ -599,7 +610,10 @@ footer {
     </div>
 
     <div class="assessment-grid">
-      <div class="assessment-card">
+
+      <!-- 探索版：整張卡片皆可點擊 -->
+      <a class="assessment-card" href="#"
+         onclick="showFeature(event,'探索版評估','探索版問卷正在規劃中，之後會以生活情境帶你認識保障。')">
         <div class="number">PATH 01 / EXPLORATION</div>
         <h3>探索版評估</h3>
         <p>
@@ -607,12 +621,12 @@ footer {
           或不知道父母幫自己買了什麼的人。
           透過生活情境與簡單問題，認識自己的風險。
         </p>
-        <a href="#" onclick="showFeature(event,'探索版評估','探索版問卷正在規劃中，之後會以生活情境帶你認識保障。')">
-          進入探索版　→
-        </a>
-      </div>
+        <span class="assessment-link">進入探索版　→</span>
+      </a>
 
-      <div class="assessment-card">
+      <!-- 專業分析版：整張卡片皆可點擊 -->
+      <a class="assessment-card" href="#"
+         onclick="showFeature(event,'專業分析版','專業分析版問卷正在規劃中，之後可依照實際保單資料進行分析。')">
         <div class="number">PATH 02 / ADVANCED</div>
         <h3>專業分析版</h3>
         <p>
@@ -620,10 +634,9 @@ footer {
           可以依照險種、保額、保障期間、續保條件
           與相關條款進行更深入的整理。
         </p>
-        <a href="#" onclick="showFeature(event,'專業分析版','專業分析版問卷正在規劃中，之後可依照實際保單資料進行分析。')">
-          進入專業分析　→
-        </a>
-      </div>
+        <span class="assessment-link">進入專業分析　→</span>
+      </a>
+
     </div>
   </div>
 </section>
