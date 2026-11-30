@@ -192,6 +192,54 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   display:flex;align-items:center;justify-content:center;
   font-size:30px;color:#a9d2f5;margin-bottom:20px;
 }
+
+/* 四款人格公仔 */
+.personality-mascot-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-top:22px;
+}
+.personality-mascot-card{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#f7f9fc;
+  text-align:center;
+  padding:12px 10px 16px;
+}
+.personality-mascot-image{
+  width:100%;
+  height:155px;
+  display:block;
+  object-fit:contain;
+  object-position:center bottom;
+}
+.personality-mascot-card strong{
+  display:block;
+  font-size:12px;
+  color:#24415e;
+  margin-top:8px;
+}
+.personality-mascot-card span{
+  display:block;
+  font-size:9px;
+  letter-spacing:.5px;
+  color:#8796a6;
+  line-height:1.5;
+  margin-top:5px;
+}
+.personality-result-mascot{
+  width:190px;
+  height:210px;
+  object-fit:contain;
+  object-position:center bottom;
+  display:block;
+  margin:0 0 12px;
+  border-radius:8px;
+  background:#ffffff0b;
+}
 .personality-result-body{
   background:white;border:1px solid var(--line);
   border-top:0;padding:30px;border-radius:0 0 8px 8px;
@@ -260,6 +308,9 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   .personality-score{grid-template-columns:1fr 1fr}
   .personality-intro{padding:25px 20px}
   .personality-result-top,.personality-result-body{padding:25px 20px}
+  .personality-mascot-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .personality-mascot-image{height:145px}
+  .personality-result-mascot{width:160px;height:180px}
 }
 @media(max-width:400px){
   .modules{grid-template-columns:1fr}
@@ -403,11 +454,28 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <div class="panel">
       <div class="kicker">FOUR PERSONALITY TYPES</div>
       <h2 style="font-size:22px">四種保障人格</h2>
-      <div class="result-grid" style="margin-top:20px">
-        <div class="result-item"><strong>01｜穩健規劃型</strong><span>重視提前準備、長期穩定與風險控制。</span></div>
-        <div class="result-item"><strong>02｜家庭守護型</strong><span>做決定時，優先考慮家人與重要的人。</span></div>
-        <div class="result-item"><strong>03｜自主彈性型</strong><span>重視自由、彈性與資金運用。</span></div>
-        <div class="result-item"><strong>04｜風險覺察型</strong><span>喜歡先理解未知風險，再做出選擇。</span></div>
+
+      <div class="personality-mascot-grid">
+        <div class="personality-mascot-card">
+          <img class="personality-mascot-image" src="mascot-planner.png" alt="穩健規劃型公仔">
+          <strong>01｜穩健規劃型</strong>
+          <span>THE STRATEGIC PLANNER</span>
+        </div>
+        <div class="personality-mascot-card">
+          <img class="personality-mascot-image" src="mascot-family.png" alt="家庭守護型公仔">
+          <strong>02｜家庭守護型</strong>
+          <span>THE FAMILY GUARDIAN</span>
+        </div>
+        <div class="personality-mascot-card">
+          <img class="personality-mascot-image" src="mascot-flexible.png" alt="自主彈性型公仔">
+          <strong>03｜自主彈性型</strong>
+          <span>THE INDEPENDENT EXPLORER</span>
+        </div>
+        <div class="personality-mascot-card">
+          <img class="personality-mascot-image" src="mascot-aware.png" alt="風險覺察型公仔">
+          <strong>04｜風險覺察型</strong>
+          <span>THE RISK OBSERVER</span>
+        </div>
       </div>
     </div>
   </div>
@@ -443,7 +511,6 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <div id="personalityResultContent"></div>
     <div class="btn-row">
       <button class="btn btn-blue" onclick="downloadPersonalityCard()">下載人格分享卡</button>
-      <button class="btn btn-light" onclick="window.print()">列印報告</button>
       <button class="btn btn-light" onclick="startPersonality()">重新測驗</button>
       <button class="btn" onclick="goHome()">回到首頁</button>
     </div>
@@ -549,6 +616,41 @@ function openPersonality(event){
 /* ==================================================
    PERSONALITY TEST
 ================================================== */
+
+/* 四種人格對應的公仔圖片 */
+const personalityMascots={
+  planner:"mascot-planner.png",
+  family:"mascot-family.png",
+  flexible:"mascot-flexible.png",
+  aware:"mascot-aware.png"
+};
+
+/* 圖片快取：避免每次繪製分享卡都重新載入 */
+const personalityMascotImageCache={};
+
+function loadPersonalityMascot(type){
+  const src=personalityMascots[type];
+  if(!src)return Promise.resolve(null);
+
+  if(personalityMascotImageCache[type]){
+    const cached=personalityMascotImageCache[type];
+    if(cached.complete&&cached.naturalWidth>0)return Promise.resolve(cached);
+    if(cached._loadPromise)return cached._loadPromise;
+  }
+
+  const img=new Image();
+  img._loadPromise=new Promise(resolve=>{
+    img.onload=()=>resolve(img);
+    img.onerror=()=>{
+      console.warn("公仔圖片載入失敗：",src);
+      resolve(null);
+    };
+  });
+  img.src=src;
+  personalityMascotImageCache[type]=img;
+  return img._loadPromise;
+}
+
 const personalityTypes={
   planner:{
     name:"穩健規劃型",
@@ -800,6 +902,7 @@ function calculatePersonality(){
 function renderPersonalityResult(){
   const main=personalityTypes[personalityMain];
   const secondary=personalityTypes[personalitySecondary];
+  const mascot=personalityMascots[personalityMain];
 
   const scoreLabels={
     planner:"穩健規劃",
@@ -821,6 +924,7 @@ function renderPersonalityResult(){
   $("personalityResultContent").innerHTML=`
     <div class="personality-result-top">
       <div class="type-label">${main.english}</div>
+      <img class="personality-result-mascot" src="${mascot}" alt="${main.name}公仔">
       <div class="personality-symbol">${main.symbol}</div>
       <h2>${main.name}</h2>
       <p>${main.description}</p>
@@ -879,7 +983,10 @@ function renderPersonalityResult(){
 
   hideMainPages();
   $("personalityResultPage").classList.remove("hidden");
+
+  /* 先畫分享卡背景與文字，再等待公仔圖片載入並繪製 */
   drawPersonalityCard();
+
   window.scrollTo({top:0,behavior:"smooth"});
 
   try{
@@ -895,7 +1002,8 @@ function renderPersonalityResult(){
 /* PERSONALITY SHARE IMAGE */
 function drawPersonalityCard(){
   const canvas=$("personalityCanvas");
-  if(!canvas)return;
+  if(!canvas)return Promise.resolve();
+
   const ctx=canvas.getContext("2d");
   const main=personalityTypes[personalityMain];
   const secondary=personalityTypes[personalitySecondary];
@@ -917,6 +1025,7 @@ function drawPersonalityCard(){
 
   ctx.fillStyle="#9fc8ed";
   ctx.font="bold 28px Arial";
+  ctx.textAlign="left";
   ctx.fillText("INSIGHT",75,95);
 
   ctx.fillStyle="#a9bcd0";
@@ -925,44 +1034,66 @@ function drawPersonalityCard(){
 
   ctx.fillStyle="#9fc8ed";
   ctx.font="bold 24px Arial";
-  ctx.fillText("MY PROTECTION PERSONALITY",75,280);
+  ctx.fillText("MY PROTECTION PERSONALITY",75,220);
+
+  /* 公仔預留區域 */
+  ctx.fillStyle="rgba(255,255,255,.045)";
+  ctx.beginPath();
+  ctx.roundRect(260,255,380,390,24);
+  ctx.fill();
 
   ctx.strokeStyle="#8dbce7";
-  ctx.lineWidth=3;
+  ctx.lineWidth=2;
   ctx.beginPath();
-  ctx.arc(450,465,82,0,Math.PI*2);
+  ctx.arc(450,700,48,0,Math.PI*2);
   ctx.stroke();
 
   ctx.fillStyle="#b9d9f5";
-  ctx.font="72px Arial";
+  ctx.font="48px Arial";
   ctx.textAlign="center";
-  ctx.fillText(main.symbol,450,490);
+  ctx.fillText(main.symbol,450,717);
 
   ctx.fillStyle="#ffffff";
-  ctx.font="bold 58px Arial";
-  ctx.fillText(main.name,450,635);
+  ctx.font="bold 52px Arial";
+  ctx.fillText(main.name,450,810);
 
   ctx.fillStyle="#a9c7e5";
-  ctx.font="bold 23px Arial";
-  ctx.fillText(main.english,450,690);
+  ctx.font="bold 21px Arial";
+  ctx.fillText(main.english,450,855);
 
   ctx.fillStyle="#d2dce7";
-  ctx.font="26px Arial";
-  wrapCanvasText(ctx,main.description,450,790,700,44);
+  ctx.font="23px Arial";
+  wrapCanvasText(ctx,main.description,450,920,700,38);
 
   ctx.fillStyle="#9fc8ed";
-  ctx.font="bold 24px Arial";
-  ctx.fillText("SECONDARY TYPE",450,1000);
+  ctx.font="bold 22px Arial";
+  ctx.fillText("SECONDARY TYPE",450,1065);
 
   ctx.fillStyle="#ffffff";
-  ctx.font="bold 32px Arial";
-  ctx.fillText(secondary.name,450,1055);
+  ctx.font="bold 30px Arial";
+  ctx.fillText(secondary.name,450,1110);
 
   ctx.fillStyle="#8fa5bb";
-  ctx.font="19px Arial";
-  ctx.fillText("KNOW YOUR RISK. UNDERSTAND YOUR PROTECTION.",450,1140);
+  ctx.font="16px Arial";
+  ctx.fillText("KNOW YOUR RISK. UNDERSTAND YOUR PROTECTION.",450,1170);
 
   ctx.textAlign="left";
+
+  /* 載入主要人格公仔後，繪製在分享卡預留區域 */
+  return loadPersonalityMascot(personalityMain).then(img=>{
+    if(!img)return canvas;
+
+    const maxW=330;
+    const maxH=360;
+    const ratio=Math.min(maxW/img.naturalWidth,maxH/img.naturalHeight);
+    const drawW=img.naturalWidth*ratio;
+    const drawH=img.naturalHeight*ratio;
+    const drawX=(900-drawW)/2;
+    const drawY=270+(360-drawH)/2;
+
+    ctx.drawImage(img,drawX,drawY,drawW,drawH);
+    return canvas;
+  });
 }
 
 function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
@@ -984,13 +1115,19 @@ function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
   if(line)ctx.fillText(line,x,currentY);
 }
 
-function downloadPersonalityCard(){
+async function downloadPersonalityCard(){
   const canvas=$("personalityCanvas");
   if(!canvas)return;
-  drawPersonalityCard();
+
+  /* 等待公仔圖片完成繪製，避免下載時公仔尚未載入 */
+  await drawPersonalityCard();
 
   canvas.toBlob(blob=>{
-    if(!blob)return;
+    if(!blob){
+      showModal("下載失敗","分享卡目前無法產生，請重新整理頁面後再試一次。");
+      return;
+    }
+
     const url=URL.createObjectURL(blob);
     const link=document.createElement("a");
     link.href=url;
@@ -998,7 +1135,8 @@ function downloadPersonalityCard(){
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
   },"image/png");
 }
 
