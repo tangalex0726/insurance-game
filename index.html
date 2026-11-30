@@ -256,6 +256,27 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
  .simulation-metrics{grid-template-columns:1fr}
 }
 
+
+/* SIMULATION: MEDICAL CHOICE COMPARISON */
+.sim-choice-intro{margin:24px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.sim-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.sim-option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:14px;background:#fff;min-width:0}
+.sim-option input{margin-top:4px;accent-color:#356b9c;flex:0 0 auto}
+.sim-option-copy{flex:1;min-width:0}
+.sim-option-copy strong{display:block;font-size:13px;color:#263b52;margin-bottom:5px}
+.sim-option-copy small{display:block;font-size:11px;line-height:1.7;color:#7c8998}
+.sim-option-price{width:116px;flex:0 0 116px}
+.sim-option-price label{display:block;font-size:10px;color:#7c8998;margin-bottom:4px}
+.sim-option-price input{width:100%;padding:8px;border:1px solid #dce3eb;border-radius:4px;font-size:12px}
+.sim-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.sim-compare-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:15px;min-width:0}
+.sim-compare-card span{display:block;color:#778697;font-size:11px;line-height:1.6}
+.sim-compare-card strong{display:block;color:#24415e;font-size:20px;margin:8px 0;overflow-wrap:anywhere}
+.sim-compare-card small{font-size:10px;color:#8995a2;line-height:1.6}
+.sim-explanation{padding:15px;background:#f2f6fa;border-radius:5px;margin-top:14px;font-size:12px;line-height:1.9;color:#536579}
+.sim-disclaimer{padding:15px;border:1px solid #e5eaf0;background:#fafbfd;border-radius:5px;margin-top:18px;font-size:11px;line-height:1.9;color:#7c8998}
+@media(max-width:700px){.sim-option-grid,.sim-compare{grid-template-columns:1fr}.sim-option{flex-wrap:wrap}.sim-option-price{width:100%;flex-basis:100%}}
+
 </style>
 </head>
 
@@ -489,53 +510,43 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <button class="back-link" onclick="goHome()">← 返回首頁</button>
     <div class="simulation-intro">
       <div class="eyebrow">INSIGHT RISK SIMULATION</div>
-      <h2>如果風險真的發生，生活會受到什麼影響？</h2>
-      <p>選擇一種生活情境，輸入每月收入、必要支出、可動用存款與預估費用，試算事件期間可能面臨的現金需求。你可以調整數字，觀察不同準備程度帶來的差異。</p>
-      <p>這是簡化的教育試算，不會預測事故發生機率，也不會判斷你是否需要購買特定保險。</p>
+      <h2>當醫療選擇不只受預算限制</h2>
+      <p>模擬疾病、意外或收入中斷時的生活支出，也可以自行選擇疼痛控制、舒適照護等自費項目，觀察不同費用假設下的財務差異。</p>
+      <p>保障的意義不是讓疼痛消失，而是在符合醫療評估與契約條件的前提下，讓你在面對醫療選擇時多一份財務彈性。</p>
     </div>
     <div class="panel">
       <div class="kicker">STEP 01 · CHOOSE A SCENARIO</div>
       <h2 style="font-size:21px;margin:10px 0">選擇模擬情境</h2>
       <div class="simulation-scenarios">
-        <button type="button" class="simulation-choice active" data-scenario="illness" onclick="selectSimulationScenario('illness')">
-          <strong>疾病／住院</strong><span>需要治療、休養，並可能產生醫療與生活支出</span>
-        </button>
-        <button type="button" class="simulation-choice" data-scenario="accident" onclick="selectSimulationScenario('accident')">
-          <strong>意外受傷</strong><span>因意外暫時無法工作，可能增加醫療及復原費用</span>
-        </button>
-        <button type="button" class="simulation-choice" data-scenario="income" onclick="selectSimulationScenario('income')">
-          <strong>收入中斷</strong><span>工作或收入來源暫停，仍需支付日常必要開銷</span>
-        </button>
+        <button type="button" class="simulation-choice active" data-scenario="illness" onclick="selectSimulationScenario('illness')"><strong>疾病／住院</strong><span>需要治療、休養，可能產生醫療與生活支出</span></button>
+        <button type="button" class="simulation-choice" data-scenario="accident" onclick="selectSimulationScenario('accident')"><strong>意外受傷</strong><span>可能暫時無法工作，並增加醫療及復原費用</span></button>
+        <button type="button" class="simulation-choice" data-scenario="income" onclick="selectSimulationScenario('income')"><strong>收入中斷</strong><span>收入來源暫停，仍需支付日常必要開銷</span></button>
       </div>
-      <div class="kicker" style="margin-top:25px">STEP 02 · YOUR FINANCIAL INPUT</div>
+      <div class="kicker" style="margin-top:25px">STEP 02 · FINANCIAL ASSUMPTIONS</div>
       <h2 style="font-size:21px;margin:10px 0">填寫你的財務假設</h2>
-      <p class="desc">金額皆以新台幣計算。可以先填估計值，所有欄位都能自行調整。</p>
+      <p class="desc">金額皆以新台幣計算。請依自己的情況調整，預設數字僅為示範。</p>
       <div class="simulation-fields">
-        <div class="field-group">
-          <label class="field-label" for="simIncome">每月收入</label>
-          <input class="field" id="simIncome" type="number" min="0" step="1000" value="40000" oninput="calculateSimulation()">
+        <div class="field-group"><label class="field-label" for="simIncome">每月收入</label><input class="field" id="simIncome" type="number" min="0" step="1000" value="40000" oninput="calculateSimulation()"></div>
+        <div class="field-group"><label class="field-label" for="simExpense">每月必要生活支出</label><input class="field" id="simExpense" type="number" min="0" step="1000" value="25000" oninput="calculateSimulation()"></div>
+        <div class="field-group"><label class="field-label" for="simSavings">可動用存款／緊急預備金</label><input class="field" id="simSavings" type="number" min="0" step="1000" value="60000" oninput="calculateSimulation()"></div>
+        <div class="field-group"><label class="field-label" for="simDays">預估無法正常工作天數</label><input class="field" id="simDays" type="number" min="0" max="3650" step="1" value="30" oninput="calculateSimulation()"></div>
+        <div class="field-group"><label class="field-label" for="simMedical">基本醫療／復原等其他費用</label><input class="field" id="simMedical" type="number" min="0" step="1000" value="50000" oninput="calculateSimulation()"></div>
+        <div class="field-group"><label class="field-label" for="simBenefit">假設可取得的保險給付</label><input class="field" id="simBenefit" type="number" min="0" step="1000" value="0" oninput="calculateSimulation()"><div class="field-hint">自行輸入假設金額；不是理賠認定，也不代表自費項目一定在保障範圍內。</div></div>
+      </div>
+
+      <div class="sim-choice-intro">
+        <div class="kicker">STEP 03 · OPTIONAL SELF-PAY CHOICES</div>
+        <h2 style="font-size:21px;margin:10px 0">選擇想納入比較的自費項目</h2>
+        <p class="desc">勾選項目並修改估計費用。各項目用途不同，並非每個人都適用，也不代表費用較高就一定較好。</p>
+        <div class="sim-option-grid">
+          <div class="sim-option"><input type="checkbox" id="simOptPca" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>病人自控式止痛（PCA）</strong><small>由醫療團隊評估是否適用的術後疼痛控制方式；使用方式、效果及風險因人而異。</small></div><div class="sim-option-price"><label for="simPricePca">假設費用（NT$）</label><input id="simPricePca" type="number" min="0" step="500" value="8000" oninput="calculateSimulation()"></div></div>
+          <div class="sim-option"><input type="checkbox" id="simOptPain" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>其他疼痛控制／麻醉相關自費</strong><small>依手術、病況與醫療團隊評估，可能有不同疼痛控制或麻醉安排；不保證無痛。</small></div><div class="sim-option-price"><label for="simPricePain">假設費用（NT$）</label><input id="simPricePain" type="number" min="0" step="500" value="12000" oninput="calculateSimulation()"></div></div>
+          <div class="sim-option"><input type="checkbox" id="simOptRoom" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>單人／較高隱私病房</strong><small>主要涉及隱私、休息環境與陪伴需求，不等同於疼痛治療。</small></div><div class="sim-option-price"><label for="simPriceRoom">假設費用（NT$）</label><input id="simPriceRoom" type="number" min="0" step="500" value="6000" oninput="calculateSimulation()"></div></div>
+          <div class="sim-option"><input type="checkbox" id="simOptMaterial" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>特殊醫材／耗材差額</strong><small>實際品項、必要性、替代方案及費用應由醫療人員說明。</small></div><div class="sim-option-price"><label for="simPriceMaterial">假設費用（NT$）</label><input id="simPriceMaterial" type="number" min="0" step="500" value="15000" oninput="calculateSimulation()"></div></div>
+          <div class="sim-option"><input type="checkbox" id="simOptRehab" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>復健／復原相關自費</strong><small>依復原狀況與專業評估，項目、頻率及所需期間可能不同。</small></div><div class="sim-option-price"><label for="simPriceRehab">假設費用（NT$）</label><input id="simPriceRehab" type="number" min="0" step="500" value="5000" oninput="calculateSimulation()"></div></div>
+          <div class="sim-option"><input type="checkbox" id="simOptCare" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>照護／看護服務</strong><small>協助日常照護與陪伴，服務內容及是否需要應依個別情況評估。</small></div><div class="sim-option-price"><label for="simPriceCare">假設費用（NT$）</label><input id="simPriceCare" type="number" min="0" step="500" value="10000" oninput="calculateSimulation()"></div></div>
         </div>
-        <div class="field-group">
-          <label class="field-label" for="simExpense">每月必要生活支出</label>
-          <input class="field" id="simExpense" type="number" min="0" step="1000" value="25000" oninput="calculateSimulation()">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="simSavings">可動用存款／緊急預備金</label>
-          <input class="field" id="simSavings" type="number" min="0" step="1000" value="60000" oninput="calculateSimulation()">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="simDays">預估無法正常工作天數</label>
-          <input class="field" id="simDays" type="number" min="0" max="3650" step="1" value="30" oninput="calculateSimulation()">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="simMedical">額外醫療／復原／突發費用</label>
-          <input class="field" id="simMedical" type="number" min="0" step="1000" value="50000" oninput="calculateSimulation()">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="simBenefit">預估可取得的保險給付或其他補助</label>
-          <input class="field" id="simBenefit" type="number" min="0" step="1000" value="0" oninput="calculateSimulation()">
-          <div class="field-hint">請只填已知或自行假設的金額；實際給付須依契約、條款及事故情況認定。</div>
-        </div>
+        <div class="field-group" style="margin-top:12px"><label class="field-label" for="simOther">其他自訂自費項目（自行填寫金額）</label><input class="field" id="simOther" type="number" min="0" step="500" value="0" oninput="calculateSimulation()"></div>
       </div>
       <div id="simulationResult" class="simulation-result" aria-live="polite"></div>
       <div class="simulation-actions">
@@ -543,7 +554,8 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
         <button class="btn btn-light" type="button" onclick="resetSimulation()">恢復預設數值</button>
         <button class="btn" type="button" onclick="goHome()">回到首頁</button>
       </div>
-      <p class="simulation-note">重要提醒：本模擬只使用你輸入的假設值，以「模擬期間必要生活支出＋額外費用－可動用存款－假設給付」估算資金缺口；收入減少另列為風險參考，不會重複加進支出。實際醫療費、收入損失、社會福利及保險理賠會因個人情況與契約條款而不同。本工具不構成保險建議、理賠承諾或財務預測。</p>
+      <div class="sim-disclaimer"><strong>使用及模擬聲明</strong><br>本功能提供一般醫療資訊與假設性財務情境試算，不構成醫療診斷、治療建議、醫療服務推薦、保險招攬、保險商品推薦或正式理賠認定。所有醫療項目、費用及疼痛控制資訊僅供教育參考；實際醫療選擇、適用性、風險及治療效果，應由合格醫療人員依個別情況評估。保險給付金額為使用者輸入的假設值，實際保障範圍及理賠結果應以有效保險契約條款、相關文件及保險公司正式審核結果為準。本工具不保證任何醫療費用均可獲得保險給付，亦不保證試算結果與實際醫療支出或理賠金額一致。</div>
+      <p class="simulation-note">費用均為自行輸入或示範假設，並非醫院報價。疼痛感受具個別差異，本工具不預測疼痛程度、不提供疼痛分數，也不保證任何方式能達到無痛。是否使用自費項目，應先向醫療團隊了解適用性、效益、風險及替代方案。</p>
     </div>
   </div>
 </section>
@@ -1422,7 +1434,14 @@ function restartAssessment(){startAssessment(currentPath)}
 let simulationScenario="illness";
 const simulationDefaults={income:40000,expense:25000,savings:60000,days:30,medical:50000,benefit:0};
 const simulationScenarioLabels={illness:"疾病／住院",accident:"意外受傷",income:"收入中斷"};
-
+const simulationOptions=[
+  {id:"Pca",name:"病人自控式止痛（PCA）"},
+  {id:"Pain",name:"其他疼痛控制／麻醉相關自費"},
+  {id:"Room",name:"單人／較高隱私病房"},
+  {id:"Material",name:"特殊醫材／耗材差額"},
+  {id:"Rehab",name:"復健／復原相關自費"},
+  {id:"Care",name:"照護／看護服務"}
+];
 function openSimulation(event){
   if(event)event.preventDefault();
   hideMainPages();
@@ -1431,82 +1450,66 @@ function openSimulation(event){
   calculateSimulation();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function selectSimulationScenario(scenario){
   if(!simulationScenarioLabels[scenario])return;
   simulationScenario=scenario;
-  document.querySelectorAll(".simulation-choice").forEach(button=>{
-    button.classList.toggle("active",button.dataset.scenario===scenario);
-  });
-  const days=$("simDays");
-  const medical=$("simMedical");
-  if(scenario==="illness"){
-    days.value=30;medical.value=50000;
-  }else if(scenario==="accident"){
-    days.value=45;medical.value=30000;
-  }else{
-    days.value=90;medical.value=0;
-  }
+  document.querySelectorAll(".simulation-choice").forEach(button=>button.classList.toggle("active",button.dataset.scenario===scenario));
+  const days=$("simDays"),medical=$("simMedical");
+  if(scenario==="illness"){days.value=30;medical.value=50000;}
+  else if(scenario==="accident"){days.value=45;medical.value=30000;}
+  else{days.value=90;medical.value=0;}
   calculateSimulation();
 }
-
 function simulationNumber(id){
-  const value=Number($(id).value);
+  const el=$(id);const value=el?Number(el.value):0;
   return Number.isFinite(value)&&value>=0?value:0;
 }
-
-function formatNT(value){
-  return "NT$ "+Math.round(value).toLocaleString("zh-TW");
-}
-
+function formatNT(value){return "NT$ "+Math.round(value).toLocaleString("zh-TW");}
 function calculateSimulation(){
-  const income=simulationNumber("simIncome");
-  const expense=simulationNumber("simExpense");
-  const savings=simulationNumber("simSavings");
-  const days=Math.min(3650,simulationNumber("simDays"));
-  const medical=simulationNumber("simMedical");
-  const benefit=simulationNumber("simBenefit");
-  const months=days/30;
-  const livingCost=expense*months;
-  const incomeLoss=income*months;
-  const totalNeed=livingCost+medical;
-  const resources=savings+benefit;
-  const gap=Math.max(0,totalNeed-resources);
-  const surplus=Math.max(0,resources-totalNeed);
-  const coverage=totalNeed===0?100:Math.min(100,resources/totalNeed*100);
-  const title=simulationScenarioLabels[simulationScenario];
-  const result=$("simulationResult");
-  if(!result)return;
+  const income=simulationNumber("simIncome"),expense=simulationNumber("simExpense"),savings=simulationNumber("simSavings");
+  const days=Math.min(3650,simulationNumber("simDays")),medical=simulationNumber("simMedical"),benefit=simulationNumber("simBenefit");
+  const months=days/30,livingCost=expense*months,incomeLoss=income*months;
+  const selected=simulationOptions.filter(o=>$("simOpt"+o.id)?.checked);
+  const selectedCost=selected.reduce((sum,o)=>sum+simulationNumber("simPrice"+o.id),0)+simulationNumber("simOther");
+  const basicTotal=livingCost+medical;
+  const chosenTotal=basicTotal+selectedCost;
+  const appliedBenefit=Math.min(benefit,chosenTotal);
+  const basicGap=Math.max(0,basicTotal-savings);
+  const noBenefitGap=Math.max(0,chosenTotal-savings);
+  const withBenefitGap=Math.max(0,chosenTotal-savings-appliedBenefit);
+  const savingFromAssumption=Math.max(0,noBenefitGap-withBenefitGap);
+  const result=$("simulationResult");if(!result)return;
+  const selectedNames=selected.map(o=>o.name).concat(simulationNumber("simOther")>0?["其他自訂項目"]:[]);
+  const optionRows=selected.map(o=>`<li>${o.name}：${formatNT(simulationNumber("simPrice"+o.id))}</li>`).join("");
   result.innerHTML=`
-    <div class="kicker">STEP 03 · SIMULATION RESULT</div>
-    <h3>${title}｜試算結果</h3>
+    <div class="kicker">STEP 04 · SIMULATION RESULT</div>
+    <h3>${simulationScenarioLabels[simulationScenario]}｜醫療選擇與費用比較</h3>
     <div class="simulation-metrics">
-      <div class="simulation-metric"><span>模擬期間生活支出</span><strong>${formatNT(livingCost)}</strong></div>
-      <div class="simulation-metric"><span>額外突發費用</span><strong>${formatNT(medical)}</strong></div>
-      <div class="simulation-metric"><span>期間收入減少估計</span><strong>${formatNT(incomeLoss)}</strong></div>
-      <div class="simulation-metric"><span>可運用資源（存款＋假設給付）</span><strong>${formatNT(resources)}</strong></div>
-      <div class="simulation-metric"><span>預估資源覆蓋比例</span><strong>${coverage.toFixed(0)}%</strong></div>
-      <div class="simulation-metric"><span>模擬期間</span><strong>${days.toLocaleString("zh-TW")} 天</strong></div>
+      <div class="simulation-metric"><span>模擬期間必要生活支出</span><strong>${formatNT(livingCost)}</strong></div>
+      <div class="simulation-metric"><span>基本醫療／復原費用</span><strong>${formatNT(medical)}</strong></div>
+      <div class="simulation-metric"><span>所選自費項目合計</span><strong>${formatNT(selectedCost)}</strong></div>
+      <div class="simulation-metric"><span>期間收入減少估計（另列）</span><strong>${formatNT(incomeLoss)}</strong></div>
+      <div class="simulation-metric"><span>可動用存款</span><strong>${formatNT(savings)}</strong></div>
+      <div class="simulation-metric"><span>假設保險給付（計入上限）</span><strong>${formatNT(appliedBenefit)}</strong></div>
     </div>
-    <div class="simulation-gap">
-      <span>依目前輸入條件估算的資金缺口</span>
-      <strong>${formatNT(gap)}</strong>
-      <span>${gap>0?"目前假設的可運用資源不足以涵蓋模擬期間支出。":`目前假設的資源可涵蓋模擬期間支出，試算後餘額約 ${formatNT(surplus)}。`}</span>
+    <div class="sim-explanation"><strong>你選擇納入的項目</strong><br>${selectedNames.length?`<ul style="margin:7px 0 0;padding-left:20px">${optionRows}${simulationNumber("simOther")>0?`<li>其他自訂項目：${formatNT(simulationNumber("simOther"))}</li>`:""}</ul>`:"目前沒有勾選額外自費項目。"}<br>這些項目用途不同：疼痛控制、隱私舒適、醫材或照護不能視為同一種效果。</div>
+    <h3 style="margin-top:22px">同一組醫療選擇，不同財務假設</h3>
+    <div class="sim-compare">
+      <div class="sim-compare-card"><span>基本情境<br>不計入假設保險給付</span><strong>${formatNT(basicGap)}</strong><small>基本費用扣除存款後的資金缺口</small></div>
+      <div class="sim-compare-card"><span>選擇自費項目<br>不計入假設保險給付</span><strong>${formatNT(noBenefitGap)}</strong><small>加入所選自費項目後的資金缺口</small></div>
+      <div class="sim-compare-card"><span>選擇自費項目<br>計入假設保險給付</span><strong>${formatNT(withBenefitGap)}</strong><small>依你輸入的假設給付計算，不代表實際理賠</small></div>
     </div>
-    <p class="simulation-note">計算方式：必要生活支出（每月支出 × 模擬天數 ÷ 30）＋額外費用－可動用存款－假設給付。收入減少估計另行顯示，供理解工作中斷的影響，不重複計入資金缺口。此結果不是實際損失或理賠金額。</p>
+    <div class="simulation-gap"><span>假設給付帶來的資金缺口差異</span><strong>${formatNT(savingFromAssumption)}</strong><span>這代表在本次輸入條件下，假設給付可減少的資金缺口；並非保證能用於支付上述自費項目。</span></div>
+    <p class="simulation-note">計算方式：模擬期間必要生活支出＋基本醫療費＋所選自費項目－可動用存款－假設保險給付（給付不超過本次總費用）。收入減少估計另行顯示，不重複計入資金缺口。以上僅為簡化試算，未納入所有可能收入、補助、費用與契約限制。</p>
   `;
-  try{
-    localStorage.setItem("insight_simulation_last",JSON.stringify({scenario:simulationScenario,income,expense,savings,days,medical,benefit,gap,updatedAt:new Date().toISOString()}));
-  }catch(e){}
+  try{localStorage.setItem("insight_simulation_last",JSON.stringify({scenario:simulationScenario,income,expense,savings,days,medical,benefit,selectedOptions:selectedNames,selectedCost,basicGap,noBenefitGap,withBenefitGap,updatedAt:new Date().toISOString()}));}catch(e){}
 }
-
 function resetSimulation(){
-  $("simIncome").value=simulationDefaults.income;
-  $("simExpense").value=simulationDefaults.expense;
-  $("simSavings").value=simulationDefaults.savings;
-  $("simDays").value=simulationDefaults.days;
-  $("simMedical").value=simulationDefaults.medical;
-  $("simBenefit").value=simulationDefaults.benefit;
+  Object.entries(simulationDefaults).forEach(([key,value])=>{const ids={income:"simIncome",expense:"simExpense",savings:"simSavings",days:"simDays",medical:"simMedical",benefit:"simBenefit"};$(ids[key]).value=value;});
+  simulationOptions.forEach(o=>{$("simOpt"+o.id).checked=false;});
+  const prices={Pca:8000,Pain:12000,Room:6000,Material:15000,Rehab:5000,Care:10000};
+  Object.entries(prices).forEach(([id,value])=>$("simPrice"+id).value=value);
+  $("simOther").value=0;
   simulationScenario="illness";
   document.querySelectorAll(".simulation-choice").forEach(button=>button.classList.toggle("active",button.dataset.scenario==="illness"));
   calculateSimulation();
