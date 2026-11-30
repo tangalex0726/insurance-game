@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -9,33 +10,19 @@
 
 <style>
 :root{
-  --navy:#101b2c;
-  --navy2:#17263b;
-  --blue:#83b9ed;
-  --ink:#192638;
-  --muted:#8290a2;
-  --paper:#f5f7fa;
-  --line:#e6eaf0;
+  --navy:#101b2c;--navy2:#17263b;--blue:#83b9ed;
+  --ink:#192638;--muted:#8290a2;--paper:#f5f7fa;--line:#e6eaf0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:Arial,"Noto Sans TC",sans-serif;
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans TC",sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
 /* NAV */
-.nav{
-  min-height:76px;background:var(--navy);color:white;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 max(calc((100% - 1160px)/2),6%);
-  border-bottom:1px solid #ffffff17;
-  position:sticky;top:0;z-index:20;
-}
+.nav{min-height:76px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1160px)/2),6%);border-bottom:1px solid #ffffff17;position:sticky;top:0;z-index:20}
 .logo{font-size:20px;font-weight:800;letter-spacing:3px}
 .logo small{display:block;font-size:9px;letter-spacing:4px;color:#9cb5d0;margin-top:4px}
 .navlinks{display:flex;gap:25px;font-size:12px;color:#c5cfda}
@@ -44,12 +31,7 @@ button{cursor:pointer}
 
 /* HERO */
 .hero{background:var(--navy);color:white;padding:100px 24px 85px;position:relative;overflow:hidden}
-.hero:before{
-  content:"";position:absolute;width:600px;height:600px;
-  border:1px solid #ffffff13;border-radius:50%;
-  right:-120px;top:-270px;
-  box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05;
-}
+.hero:before{content:"";position:absolute;width:600px;height:600px;border:1px solid #ffffff13;border-radius:50%;right:-120px;top:-270px;box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff05}
 .hero-inner{max-width:1160px;margin:auto;position:relative;z-index:1}
 .eyebrow,.kicker{font-size:10px;letter-spacing:3px;color:#5687b7;font-weight:bold}
 .hero .eyebrow{color:var(--blue)}
@@ -72,11 +54,7 @@ button{cursor:pointer}
 
 /* MODULES */
 .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.module{
-  display:block;background:white;border:1px solid var(--line);
-  padding:27px 24px;min-height:210px;transition:.2s;
-  position:relative;cursor:pointer;
-}
+.module{display:block;background:white;border:1px solid var(--line);padding:27px 24px;min-height:210px;transition:.2s;position:relative;cursor:pointer}
 .module:hover{transform:translateY(-4px);border-color:#9ab9d7;box-shadow:0 12px 30px #17263b0d}
 .module-no{font-size:11px;color:#7c9dbd;letter-spacing:2px}
 .module h3{font-size:18px;margin:22px 0 10px}
@@ -85,20 +63,11 @@ button{cursor:pointer}
 .module-arrow{position:absolute;right:22px;bottom:20px;color:#7c9dbd}
 
 /* ASSESSMENT */
-.assessment-page{
-  min-height:calc(100vh - 76px);
-  background:#f5f7fa;padding:70px 20px 90px;
-}
+.assessment-page{min-height:calc(100vh - 76px);background:#f5f7fa;padding:70px 20px 90px}
 .assessment-inner{max-width:1160px;margin:auto}
 .assessment-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.assessment-card{
-  padding:32px;border:1px solid var(--line);
-  background:white;cursor:pointer;transition:.2s;border-radius:6px;
-}
-.assessment-card:hover{
-  border-color:#9ab9d7;transform:translateY(-3px);
-  box-shadow:0 12px 30px #17263b0d;
-}
+.assessment-card{padding:32px;border:1px solid var(--line);background:white;cursor:pointer;transition:.2s;border-radius:6px}
+.assessment-card:hover{border-color:#9ab9d7;transform:translateY(-3px);box-shadow:0 12px 30px #17263b0d}
 .assessment-card .number{font-size:11px;color:#7399bd;letter-spacing:2px}
 .assessment-card h3{font-size:22px;margin:18px 0 12px}
 .assessment-card p{font-size:13px;color:var(--muted);line-height:2}
@@ -174,89 +143,28 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 .status{font-size:11px;padding:4px 8px;border-radius:3px;display:inline-block}
 
 /* PERSONALITY */
-.personality-intro{
-  background:linear-gradient(135deg,#101b2c,#203b59);
-  color:white;padding:35px;border-radius:8px;margin-bottom:22px;
-}
+.personality-intro{background:linear-gradient(135deg,#101b2c,#203b59);color:white;padding:35px;border-radius:8px;margin-bottom:22px}
 .personality-intro h2{font-size:27px;margin:12px 0}
 .personality-intro p{font-size:13px;line-height:2;color:#c1d0df}
-.personality-result-top{
-  background:linear-gradient(135deg,#101b2c,#1e3855);
-  color:white;padding:38px;border-radius:8px 8px 0 0;
-}
+.personality-result-top{background:linear-gradient(135deg,#101b2c,#1e3855);color:white;padding:38px;border-radius:8px 8px 0 0}
 .personality-result-top .type-label{font-size:11px;letter-spacing:3px;color:#9fc8ed}
 .personality-result-top h2{font-size:32px;margin:16px 0}
 .personality-result-top p{color:#c1d0df;font-size:13px;line-height:2}
-.personality-symbol{
-  width:76px;height:76px;border:1px solid #8eb9df;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:30px;color:#a9d2f5;margin-bottom:20px;
-}
+.personality-symbol{width:76px;height:76px;border:1px solid #8eb9df;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#a9d2f5;margin-bottom:20px}
 
 /* 四款人格公仔 */
-.personality-mascot-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-  margin-top:22px;
-}
-.personality-mascot-card{
-  min-width:0;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:#f7f9fc;
-  text-align:center;
-  padding:12px 10px 16px;
-}
-.personality-mascot-image{
-  width:100%;
-  height:155px;
-  display:block;
-  object-fit:contain;
-  object-position:center bottom;
-}
-.personality-mascot-card strong{
-  display:block;
-  font-size:12px;
-  color:#24415e;
-  margin-top:8px;
-}
-.personality-mascot-card span{
-  display:block;
-  font-size:9px;
-  letter-spacing:.5px;
-  color:#8796a6;
-  line-height:1.5;
-  margin-top:5px;
-}
-.personality-result-mascot{
-  width:190px;
-  height:210px;
-  object-fit:contain;
-  object-position:center bottom;
-  display:block;
-  margin:0 0 12px;
-  border-radius:8px;
-  background:#ffffff0b;
-}
-.personality-result-body{
-  background:white;border:1px solid var(--line);
-  border-top:0;padding:30px;border-radius:0 0 8px 8px;
-}
-.personality-score{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0;
-}
-.personality-score-item{
-  background:#f5f8fb;border:1px solid var(--line);
-  padding:15px 10px;text-align:center;border-radius:5px;
-}
+.personality-mascot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.personality-mascot-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:#f7f9fc;text-align:center;padding:12px 10px 16px}
+.personality-mascot-image{width:100%;height:155px;display:block;object-fit:contain;object-position:center bottom;background:transparent}
+.personality-mascot-card strong{display:block;font-size:12px;color:#24415e;margin-top:8px}
+.personality-mascot-card span{display:block;font-size:9px;letter-spacing:.5px;color:#8796a6;line-height:1.5;margin-top:5px}
+.personality-result-mascot{width:190px;height:210px;object-fit:contain;object-position:center bottom;display:block;margin:0 0 12px;border-radius:0;background:transparent}
+.personality-result-body{background:white;border:1px solid var(--line);border-top:0;padding:30px;border-radius:0 0 8px 8px}
+.personality-score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.personality-score-item{background:#f5f8fb;border:1px solid var(--line);padding:15px 10px;text-align:center;border-radius:5px}
 .personality-score-item strong{display:block;font-size:22px;color:#345f86}
 .personality-score-item span{font-size:11px;color:#778697}
-.personality-feature{
-  padding:20px;border:1px solid var(--line);
-  border-radius:6px;background:#fbfcfd;margin-bottom:12px;
-}
+.personality-feature{padding:20px;border:1px solid var(--line);border-radius:6px;background:#fbfcfd;margin-bottom:12px}
 .personality-feature h4{font-size:14px;margin:0 0 8px;color:#24415e}
 .personality-feature p{font-size:13px;line-height:1.9;color:#68798b;margin:0}
 .share-card-wrap{margin:20px auto;max-width:380px}
@@ -320,7 +228,6 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 </head>
 
 <body>
-
 <header class="nav">
   <a class="logo" href="#home" onclick="goHome(event)">
     INSIGHT
@@ -365,31 +272,26 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
       <p>認識自己的風險與保障，從生活情境或實際保單資料開始。</p>
       <span class="module-tag">探索版 · 專業分析版</span><span class="module-arrow">↗</span>
     </a>
-
     <a class="module" href="#personality" onclick="openPersonality(event)">
       <div class="module-no">02 / PERSONALITY</div><h3>保障人格</h3>
       <p>了解自己的風險態度、保障觀念與決策傾向。</p>
       <span class="module-tag">PERSONALITY TEST</span><span class="module-arrow">↗</span>
     </a>
-
     <a class="module" href="#" onclick="showComing(event,'情境模擬','模擬疾病、意外及收入中斷等生活事件。')">
       <div class="module-no">03 / SIMULATION</div><h3>情境模擬</h3>
       <p>體驗不同生活風險可能帶來的經濟影響。</p>
       <span class="module-tag">RISK SIMULATION</span><span class="module-arrow">↗</span>
     </a>
-
     <a class="module" href="#" onclick="showComing(event,'風險分析','整合保障資料與財務資訊，探索值得進一步確認的風險。')">
       <div class="module-no">04 / ANALYTICS</div><h3>風險分析</h3>
       <p>透過保障雷達圖與財務試算，整理風險資訊。</p>
       <span class="module-tag">RADAR · FINANCIAL ANALYSIS</span><span class="module-arrow">↗</span>
     </a>
-
     <a class="module" href="#" onclick="showComing(event,'AI 保單研究室','協助將複雜保單條款轉換成容易理解的文字。')">
       <div class="module-no">05 / AI RESEARCH</div><h3>AI 保單研究室</h3>
       <p>將複雜的保單條款轉換成容易理解的文字。</p>
       <span class="module-tag">AI POLICY TRANSLATOR</span><span class="module-arrow">↗</span>
     </a>
-
     <a class="module" href="#" onclick="showComing(event,'我的保障','整理自己與父母的保單，建立保障清單。')">
       <div class="module-no">06 / MY PROTECTION</div><h3>我的保障</h3>
       <p>整理保單、建立保障清單，追蹤每年的變化。</p>
@@ -454,27 +356,22 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <div class="panel">
       <div class="kicker">FOUR PERSONALITY TYPES</div>
       <h2 style="font-size:22px">四種保障人格</h2>
-
       <div class="personality-mascot-grid">
         <div class="personality-mascot-card">
           <img class="personality-mascot-image" src="mascot-planner.png" alt="穩健規劃型公仔">
-          <strong>01｜穩健規劃型</strong>
-          <span>THE STRATEGIC PLANNER</span>
+          <strong>01｜穩健規劃型</strong><span>THE STRATEGIC PLANNER</span>
         </div>
         <div class="personality-mascot-card">
           <img class="personality-mascot-image" src="mascot-family.png" alt="家庭守護型公仔">
-          <strong>02｜家庭守護型</strong>
-          <span>THE FAMILY GUARDIAN</span>
+          <strong>02｜家庭守護型</strong><span>THE FAMILY GUARDIAN</span>
         </div>
         <div class="personality-mascot-card">
           <img class="personality-mascot-image" src="mascot-flexible.png" alt="自主彈性型公仔">
-          <strong>03｜自主彈性型</strong>
-          <span>THE INDEPENDENT EXPLORER</span>
+          <strong>03｜自主彈性型</strong><span>THE INDEPENDENT EXPLORER</span>
         </div>
         <div class="personality-mascot-card">
           <img class="personality-mascot-image" src="mascot-aware.png" alt="風險覺察型公仔">
-          <strong>04｜風險覺察型</strong>
-          <span>THE RISK OBSERVER</span>
+          <strong>04｜風險覺察型</strong><span>THE RISK OBSERVER</span>
         </div>
       </div>
     </div>
@@ -639,6 +536,8 @@ function loadPersonalityMascot(type){
   }
 
   const img=new Image();
+  img.crossOrigin="anonymous";
+
   img._loadPromise=new Promise(resolve=>{
     img.onload=()=>resolve(img);
     img.onerror=()=>{
@@ -646,6 +545,7 @@ function loadPersonalityMascot(type){
       resolve(null);
     };
   });
+
   img.src=src;
   personalityMascotImageCache[type]=img;
   return img._loadPromise;
@@ -719,94 +619,54 @@ const personalityTypes={
 };
 
 const personalityQuestions=[
-{
-  category:"01 · DAILY LIFE",
-  title:"如果明天突然發生一件意料之外的事，你通常會怎麼做？",
-  help:"想像原本安排好的生活突然被打亂。",
-  options:[
-    ["planner","先確認手邊資源，重新安排接下來的計畫。"],
-    ["family","先確認家人或重要的人有沒有受到影響。"],
-    ["flexible","看當下情況，找到最方便的方式處理。"],
-    ["aware","先了解事情可能造成什麼影響，再決定怎麼做。"]
-  ]
-},
-{
-  category:"02 · FINANCIAL HABITS",
-  title:"如果突然收到一筆額外收入，你比較可能怎麼運用？",
-  help:"沒有標準答案，依照平常的習慣選擇。",
-  options:[
-    ["planner","先存起來，或安排長期用途。"],
-    ["family","拿來改善家人的生活，或為家人準備。"],
-    ["flexible","保留一部分自由運用，享受現在的生活。"],
-    ["aware","先了解自己的財務狀況，再決定怎麼分配。"]
-  ]
-},
-{
-  category:"03 · FAMILY",
-  title:"如果家人突然需要一筆較大的費用，你會怎麼想？",
-  help:"例如醫療、照顧或其他突發支出。",
-  options:[
-    ["planner","平常就應該準備一筆緊急資金。"],
-    ["family","我會優先想辦法協助家人。"],
-    ["flexible","先看實際金額與能力，再調整支出。"],
-    ["aware","先了解費用來源、後續影響及可以運用的資源。"]
-  ]
-},
-{
-  category:"04 · RISK ATTITUDE",
-  title:"當你聽到一個可能影響未來生活的風險時，你通常會？",
-  help:"例如疾病、意外、失業或家庭經濟變化。",
-  options:[
-    ["planner","開始思考怎麼提前準備。"],
-    ["family","想到這件事會不會影響身邊重要的人。"],
-    ["flexible","先不過度擔心，真的遇到再調整。"],
-    ["aware","想先了解發生機率、可能影響與處理方式。"]
-  ]
-},
-{
-  category:"05 · DECISION",
-  title:"面對一個不熟悉的重要決定，你最重視什麼？",
-  help:"例如簽約、財務安排或長期規劃。",
-  options:[
-    ["planner","是否符合長期目標，未來是否穩定。"],
-    ["family","是否會影響家人，以及家人是否能接受。"],
-    ["flexible","是否保有彈性，未來能不能調整。"],
-    ["aware","資訊是否充分，可能的風險是否清楚。"]
-  ]
-},
-{
-  category:"06 · PREPARATION",
-  title:"如果有一天你暫時不能工作，你希望自己目前有什麼準備？",
-  help:"想像收入中斷一段時間的情況。",
-  options:[
-    ["planner","已經準備好的存款與財務計畫。"],
-    ["family","不會讓家人的生活因此受到太大影響。"],
-    ["flexible","有可以自由運用的資金與替代方案。"],
-    ["aware","知道自己有哪些資源，以及可以尋求哪些協助。"]
-  ]
-},
-{
-  category:"07 · INFORMATION",
-  title:"當你拿到一份複雜的文件或合約時，你通常會？",
-  help:"例如保單、租約或其他重要文件。",
-  options:[
-    ["planner","整理重點，確認重要日期與長期影響。"],
-    ["family","確認是否會影響家人或共同生活的人。"],
-    ["flexible","先看和自己目前需求最有關的部分。"],
-    ["aware","仔細研究內容、條件與可能的例外。"]
-  ]
-},
-{
-  category:"08 · FUTURE",
-  title:"你希望未來的自己，最接近哪一種狀態？",
-  help:"選擇最符合你期待的生活方式。",
-  options:[
-    ["planner","生活有計畫，遇到變化也有準備。"],
-    ["family","自己與重要的人都能獲得安心照顧。"],
-    ["flexible","保有選擇自由，可以依照人生階段調整。"],
-    ["aware","能理解風險，面對未知時有判斷依據。"]
-  ]
-}
+{category:"01 · DAILY LIFE",title:"如果明天突然發生一件意料之外的事，你通常會怎麼做？",help:"想像原本安排好的生活突然被打亂。",options:[
+["planner","先確認手邊資源，重新安排接下來的計畫。"],
+["family","先確認家人或重要的人有沒有受到影響。"],
+["flexible","看當下情況，找到最方便的方式處理。"],
+["aware","先了解事情可能造成什麼影響，再決定怎麼做。"]
+]},
+{category:"02 · FINANCIAL HABITS",title:"如果突然收到一筆額外收入，你比較可能怎麼運用？",help:"沒有標準答案，依照平常的習慣選擇。",options:[
+["planner","先存起來，或安排長期用途。"],
+["family","拿來改善家人的生活，或為家人準備。"],
+["flexible","保留一部分自由運用，享受現在的生活。"],
+["aware","先了解自己的財務狀況，再決定怎麼分配。"]
+]},
+{category:"03 · FAMILY",title:"如果家人突然需要一筆較大的費用，你會怎麼想？",help:"例如醫療、照顧或其他突發支出。",options:[
+["planner","平常就應該準備一筆緊急資金。"],
+["family","我會優先想辦法協助家人。"],
+["flexible","先看實際金額與能力，再調整支出。"],
+["aware","先了解費用來源、後續影響及可以運用的資源。"]
+]},
+{category:"04 · RISK ATTITUDE",title:"當你聽到一個可能影響未來生活的風險時，你通常會？",help:"例如疾病、意外、失業或家庭經濟變化。",options:[
+["planner","開始思考怎麼提前準備。"],
+["family","想到這件事會不會影響身邊重要的人。"],
+["flexible","先不過度擔心，真的遇到再調整。"],
+["aware","想先了解發生機率、可能影響與處理方式。"]
+]},
+{category:"05 · DECISION",title:"面對一個不熟悉的重要決定，你最重視什麼？",help:"例如簽約、財務安排或長期規劃。",options:[
+["planner","是否符合長期目標，未來是否穩定。"],
+["family","是否會影響家人，以及家人是否能接受。"],
+["flexible","是否保有彈性，未來能不能調整。"],
+["aware","資訊是否充分，可能的風險是否清楚。"]
+]},
+{category:"06 · PREPARATION",title:"如果有一天你暫時不能工作，你希望自己目前有什麼準備？",help:"想像收入中斷一段時間的情況。",options:[
+["planner","已經準備好的存款與財務計畫。"],
+["family","不會讓家人的生活因此受到太大影響。"],
+["flexible","有可以自由運用的資金與替代方案。"],
+["aware","知道自己有哪些資源，以及可以尋求哪些協助。"]
+]},
+{category:"07 · INFORMATION",title:"當你拿到一份複雜的文件或合約時，你通常會？",help:"例如保單、租約或其他重要文件。",options:[
+["planner","整理重點，確認重要日期與長期影響。"],
+["family","確認是否會影響家人或共同生活的人。"],
+["flexible","先看和自己目前需求最有關的部分。"],
+["aware","仔細研究內容、條件與可能的例外。"]
+]},
+{category:"08 · FUTURE",title:"你希望未來的自己，最接近哪一種狀態？",help:"選擇最符合你期待的生活方式。",options:[
+["planner","生活有計畫，遇到變化也有準備。"],
+["family","自己與重要的人都能獲得安心照顧。"],
+["flexible","保有選擇自由，可以依照人生階段調整。"],
+["aware","能理解風險，面對未知時有判斷依據。"]
+]}
 ];
 
 let personalityAnswers={};
@@ -942,12 +802,10 @@ function renderPersonalityResult(){
       <div class="result-section">
         <h3>你的主要人格特質</h3>
         <div class="personality-feature">
-          <h4>${main.name}</h4>
-          <p>${main.description}</p>
+          <h4>${main.name}</h4><p>${main.description}</p>
         </div>
         <div class="personality-feature">
-          <h4>你的次要傾向：${secondary.name}</h4>
-          <p>${secondary.description}</p>
+          <h4>你的次要傾向：${secondary.name}</h4><p>${secondary.description}</p>
         </div>
       </div>
 
@@ -984,9 +842,7 @@ function renderPersonalityResult(){
   hideMainPages();
   $("personalityResultPage").classList.remove("hidden");
 
-  /* 先畫分享卡背景與文字，再等待公仔圖片載入並繪製 */
   drawPersonalityCard();
-
   window.scrollTo({top:0,behavior:"smooth"});
 
   try{
@@ -999,14 +855,22 @@ function renderPersonalityResult(){
   }catch(e){}
 }
 
-/* PERSONALITY SHARE IMAGE */
+/* ==================================================
+   PERSONALITY SHARE CARD
+   修正：移除公仔背後的半透明白色底框
+   並保留 PNG 原有透明度
+================================================== */
+
 function drawPersonalityCard(){
   const canvas=$("personalityCanvas");
-  if(!canvas)return Promise.resolve();
+  if(!canvas)return Promise.resolve(null);
 
   const ctx=canvas.getContext("2d");
   const main=personalityTypes[personalityMain];
   const secondary=personalityTypes[personalitySecondary];
+
+  /* 清除畫布並繪製分享卡背景 */
+  ctx.clearRect(0,0,900,1200);
 
   const gradient=ctx.createLinearGradient(0,0,900,1200);
   gradient.addColorStop(0,"#101b2c");
@@ -1036,11 +900,11 @@ function drawPersonalityCard(){
   ctx.font="bold 24px Arial";
   ctx.fillText("MY PROTECTION PERSONALITY",75,220);
 
-  /* 公仔預留區域 */
-  ctx.fillStyle="rgba(255,255,255,.045)";
-  ctx.beginPath();
-  ctx.roundRect(260,255,380,390,24);
-  ctx.fill();
+  /*
+    公仔區域：
+    不繪製白色底框、不繪製背景色。
+    讓透明 PNG 直接顯示後方的深藍色分享卡背景。
+  */
 
   ctx.strokeStyle="#8dbce7";
   ctx.lineWidth=2;
@@ -1079,9 +943,12 @@ function drawPersonalityCard(){
 
   ctx.textAlign="left";
 
-  /* 載入主要人格公仔後，繪製在分享卡預留區域 */
+  /* 載入主要人格公仔後再繪製 */
   return loadPersonalityMascot(personalityMain).then(img=>{
-    if(!img)return canvas;
+    if(!img){
+      console.warn("分享卡未能載入公仔圖片");
+      return canvas;
+    }
 
     const maxW=330;
     const maxH=360;
@@ -1091,7 +958,13 @@ function drawPersonalityCard(){
     const drawX=(900-drawW)/2;
     const drawY=270+(360-drawH)/2;
 
+    /* 使用 source-over 正常合成，保留 PNG Alpha */
+    ctx.save();
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation="source-over";
     ctx.drawImage(img,drawX,drawY,drawW,drawH);
+    ctx.restore();
+
     return canvas;
   });
 }
@@ -1119,7 +992,7 @@ async function downloadPersonalityCard(){
   const canvas=$("personalityCanvas");
   if(!canvas)return;
 
-  /* 等待公仔圖片完成繪製，避免下載時公仔尚未載入 */
+  /* 等待圖片完成載入與繪製 */
   await drawPersonalityCard();
 
   canvas.toBlob(blob=>{
