@@ -188,10 +188,6 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   .result-item{background:#fafbfd!important;padding:12px!important;border:1px solid #dce4ed!important}
   .radar-wrap{max-width:390px!important;margin:0 auto!important}
   .radar-wrap svg{max-height:340px!important}
-  .result-header{break-after:avoid-page!important;page-break-after:avoid!important}
-  .result-section,.result-item,.pro-policy,.pro-benefit{break-inside:avoid-page!important;page-break-inside:avoid!important}
-  .result-section h3{break-after:avoid-page!important;page-break-after:avoid!important}
-  .result-grid{align-items:start!important}
   .notice{background:#f4f7fa!important}
   .result-section,.result-item{break-inside:avoid}
   .result-header,.result-body{box-shadow:none!important}
@@ -483,7 +479,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
     <div id="resultContent"></div>
     <div class="btn-row">
-      <button class="btn btn-blue" onclick="downloadAssessmentPDF()">下載保障評估 PDF</button>
+      <button class="btn btn-blue" onclick="window.print()">列印／另存 PDF</button>
       <button class="btn btn-light" onclick="restartAssessment()">重新評估</button>
       <button class="btn" onclick="goHome()">回到首頁</button>
     </div>
@@ -1766,18 +1762,6 @@ function buildReport(){
   window.scrollTo({top:0,behavior:"smooth"});
 
   try{localStorage.setItem("insight_latest_report",JSON.stringify(latestReport));}catch(e){}
-}
-
-function downloadAssessmentPDF(){
-  if(!latestReport){
-    showModal("尚未產生報告","請先完成評估並開啟分析報告，再下載 PDF。");
-    return;
-  }
-  const originalTitle=document.title;
-  const reportPath=latestReport.path==="專業分析版"?"專業分析版":"探索版";
-  document.title="INSIGHT_保障評估報告_"+reportPath;
-  window.print();
-  setTimeout(()=>{document.title=originalTitle;},1200);
 }
 
 function restartAssessment(){startAssessment(currentPath)}
