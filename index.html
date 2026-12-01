@@ -225,6 +225,19 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   .modules{grid-template-columns:1fr}
   .hero h1{font-size:36px}
 }
+
+/* INSIGHT PROFESSIONAL ANALYSIS MODULE */
+.pro-shell{max-width:1050px;margin:0 auto;padding:30px 20px 70px}
+.pro-head{background:linear-gradient(135deg,#101b2c,#1d3552);color:#fff;padding:28px;border-radius:14px;margin-bottom:20px}
+.pro-head h1{margin:7px 0 8px;font-size:clamp(25px,4vw,36px)}.pro-head p{color:#d0dceb;max-width:720px;margin:0;line-height:1.8}
+.pro-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0}
+.pro-tabs{display:flex;gap:5px;background:#e9eef4;padding:5px;border-radius:9px}.pro-tabs button{border:0;background:transparent;padding:9px 15px;border-radius:6px;color:#42546a}.pro-tabs button.active{background:#fff;color:#17304b;box-shadow:0 1px 5px #14263a18;font-weight:700}
+.pro-card{background:#fff;border:1px solid #e3e9ef;border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #14263a08}
+.pro-card h3{margin:0 0 6px;color:#172b43;font-size:19px}.pro-muted{color:#738196;font-size:13px;line-height:1.7}
+.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.pro-field{display:flex;flex-direction:column;gap:6px}.pro-field label{font-size:13px;font-weight:700;color:#43546a}.pro-field input,.pro-field select,.pro-field textarea{width:100%;border:1px solid #d8e0e8;border-radius:7px;padding:11px 12px;background:#fff;color:#192638;min-height:43px}.pro-field textarea{min-height:80px;resize:vertical}.pro-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.pro-btn{border:1px solid #d6e0e9;background:#fff;color:#243b55;border-radius:7px;padding:10px 14px;font-weight:700}.pro-btn.primary{background:#183653;color:#fff;border-color:#183653}.pro-btn.danger{color:#a33b43;border-color:#e7c9cb}.pro-stepnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0}.pro-stepdots{display:flex;gap:6px;flex-wrap:wrap}.pro-dot{width:9px;height:9px;border-radius:50%;background:#d7e0e9}.pro-dot.active{background:#376b9b}.pro-table-wrap{overflow:auto}.pro-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}.pro-table th,.pro-table td{padding:10px;border-bottom:1px solid #e8edf2;text-align:left;vertical-align:top}.pro-table th{background:#f5f8fb;color:#53657a}.pro-status{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2f6;color:#50647a;font-size:11px}.pro-status.ok{background:#e8f4ef;color:#26704e}.pro-empty{padding:22px;text-align:center;color:#7c8998;background:#f7f9fb;border-radius:8px}.pro-policy{border:1px solid #e2e8ef;border-radius:10px;padding:15px;margin:12px 0}.pro-policy-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pro-benefit{background:#f8fafc;border:1px solid #e6ebf0;border-radius:8px;padding:14px;margin:10px 0}.pro-benefit h4{margin:0 0 10px;color:#28415c}.pro-note{background:#f1f6fa;border-left:3px solid #8bb4d8;padding:12px 14px;border-radius:5px;color:#50647a;font-size:13px;line-height:1.75;margin:14px 0}
+@media(max-width:650px){.pro-grid{grid-template-columns:1fr}.pro-shell{padding:20px 13px 55px}.pro-card{padding:15px}.pro-head{padding:21px}.pro-toolbar{align-items:stretch}.pro-tabs{width:100%}.pro-tabs button{flex:1}}
+@media print{#professionalPage{display:none!important}}
+
 </style>
 </head>
 
@@ -426,6 +439,36 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
         <button class="btn btn-blue" id="nextBtn" onclick="nextQuestion()">下一題 →</button>
       </div>
       <div class="small-note">你的回答只會暫存在目前使用的瀏覽器中。你可以選擇「不清楚」，不需要猜測答案。</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROFESSIONAL ANALYSIS WORKSPACE -->
+<section class="app-page hidden" id="professionalPage">
+  <div class="pro-shell">
+    <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
+    <div class="pro-head">
+      <div class="eyebrow">INSIGHT · PROFESSIONAL ANALYSIS</div>
+      <h1>專業保障資料分析</h1>
+      <p>整理財務概況、保單資料與六大保障內容。可依照目前掌握的資訊逐步填寫，尚未確認的項目可以先保留。</p>
+    </div>
+    <div class="pro-toolbar">
+      <div class="pro-tabs" role="tablist" aria-label="資料輸入模式">
+        <button id="proStepTab" class="active" onclick="setProMode('step')">逐步問答</button>
+        <button id="proTableTab" onclick="setProMode('table')">資料總覽</button>
+      </div>
+      <div class="pro-actions" style="margin:0">
+        <button class="pro-btn" onclick="proExportData()">匯出資料</button>
+        <button class="pro-btn" onclick="document.getElementById('proImportFile').click()">匯入資料</button>
+        <input id="proImportFile" type="file" accept="application/json,.json" style="display:none" onchange="proImportData(this)">
+      </div>
+    </div>
+    <div id="proWorkspace"></div>
+    <div class="pro-note">資料僅保存在目前使用的瀏覽器中。請勿輸入身分證字號、完整保單號碼、帳戶資訊或其他不必要的敏感資料。若要跨裝置使用，可匯出資料檔並自行妥善保管。</div>
+    <div class="pro-actions">
+      <button class="pro-btn" onclick="backToChoice()">返回評估方式</button>
+      <button class="pro-btn primary" onclick="buildProfessionalReport()">檢視分析報告 →</button>
     </div>
   </div>
 </section>
@@ -687,7 +730,7 @@ boot();draw();
    PAGE CONTROL
 ================================================== */
 const pageIds=[
-  "homePage","assessmentPage","questionPage","resultPage",
+  "homePage","assessmentPage","questionPage","professionalPage","resultPage",
   "personalityPage","personalityQuestionPage","personalityResultPage","simulationPage"
 ];
 const $=id=>document.getElementById(id);
@@ -1234,18 +1277,7 @@ async function downloadPersonalityCard(){
 ================================================== */
 const categories=["醫療保障","意外保障","壽險保障","重大疾病保障","失能與長照保障","責任與財產風險"];
 
-const exploreQuestions=[
-{category:"PERSONAL PROFILE",title:"你目前的生活狀態比較接近哪一種？",help:"這能幫助我們理解你的生活與財務責任。",key:"life",type:"radio",options:[["student","學生"],["employee","受雇工作者"],["self","自由工作者／自營工作者"],["other","其他"],["unknown","不方便回答"]]},
-{category:"FAMILY RESPONSIBILITY",title:"目前有沒有人需要依靠你的收入生活？",help:"例如父母、伴侶、子女或其他家人。",key:"dependents",type:"radio",options:[["yes","有，而且主要依靠我的收入"],["partial","有，但家人也有其他收入來源"],["no","目前沒有"],["unknown","不清楚／不方便回答"]]},
-{category:"EMERGENCY FUND",title:"如果突然沒有收入，你目前的存款大約能支撐多久？",help:"這裡指日常生活費，不包含借款或預期中的收入。",key:"savings",type:"radio",options:[["none","不到一個月"],["1-3","約 1～3 個月"],["3-6","約 3～6 個月"],["6plus","超過 6 個月"],["unknown","不清楚"]]},
-{category:"MEDICAL RISK",title:"如果突然需要住院或接受手術，你覺得目前的經濟準備如何？",help:"先不用考慮保險名稱，只想想自己是否有能力負擔。",key:"medical",type:"radio",options:[["ready","有存款或其他資源可以應付"],["some","可以負擔一部分，但可能有壓力"],["hard","可能會造成明顯經濟負擔"],["unknown","不清楚"]]},
-{category:"ACCIDENT RISK",title:"如果因為意外而暫時無法工作，你的生活會受到多大影響？",help:"例如受傷休養一段時間，暫時沒有工作收入。",key:"accident",type:"radio",options:[["low","影響不大，有其他收入或存款"],["medium","會有壓力，但還能應付"],["high","會很難維持生活"],["unknown","不清楚"]]},
-{category:"CRITICAL ILLNESS",title:"如果罹患需要長期治療的重大疾病，你有準備相關費用嗎？",help:"包含治療期間的生活費、交通費與可能的收入減少。",key:"critical",type:"radio",options:[["ready","有預備金或其他資源"],["some","有一些準備，但可能不足"],["none","目前沒有特別準備"],["unknown","不清楚"]]},
-{category:"LONG-TERM CARE",title:"如果未來因健康問題，需要長期有人照顧，你覺得家中有能力安排嗎？",help:"例如長期復健、照顧人力或生活協助。",key:"care",type:"radio",options:[["ready","有家人或資源可以安排"],["some","可能可以，但還沒有具體計畫"],["hard","目前很難安排"],["unknown","不清楚"]]},
-{category:"LIABILITY RISK",title:"如果不小心造成別人受傷或財物損失，你知道可能需要負擔賠償嗎？",help:"例如交通事故、生活中不小心造成他人損失。",key:"liability",type:"radio",options:[["know","知道，也有想過如何處理"],["some","知道可能要賠，但不清楚金額"],["no","以前沒有想過這件事"],["unknown","不清楚"]]},
-{category:"POLICY AWARENESS",title:"你知道自己目前有哪些保險嗎？",help:"如果是父母幫你安排的，也可以選擇不清楚。",key:"policy",type:"radio",options:[["clear","知道，而且看過保單內容"],["some","大概知道有買哪些保險"],["unknown","知道可能有買，但不清楚內容"],["none","目前知道自己沒有保險"],["not_sure","完全不清楚"]]},
-{category:"NEXT STEP",title:"你最想先了解哪一件事？",help:"這會放進你的個人報告，作為下一步整理方向。",key:"priority",type:"radio",options:[["medical","住院、手術與醫療費用"],["accident","意外、受傷與收入中斷"],["life","家庭責任與家人生活"],["critical","重大疾病與長期治療"],["care","失能、長照與照顧安排"],["policy","了解自己或父母買了什麼保險"]]}
-];
+const exploreQuestions=[]; // 探索版由 INSIGHT Multi-Identity Engine 動態組題
 
 const advancedQuestions=[
 {category:"PERSONAL PROFILE",title:"目前是否有人需要依靠你的收入？",help:"這會影響家庭責任的整理，不會直接推算你的壽險需求。",key:"dependents",type:"radio",options:[["yes","有"],["partial","部分依靠"],["no","沒有"],["unknown","不清楚／不方便回答"]]},
@@ -1256,17 +1288,184 @@ const advancedQuestions=[
 
 let currentPath="explore",questions=[],answers={},currentIndex=0,latestReport=null;
 
+/* ==================================================
+   INSIGHT V1.0｜FRIENDLY MULTI-IDENTITY ENGINE
+   僅更新「探索版」問卷；專業分析版沿用原題庫與流程。
+================================================== */
+const insightCommonQuestions=[
+  {id:"C01",purpose:"age-band",category:"ABOUT YOU",title:"你的年齡區間？",help:"只需要選擇大約的區間，不需要填寫生日。",key:"ageBand",type:"radio",options:[["under20","20 歲以下"],["20-25","20～25 歲"],["26-30","26～30 歲"],["31-35","31～35 歲"],["36-40","36～40 歲"],["41-50","41～50 歲"],["51-60","51～60 歲"],["60plus","60 歲以上"],["unknown","不方便回答"]]},
+  {id:"C02",purpose:"work-status",category:"ABOUT YOU",title:"你目前的工作狀態比較接近哪一種？",help:"選擇最接近目前情況的一項即可。",key:"workType",type:"radio",options:[["student","學生"],["employee","一般受雇工作者"],["manager","主管或管理職"],["self","自由工作者／自營工作者"],["business","企業經營者"],["homemaker","家庭照顧者"],["retired","已退休"],["unemployed","目前沒有工作"],["other","其他"],["unknown","不方便回答"]]},
+  {id:"C03",purpose:"family-status",category:"ABOUT YOU",title:"你目前的家庭或感情狀態？",help:"依照目前生活情況回答即可，沒有標準答案。",key:"familyStatus",type:"radio",options:[["single","單身"],["dating","穩定交往中／正在規劃未來"],["married","已婚"],["marriedKids","已婚且有子女"],["singleParent","單親家庭"],["other","其他"],["unknown","不方便回答"]]},
+  {id:"C04",purpose:"income-dependents",category:"FAMILY & RESPONSIBILITY",title:"目前是否有人需要依靠你的收入生活？",help:"例如父母、伴侶、子女或其他家人；不確定也可以跳過。",key:"dependents",type:"radio",options:[["yes","有，而且主要依靠我的收入"],["partial","有，但家人也有其他收入來源"],["no","目前沒有"],["unknown","不確定／不方便回答"]]},
+  {id:"C05",purpose:"family-roles",category:"FAMILY & RESPONSIBILITY",title:"目前生活中，你會照顧或協助哪些家人？",help:"以下可以複選；如果目前沒有相關責任，可選「目前沒有」。",key:"familyRoles",type:"multi",options:[["spouse","配偶／伴侶"],["children","子女"],["parents","父母"],["grandparents","祖父母"],["other","其他家人"],["none","目前沒有"],["unknown","不方便回答"]]},
+  {id:"C06",purpose:"financial-commitments",category:"FINANCIAL LIFE",title:"目前有哪些固定或長期財務負擔？",help:"可以複選；不需要填寫實際金額。",key:"financialLoad",type:"multi",options:[["mortgage","房屋貸款／房租"],["carLoan","車貸"],["otherDebt","其他貸款或分期"],["education","子女教育費"],["careCost","家庭照顧支出"],["insurance","保險費"],["none","目前沒有"],["unknown","不方便回答"]]},
+  {id:"C07",purpose:"income-pattern",category:"FINANCIAL LIFE",title:"你的收入型態比較接近哪一種？",help:"只用來理解收入是否固定，不需要提供收入金額。",key:"incomeType",type:"radio",options:[["fixed","固定薪資"],["mixed","固定收入加額外收入"],["business","營業收入"],["freelance","接案／按工作量計酬"],["variable","收入每月有明顯變動"],["none","目前沒有固定收入"],["unknown","不方便回答"]]},
+  {id:"C08",purpose:"life-priorities",category:"FUTURE & GOALS",title:"現階段你最重視哪些人生目標？",help:"可以選擇多個最符合你目前想法的方向。",key:"priority",type:"multi",options:[["income","增加收入"],["family","建立或照顧家庭"],["children","子女教育"],["career","事業與職涯發展"],["assets","累積資產"],["retirement","退休準備"],["quality","生活品質與個人興趣"],["other","其他"]]}
+];
+
+const insightGroupModules={
+  G01:[
+    {id:"W01",purpose:"career-pressure",category:"WORK & CAREER",title:"目前工作上有哪些事情比較讓你費心？",help:"可以複選，不需要選出最嚴重的一項。",key:"workPressure",type:"multi",options:[["workload","工作量與工時"],["income","收入或獎金變動"],["promotion","升遷與發展"],["relationship","職場人際"],["stability","工作穩定性"],["balance","工作與生活平衡"],["other","其他"]]},
+    {id:"W02",purpose:"career-goals",category:"WORK & CAREER",title:"未來三年，你希望有哪些工作或職涯上的改變？",help:"可以複選。",key:"careerGoals",type:"multi",options:[["income","增加收入"],["promotion","升遷或承擔新職務"],["change","轉換跑道"],["study","進修或考取專業資格"],["business","開始自己的事業"],["stable","維持目前步調"],["other","其他"]]},
+    {id:"W03",purpose:"income-stability",category:"WORK & CAREER",title:"你覺得目前收入的穩定程度如何？",key:"incomeStability",type:"radio",options:[["stable","相當穩定"],["mostly","大致穩定，偶爾波動"],["variable","每月變動較大"],["uncertain","目前還不確定"]]},
+    {id:"W04",purpose:"saving-habit",category:"MONEY HABITS",title:"你平常如何安排儲蓄或預備金？",key:"savingHabit",type:"radio",options:[["regular","每月固定存一部分"],["leftover","有剩餘才存"],["occasional","偶爾安排"],["none","目前沒有固定習慣"],["unknown","不方便回答"]]},
+    {id:"W05",purpose:"work-absence-impact",category:"WORK & CAREER",title:"如果暫時無法工作一段時間，你覺得最需要先處理什麼？",help:"可以複選。",key:"workAbsenceImpact",type:"multi",options:[["living","日常生活費"],["rent","房租或房貸"],["family","家人生活支出"],["debt","貸款或分期"],["recovery","休養與復健安排"],["other","其他"]]},
+    {id:"W06",purpose:"career-support-needs",category:"WORK & CAREER",title:"你希望先整理哪些與工作生活有關的資訊？",help:"可以複選。",key:"careerSupport",type:"multi",options:[["income","收入穩定與預備金"],["medical","醫療與意外準備"],["policy","現有保單內容"],["saving","儲蓄與財務習慣"],["retire","長期與退休規劃"],["none","目前沒有特別需求"]]}
+  ],
+  G02:[
+    {id:"F01",purpose:"shared-family-finance",category:"BUILDING A FAMILY",title:"你們目前有一起討論家庭財務安排嗎？",key:"sharedFinance",type:"radio",options:[["planned","有固定討論，也有共同規劃"],["some","偶爾討論，部分已有安排"],["separate","目前各自管理"],["notyet","還沒有特別討論"],["na","目前不適用"]]},
+    {id:"F02",purpose:"family-plans",category:"BUILDING A FAMILY",title:"未來幾年，你們可能有哪些生活計畫？",help:"可以複選，也可以選擇暫時沒有計畫。",key:"familyPlans",type:"multi",options:[["marriage","結婚或舉辦婚禮"],["home","購屋或換屋"],["children","生育或育兒"],["saving","共同儲蓄"],["travel","旅行或生活體驗"],["career","工作或居住地調整"],["none","暫時沒有特定計畫"]]},
+    {id:"F03",purpose:"shared-expense-types",category:"BUILDING A FAMILY",title:"目前共同生活中，哪些支出需要一起考量？",help:"可以複選。",key:"sharedExpenses",type:"multi",options:[["housing","房租／房貸"],["daily","日常生活費"],["transport","交通與車輛"],["insurance","保險費"],["family","家人照顧"],["children","子女教育"],["other","其他"]]},
+    {id:"F04",purpose:"one-income-change",category:"BUILDING A FAMILY",title:"如果其中一方收入暫時減少，生活安排可能受到多大影響？",key:"oneIncomeImpact",type:"radio",options:[["small","影響不大，仍有其他安排"],["medium","會需要調整部分支出"],["large","會有明顯壓力"],["unknown","目前不確定"]]},
+    {id:"F05",purpose:"family-decision",category:"BUILDING A FAMILY",title:"關於未來的重要家庭決定，你們通常怎麼討論？",key:"familyDecision",type:"radio",options:[["together","會一起討論再決定"],["one","通常由其中一人先規劃"],["informal","有需要時才討論"],["notyet","還沒有固定方式"]]},
+    {id:"F06",purpose:"family-goals",category:"BUILDING A FAMILY",title:"你們最希望優先完成哪些家庭目標？",help:"可以複選。",key:"familyGoals",type:"multi",options:[["home","購屋或改善居住環境"],["saving","建立家庭儲蓄"],["children","育兒或教育安排"],["career","工作與生活平衡"],["travel","旅行與共同生活體驗"],["retire","長期與退休準備"],["other","其他"]]}
+  ],
+  G03:[
+    {id:"R01",purpose:"family-support-members",category:"FAMILY RESPONSIBILITY",title:"目前你主要協助哪些家人的生活或照顧安排？",help:"可以複選。",key:"supportMembers",type:"multi",options:[["children","子女"],["parents","父母"],["grandparents","祖父母"],["spouse","配偶／伴侶"],["siblings","兄弟姊妹"],["other","其他家人"]]},
+    {id:"R02",purpose:"family-expense-types",category:"FAMILY RESPONSIBILITY",title:"家庭固定支出通常包含哪些項目？",help:"可以複選。",key:"familyExpenses",type:"multi",options:[["daily","日常生活費"],["housing","房租／房貸"],["education","教育費"],["medical","醫療或照顧費"],["transport","交通費"],["insurance","保險費"],["other","其他"]]},
+    {id:"R03",purpose:"family-care-tasks",category:"FAMILY RESPONSIBILITY",title:"你平常會參與哪些家庭照顧或安排？",help:"可以複選。",key:"careTasks",type:"multi",options:[["daily","日常生活照顧"],["medical","陪同就醫或醫療安排"],["finance","家庭經濟支援"],["education","子女教育安排"],["housework","家務與生活管理"],["coordination","協調其他家人或照顧資源"],["other","其他"]]},
+    {id:"R04",purpose:"family-backup-resources",category:"FAMILY RESPONSIBILITY",title:"如果家庭主要收入暫時減少，目前有哪些資源可以協助？",help:"可以複選。",key:"familyBackup",type:"multi",options:[["otherIncome","其他家庭收入"],["savings","個人或家庭存款"],["emergency","緊急預備金"],["family","其他家人支援"],["social","可申請的社會資源"],["none","目前沒有特別安排"],["unknown","不確定"]]},
+    {id:"R05",purpose:"family-future-arrangements",category:"FAMILY RESPONSIBILITY",title:"你已經為家人的未來做過哪些安排？",help:"可以複選。",key:"familyArrangements",type:"multi",options:[["education","教育或學習基金"],["savings","家庭儲蓄"],["medical","醫療保障或醫療準備"],["care","長期照顧安排"],["inheritance","資產或傳承規劃"],["none","尚未特別安排"]]},
+    {id:"R06",purpose:"family-concerns",category:"FAMILY RESPONSIBILITY",title:"對於未來的家庭生活，你比較在意哪些事情？",help:"可以複選。",key:"familyConcerns",type:"multi",options:[["education","子女教育"],["parents","長輩照顧"],["income","家庭收入穩定"],["medical","醫療支出"],["housing","居住安排"],["retirement","退休生活"],["balance","照顧責任與個人生活平衡"]]}
+  ],
+  G04:[
+    {id:"B01",purpose:"business-income-sources",category:"BUSINESS & ASSETS",title:"目前你的收入來源有哪些？",help:"可以複選。",key:"businessIncomeSources",type:"multi",options:[["salary","固定薪資"],["business","營業收入"],["freelance","接案收入"],["rent","租金收入"],["investment","投資收益"],["other","其他"]]},
+    {id:"B02",purpose:"business-risk-factors",category:"BUSINESS & ASSETS",title:"你的工作或事業可能受到哪些因素影響？",help:"可以複選。",key:"businessRisks",type:"multi",options:[["economy","景氣變化"],["orders","訂單或客戶需求"],["competition","市場競爭"],["cashflow","現金流變化"],["staff","人力或營運安排"],["absence","主要經營者暫時無法工作"],["other","其他"]]},
+    {id:"B03",purpose:"personal-business-funds",category:"BUSINESS & ASSETS",title:"目前個人生活資金與事業資金如何管理？",key:"fundSeparation",type:"radio",options:[["separate","大致分開管理"],["partial","部分分開"],["mixed","多數共同運用"],["na","目前不適用／不方便回答"]]},
+    {id:"B04",purpose:"business-absence-impact",category:"BUSINESS & ASSETS",title:"如果你暫時無法工作或經營，可能影響哪些部分？",help:"可以複選。",key:"businessAbsence",type:"multi",options:[["income","個人收入"],["operation","日常營運"],["staff","員工或合作夥伴安排"],["customers","客戶服務與訂單"],["family","家庭經濟"],["debt","貸款或固定成本"],["unknown","不確定"]]},
+    {id:"B05",purpose:"business-long-term-plans",category:"BUSINESS & ASSETS",title:"目前有哪些中長期規劃？",help:"可以複選。",key:"businessPlans",type:"multi",options:[["growth","事業擴張"],["assets","資產累積"],["investment","投資規劃"],["succession","接班或營運延續"],["family","家庭財務安排"],["retirement","退休準備"],["other","其他"]]},
+    {id:"B06",purpose:"business-topics",category:"BUSINESS & ASSETS",title:"你最希望先了解哪些事業或資產議題？",help:"可以複選。",key:"businessTopics",type:"multi",options:[["cashflow","現金流與預備金"],["operation","營運持續安排"],["family","家庭財務"],["assets","資產配置與累積"],["policy","現有保障整理"],["retirement","退休準備"],["other","其他"]]}
+  ],
+  G05:[
+    {id:"T01",purpose:"retirement-timing",category:"RETIREMENT & FUTURE",title:"你目前對退休時間的想法？",key:"retirementTiming",type:"radio",options:[["retired","已退休"],["under5","5 年內"],["5to10","5～10 年"],["over10","10 年以上"],["unknown","尚未決定"]]},
+    {id:"T02",purpose:"retirement-income-sources",category:"RETIREMENT & FUTURE",title:"你預期退休後可能有哪些收入來源？",help:"可以複選。",key:"retirementIncome",type:"multi",options:[["pension","退休金／年金"],["savings","個人儲蓄"],["investment","投資收益"],["rent","租金收入"],["work","兼職或工作收入"],["family","家庭支持"],["unknown","尚未規劃／不確定"]]},
+    {id:"T03",purpose:"retirement-budget",category:"RETIREMENT & FUTURE",title:"目前有估算退休後每月需要多少生活費嗎？",key:"retirementBudget",type:"radio",options:[["clear","有明確估算"],["rough","有大概概念"],["planning","正在規劃"],["none","尚未考慮"]]},
+    {id:"T04",purpose:"retirement-lifestyle",category:"RETIREMENT & FUTURE",title:"退休後，你希望保留哪些生活安排？",help:"可以複選。",key:"retirementLifestyle",type:"multi",options:[["travel","旅行"],["family","陪伴家人"],["hobby","興趣與社團活動"],["work","兼職或志工"],["learning","持續學習"],["care","照顧家人"],["other","其他"]]},
+    {id:"T05",purpose:"retirement-care-plan",category:"RETIREMENT & FUTURE",title:"對未來醫療與照顧安排，你目前的準備程度？",key:"retirementCare",type:"radio",options:[["ready","已經有安排"],["some","有初步想法"],["notyet","尚未規劃"],["unknown","不確定"]]},
+    {id:"T06",purpose:"retirement-concerns",category:"RETIREMENT & FUTURE",title:"你比較在意退休後哪些事情？",help:"可以複選。",key:"retirementConcerns",type:"multi",options:[["income","收入是否穩定"],["medical","醫療支出"],["care","長期照顧"],["assets","資產管理或傳承"],["quality","生活品質"],["family","家庭關係"],["other","其他"]]}
+  ]
+};
+
+const insightProtectionQuestions=[
+  {id:"P01",purpose:"emergency-fund",category:"LIFE PREPARATION",title:"如果突然沒有收入，你目前的存款大約可以支撐多久？",help:"只需估計日常生活費，不包含借款；不確定可以跳過。",key:"savings",type:"radio",optional:true,options:[["none","不到一個月"],["1-3","約 1～3 個月"],["3-6","約 3～6 個月"],["6plus","超過 6 個月"],["unknown","不確定／不方便回答"]]},
+  {id:"P02",purpose:"medical-preparation",category:"LIFE PREPARATION",title:"如果突然需要住院或接受手術，你覺得目前的經濟準備如何？",help:"先不用考慮保險名稱，只想想自己是否有能力負擔。",key:"medical",type:"radio",optional:true,options:[["ready","有存款或其他資源可以應付"],["some","可以負擔一部分，但可能有壓力"],["hard","可能會造成明顯經濟負擔"],["unknown","不確定／不方便回答"]]},
+  {id:"P03",purpose:"accident-preparation",category:"LIFE PREPARATION",title:"如果因為意外暫時無法工作，你覺得生活會受到多大影響？",help:"例如需要休養一段時間，暫時無法維持原本的工作收入。",key:"accident",type:"radio",optional:true,options:[["low","影響不大，有其他收入或存款"],["medium","會有壓力，但還能應付"],["high","會很難維持原本生活"],["unknown","不確定／不方便回答"]]},
+  {id:"P04",purpose:"critical-illness-preparation",category:"LIFE PREPARATION",title:"如果遇到需要長期治療的疾病，你覺得目前有哪些準備？",help:"可以考慮治療期間的生活費、交通費與可能的收入變化。",key:"critical",type:"radio",optional:true,options:[["ready","有預備金或其他資源"],["some","有一些準備，但可能有壓力"],["none","目前沒有特別準備"],["unknown","不確定／不方便回答"]]},
+  {id:"P05",purpose:"long-term-care-preparation",category:"LIFE PREPARATION",title:"如果未來需要長期照顧，你覺得目前有能力安排嗎？",help:"例如照顧人力、生活協助或相關費用。",key:"care",type:"radio",optional:true,options:[["ready","有家人或資源可以安排"],["some","可能可以，但還沒有具體計畫"],["hard","目前很難安排"],["unknown","不確定／不方便回答"]]},
+  {id:"P06",purpose:"liability-awareness",category:"LIFE PREPARATION",title:"如果不小心造成別人受傷或財物損失，你知道可能需要負擔賠償嗎？",help:"例如交通事故或日常生活中造成他人損失。",key:"liability",type:"radio",optional:true,options:[["know","知道，也想過如何處理"],["some","知道可能要賠，但不清楚細節"],["no","以前沒有特別想過"],["unknown","不確定／不方便回答"]]},
+  {id:"P07",purpose:"policy-awareness",category:"LIFE PREPARATION",title:"你目前了解自己有哪些保險或保障安排嗎？",help:"如果是家人協助安排的，也可以選擇不清楚。",key:"policy",type:"radio",optional:true,options:[["clear","知道，也看過相關內容"],["some","大概知道有哪些安排"],["unknown","可能有，但不清楚內容"],["none","知道目前沒有相關保險"],["not_sure","完全不清楚"]]}
+];
+
+function insightSelectedGroups(){
+  const groups=[];
+  const work=answers.workType;
+  const family=answers.familyStatus;
+  const roles=Array.isArray(answers.familyRoles)?answers.familyRoles:[];
+  const priorities=Array.isArray(answers.priority)?answers.priority:[];
+  if(["employee","manager"].includes(work))groups.push("G01");
+  if(["dating","married","marriedKids"].includes(family))groups.push("G02");
+  if(family==="singleParent"||["yes","partial"].includes(answers.dependents)||roles.some(x=>["children","parents","grandparents","spouse","other"].includes(x)))groups.push("G03");
+  if(["self","business"].includes(work)||["business","freelance","variable"].includes(answers.incomeType)||priorities.includes("assets"))groups.push("G04");
+  if(["51-60","60plus"].includes(answers.ageBand)||work==="retired"||priorities.includes("retirement"))groups.push("G05");
+  return [...new Set(groups)];
+}
+
+function insightUniqueQuestions(list){
+  const seen=new Set();
+  return list.filter(q=>{
+    const token=q.purpose||q.id;
+    if(seen.has(token))return false;
+    seen.add(token);
+    return true;
+  });
+}
+
+function insightBuildExploreQuestions(){
+  const groups=insightSelectedGroups();
+  const modules=groups.map(id=>insightGroupModules[id]);
+  const selected=[];
+  const maxModuleQuestions=Math.max(0,28-insightCommonQuestions.length-insightProtectionQuestions.length);
+  // 多身分輪流加入題目，讓每個符合的身分都有被理解的機會。
+  for(let round=0;selected.length<maxModuleQuestions;round++){
+    let added=false;
+    for(const module of modules){
+      if(module&&module[round]&&selected.length<maxModuleQuestions){selected.push(module[round]);added=true;}
+    }
+    if(!added)break;
+  }
+  return insightUniqueQuestions([...insightCommonQuestions,...selected,...insightProtectionQuestions]);
+}
+
+function insightEscape(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+
+/* ==================================================
+   INSIGHT PROFESSIONAL ANALYSIS ENGINE
+   Independent data model; does not alter the Explore questionnaire.
+================================================== */
+const PRO_STORAGE_KEY="insight_professional_data_v1";
+const PRO_CATEGORIES={
+ medical:{label:"醫療保障",types:["住院醫療","住院日額","醫療雜費","手術保障","門診手術","實支實付","自負額"]},
+ accident:{label:"意外保障",types:["意外身故","意外失能","意外醫療","骨折保障","特定事故"]},
+ life:{label:"人壽保障",types:["身故保障","完全失能","定期壽險","終身壽險","遞減型壽險"]},
+ critical:{label:"重大疾病／重大傷病",types:["重大疾病","重大傷病","特定傷病","癌症一次金","癌症療程"]},
+ disability:{label:"失能保障",types:["失能一次金","失能扶助金","豁免保費"]},
+ care:{label:"長期照顧",types:["長照一次金","每月長照給付","長照分期給付","豁免保費"]}
+};
+const PRO_STATUS=[["verified","已由正式文件確認"],["self_confirmed","使用者自行確認"],["unconfirmed","尚待確認"],["not_applicable","不適用"],["not_entered","尚未輸入"]];
+const PRO_FIELDS={
+ medical:["給付額度","給付單位／頻率","每次或每年上限","自負額","等待期間","續保條件","除外責任與限制"],
+ accident:["給付額度","給付比例","給付單位／頻率","職業類別限制","保障期間","除外責任與限制"],
+ life:["保險金額","保險期間","保額變化方式","受益人安排備註","保單借款或其他影響事項"],
+ critical:["給付額度","疾病認定依據","等待期間","給付次數","給付比例與限制"],
+ disability:["給付額度","給付比例","給付頻率","給付期間","失能認定依據","豁免保費條件"],
+ care:["一次給付額度","定期給付額度","給付頻率","等待期間","給付期間","長照認定依據","豁免保費條件"]
+};
+function proDefaultData(){return {version:1,profile:{monthlyIncome:"",monthlyExpense:"",monthlyPremium:"",totalDebt:"",dependents:"",emergencyReserveMonths:"",householdIncome:"",fixedExpenses:[],longTermResponsibilities:[]},policies:[],benefits:[],updatedAt:new Date().toISOString()};}
+function proLoadData(){try{const d=JSON.parse(localStorage.getItem(PRO_STORAGE_KEY)||"null");if(d&&d.version===1&&Array.isArray(d.policies)&&Array.isArray(d.benefits))return d;}catch(e){}return proDefaultData();}
+let proData=proLoadData(),proMode="step",proStep=0;
+function proSave(){proData.updatedAt=new Date().toISOString();try{localStorage.setItem(PRO_STORAGE_KEY,JSON.stringify(proData));}catch(e){showModal("暫存空間不足","目前瀏覽器無法儲存更多資料，請先匯出資料檔。");}}
+function proEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function proMoney(v){if(v===""||v===null||v===undefined)return "尚未提供";const n=Number(v);return Number.isFinite(n)?"NT$ "+n.toLocaleString("zh-TW"):proEsc(v);}
+function proField(label,key,value,type="text",placeholder="",extra=""){return `<div class="pro-field"><label for="${key}">${label}</label><input id="${key}" type="${type}" value="${proEsc(value)}" placeholder="${proEsc(placeholder)}" ${type==="number"?'min="0" step="1"':''} ${extra} oninput="proSetProfile('${key}',this.value)"></div>`;}
+function proSelect(label,key,value,options){return `<div class="pro-field"><label for="${key}">${label}</label><select id="${key}" onchange="proSetProfile('${key}',this.value)"><option value="">尚未提供／不確定</option>${options.map(([v,t])=>`<option value="${v}" ${value===v?"selected":""}>${t}</option>`).join("")}</select></div>`;}
+function proSetProfile(key,value){proData.profile[key]=value;proSave();}
+function proSetProfileMulti(key,value,checked){let a=proData.profile[key]||[];a=checked?[...a,value]:a.filter(x=>x!==value);proData.profile[key]=a;proSave();}
+function proStart(){proData=proLoadData();proMode="step";proStep=0;hideMainPages();$("professionalPage").classList.remove("hidden");renderProfessional();window.scrollTo({top:0,behavior:"smooth"});}
+function setProMode(mode){proMode=mode;$("proStepTab").classList.toggle("active",mode==="step");$("proTableTab").classList.toggle("active",mode==="table");renderProfessional();}
+function proProgress(){const steps=["財務概況","保單資料","保障明細","資料確認"];return `<div class="pro-stepnav"><div><strong>${steps[proStep]}</strong><div class="pro-muted">階段 ${proStep+1}／${steps.length}</div></div><div class="pro-stepdots">${steps.map((x,i)=>`<span class="pro-dot ${i===proStep?"active":""}" title="${x}"></span>`).join("")}</div></div>`;}
+function proFinancialMarkup(){const p=proData.profile;return `<div class="pro-card"><h3>財務概況</h3><p class="pro-muted">以下資料用於理解整體財務背景，可依目前掌握的資訊填寫；不方便提供的欄位可以留空。</p><div class="pro-grid">${proField("每月個人收入（新台幣）","monthlyIncome",p.monthlyIncome,"number","例如 50000")}${proField("每月家庭必要支出（新台幣）","monthlyExpense",p.monthlyExpense,"number","例如 35000")}${proField("每月保險費支出（新台幣）","monthlyPremium",p.monthlyPremium,"number","例如 6000")}${proField("家庭負債總額（新台幣）","totalDebt",p.totalDebt,"number","例如 1200000")}${proSelect("是否有人仰賴個人收入？","dependents",p.dependents,[["yes","有，主要仰賴個人收入"],["partial","有，部分仰賴個人收入"],["no","沒有"]])}${proSelect("緊急預備金可支應期間","emergencyReserveMonths",p.emergencyReserveMonths,[["under1","不到 1 個月"],["1-3","1～3 個月"],["3-6","3～6 個月"],["6plus","6 個月以上"]])}${proSelect("家庭主要經濟來源","householdIncome",p.householdIncome,[["self","個人收入"],["partner","配偶／伴侶收入"],["shared","共同負擔"],["family","家庭成員共同負擔"],["other","其他"]])}</div><div class="pro-field" style="margin-top:14px"><label>固定家庭支出（可複選）</label><div class="pro-actions">${[["mortgage","房屋貸款"],["living","家庭生活費"],["education","教育費用"],["elder","長輩生活費"],["other","其他固定支出"]].map(([v,t])=>`<label><input type="checkbox" ${p.fixedExpenses.includes(v)?"checked":""} onchange="proSetProfileMulti('fixedExpenses','${v}',this.checked)"> ${t}</label>`).join("")}</div></div></div>`;}
+function proPolicyMarkup(policy){const benefits=proData.benefits.filter(b=>b.policyId===policy.id);return `<div class="pro-policy"><div class="pro-policy-head"><strong>${proEsc(policy.company||"尚未填寫保險公司")}｜${proEsc(policy.productName||"未命名保單")}</strong><button class="pro-btn danger" onclick="proDeletePolicy('${policy.id}')">刪除保單</button></div><div class="pro-grid" style="margin-top:12px">${[["company","保險公司"],["productName","保險商品名稱"],["policyType","商品類型"],["startDate","保單生效日期"],["endDate","保險期間／終止日期"],["paymentYears","繳費年期"],["premium","每期保險費"],["premiumFrequency","繳費頻率"],["status","保單狀態"]].map(([k,l])=>`<div class="pro-field"><label>${l}</label>${k==="policyType"?`<select onchange="proSetPolicy('${policy.id}','${k}',this.value)"><option value="">請選擇</option>${Object.values(PRO_CATEGORIES).map(c=>`<option ${policy[k]===c.label?"selected":""}>${c.label}</option>`).join("")}<option ${policy[k]==="其他"?"selected":""}>其他</option></select>`:k==="premiumFrequency"?`<select onchange="proSetPolicy('${policy.id}','${k}',this.value)">${["月繳","季繳","半年繳","年繳","一次繳清","其他"].map(x=>`<option ${policy[k]===x?"selected":""}>${x}</option>`).join("")}</select>`:k==="status"?`<select onchange="proSetPolicy('${policy.id}','${k}',this.value)">${["有效","已繳清","停效","已終止","不確定"].map(x=>`<option ${policy[k]===x?"selected":""}>${x}</option>`).join("")}</select>`:`<input type="${["startDate","endDate"].includes(k)?"date":k==="premium"||k==="paymentYears"?"number":"text"}" min="0" value="${proEsc(policy[k]||"")}" oninput="proSetPolicy('${policy.id}','${k}',this.value)">`}</div>`).join("")}</div><div class="pro-muted" style="margin-top:12px">已建立 ${benefits.length} 筆保障明細</div></div>`;}
+function proPoliciesMarkup(){return `<div class="pro-card"><h3>保單資料庫</h3><p class="pro-muted">每張保單可獨立建立，並在下一階段連結多筆保障明細。無須輸入完整保單號碼。</p>${proData.policies.length?proData.policies.map(proPolicyMarkup).join(""):'<div class="pro-empty">目前尚未建立保單資料</div>'}<div class="pro-actions"><button class="pro-btn primary" onclick="proAddPolicy()">＋ 新增一張保單</button></div></div>`;}
+function proAddPolicy(){const id="pol_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);proData.policies.push({id,company:"",productName:"",policyType:"",startDate:"",endDate:"",paymentYears:"",premium:"",premiumFrequency:"年繳",status:"有效",notes:""});proSave();renderProfessional();}
+function proSetPolicy(id,key,value){const p=proData.policies.find(x=>x.id===id);if(p){p[key]=value;proSave();}}
+function proDeletePolicy(id){if(!confirm("確定刪除此張保單及其保障明細？"))return;proData.policies=proData.policies.filter(x=>x.id!==id);proData.benefits=proData.benefits.filter(x=>x.policyId!==id);proSave();renderProfessional();}
+function proBenefitsMarkup(){if(!proData.policies.length)return `<div class="pro-card"><h3>保障明細</h3><div class="pro-empty">請先新增至少一張保單，再建立保障明細。</div></div>`;return `<div class="pro-card"><h3>六大保障明細</h3><p class="pro-muted">每筆保障明細都會連結至一張保單。不同類型使用各自的資料欄位，避免將不同條款的給付方式混在一起。</p><div class="pro-grid"><div class="pro-field"><label>所屬保單</label><select id="proNewPolicy">${proData.policies.map(p=>`<option value="${p.id}">${proEsc(p.company||"未填公司")}｜${proEsc(p.productName||"未命名保單")}</option>`).join("")}</select></div><div class="pro-field"><label>保障類別</label><select id="proNewCategory" onchange="proUpdateBenefitTypes()">${Object.entries(PRO_CATEGORIES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}</select></div><div class="pro-field"><label>保障項目</label><select id="proNewType">${PRO_CATEGORIES.medical.types.map(x=>`<option>${x}</option>`).join("")}</select></div></div><div class="pro-actions"><button class="pro-btn primary" onclick="proAddBenefit()">＋ 新增保障明細</button></div>${proData.benefits.length?proData.benefits.map(proBenefitMarkup).join(""):'<div class="pro-empty" style="margin-top:14px">尚未建立保障明細</div>'}</div>`;}
+function proUpdateBenefitTypes(){const key=$("proNewCategory").value;$("proNewType").innerHTML=PRO_CATEGORIES[key].types.map(x=>`<option>${x}</option>`).join("");}
+function proAddBenefit(){const policyId=$("proNewPolicy").value,category=$("proNewCategory").value,type=$("proNewType").value;proData.benefits.push({id:"ben_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),policyId,category,type,amount:"",unit:"新台幣",frequency:"一次給付",conditions:"",waitingPeriod:"",renewal:"",exclusions:"",status:"unconfirmed",notes:""});proSave();renderProfessional();}
+function proBenefitMarkup(b){const pol=proData.policies.find(p=>p.id===b.policyId);const fields=PRO_FIELDS[b.category]||[];return `<div class="pro-benefit"><div class="pro-policy-head"><h4>${proEsc(PRO_CATEGORIES[b.category]?.label||"保障")}｜${proEsc(b.type)}</h4><button class="pro-btn danger" onclick="proDeleteBenefit('${b.id}')">刪除此項</button></div><div class="pro-muted">所屬保單：${proEsc(pol?.company||"")}｜${proEsc(pol?.productName||"未命名保單")}</div><div class="pro-grid" style="margin-top:12px"><div class="pro-field"><label>給付額度／保險金額</label><input type="number" min="0" value="${proEsc(b.amount)}" placeholder="可留空" oninput="proSetBenefit('${b.id}','amount',this.value)"></div><div class="pro-field"><label>給付單位／頻率</label><select onchange="proSetBenefit('${b.id}','frequency',this.value)">${["一次給付","每日","每月","每年","依條款計算","其他／不確定"].map(x=>`<option ${b.frequency===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="pro-field"><label>資料確認狀態</label><select onchange="proSetBenefit('${b.id}','status',this.value)">${PRO_STATUS.map(([v,t])=>`<option value="${v}" ${b.status===v?"selected":""}>${t}</option>`).join("")}</select></div>${fields.map((f,i)=>`<div class="pro-field"><label>${f}</label><input value="${proEsc((b.details||{})[f]||"")}" placeholder="${f}（可留空）" oninput="proSetBenefitDetail('${b.id}',${JSON.stringify(f)},this.value)"></div>`).join("")}<div class="pro-field"><label>保障條件與補充說明</label><textarea oninput="proSetBenefit('${b.id}','conditions',this.value)" placeholder="依照保單條款記錄重要條件">${proEsc(b.conditions)}</textarea></div><div class="pro-field"><label>其他備註</label><textarea oninput="proSetBenefit('${b.id}','notes',this.value)" placeholder="可補充需要核對的內容">${proEsc(b.notes)}</textarea></div></div></div>`;}
+function proSetBenefit(id,key,value){const b=proData.benefits.find(x=>x.id===id);if(b){b[key]=value;proSave();}}
+function proSetBenefitDetail(id,key,value){const b=proData.benefits.find(x=>x.id===id);if(b){b.details=b.details||{};b.details[key]=value;proSave();}}
+function proDeleteBenefit(id){proData.benefits=proData.benefits.filter(x=>x.id!==id);proSave();renderProfessional();}
+function proConfirmMarkup(){return `<div class="pro-card"><h3>資料來源與確認</h3><p class="pro-muted">請確認資料來源。各筆保障的確認狀態也可在保障明細中分別調整。</p><div class="pro-grid"><div class="pro-field"><label>本次資料主要來源</label><select id="proSource" onchange="proData.source=this.value;proSave()">${["正式保單文件","保險公司提供資料","保險公司官方系統","個人自行記錄","其他／不確定"].map(x=>`<option ${proData.source===x?"selected":""}>${x}</option>`).join("")}</select></div><div class="pro-field"><label>整體資料確認情況</label><select id="proConfirm" onchange="proData.confirmation=this.value;proSave()">${[["ready","可作為初步整理依據"],["partial","部分資料仍需核對"],["draft","目前僅供初步參考"]].map(([v,t])=>`<option value="${v}" ${proData.confirmation===v?"selected":""}>${t}</option>`).join("")}</select></div></div></div>`;}
+function proTableMarkup(){const p=proData.profile;return `${proFinancialMarkup()}${proPoliciesMarkup()}${proBenefitsMarkup()}${proConfirmMarkup()}`;}
+function renderProfessional(){const root=$("proWorkspace");if(!root)return;if(proMode==="table"){root.innerHTML=proTableMarkup();return;}const content=[proFinancialMarkup(),proPoliciesMarkup(),proBenefitsMarkup(),proConfirmMarkup()];root.innerHTML=proProgress()+content[proStep]+`<div class="pro-stepnav"><button class="pro-btn" ${proStep===0?"disabled":""} onclick="proStep=Math.max(0,proStep-1);renderProfessional()">← 上一階段</button><button class="pro-btn primary" onclick="if(proStep<3){proStep++;renderProfessional()}else{buildProfessionalReport()}">${proStep===3?"檢視分析報告 →":"下一階段 →"}</button></div>`;}
+function proExportData(){proSave();const blob=new Blob([JSON.stringify(proData,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="INSIGHT-專業保障資料.json";a.click();URL.revokeObjectURL(url);}
+function proImportData(input){const f=input.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.version!==1||!Array.isArray(d.policies)||!Array.isArray(d.benefits)||!d.profile)throw new Error("資料格式不符");proData=d;proSave();renderProfessional();showModal("匯入完成","資料已載入目前瀏覽器。");}catch(e){showModal("無法匯入","檔案格式不正確或內容不完整。");}input.value="";};r.readAsText(f);}
+function buildProfessionalReport(){proSave();const p=proData.profile,policies=proData.policies,benefits=proData.benefits;const categoryRows=Object.entries(PRO_CATEGORIES).map(([k,c])=>{const items=benefits.filter(b=>b.category===k);return `<div class="result-item"><strong>${c.label}</strong><span>${items.length} 筆保障明細<br>${items.filter(x=>x.status==="verified").length} 筆已由正式文件確認</span></div>`;}).join("");const policyRows=policies.length?policies.map(x=>`<div class="result-item"><strong>${proEsc(x.company||"未提供保險公司")}｜${proEsc(x.productName||"未命名保單")}</strong><span>類型：${proEsc(x.policyType||"未提供")}<br>保單狀態：${proEsc(x.status||"未提供")}<br>每期保費：${proMoney(x.premium)}（${proEsc(x.premiumFrequency||"未提供")}）</span></div>`).join(""):'<div class="pro-empty">尚未建立保單資料</div>';const benefitRows=benefits.length?benefits.map(b=>{const c=PRO_CATEGORIES[b.category];const pol=policies.find(x=>x.id===b.policyId);return `<div class="result-item"><strong>${proEsc(c?.label||"保障")}｜${proEsc(b.type)}</strong><span>保單：${proEsc(pol?.productName||"未命名保單")}<br>額度：${proMoney(b.amount)}<br>給付方式：${proEsc(b.frequency||"未提供")}<br>資料狀態：${proEsc(PRO_STATUS.find(x=>x[0]===b.status)?.[1]||"尚待確認")}<br>專屬欄位：${proEsc(Object.entries(b.details||{}).filter(([k,v])=>v).map(([k,v])=>k+"："+v).join("；")||"尚未提供")}<br>條件：${proEsc(b.conditions||"尚未提供")}<br>備註：${proEsc(b.notes||"尚未提供")}</span></div>`;}).join(""):'<div class="pro-empty">尚未建立保障明細</div>';const now=new Date();const date=now.getFullYear()+"/"+(now.getMonth()+1)+"/"+now.getDate();const totalPremium=policies.reduce((sum,x)=>sum+(Number(x.premium)||0),0);const unknown=benefits.filter(x=>["unconfirmed","not_entered"].includes(x.status)).length;$("resultContent").innerHTML=`<div class="result-header"><div class="eyebrow">INSIGHT PROFESSIONAL REPORT · ${date}</div><h2>專業保障資料整理報告</h2><p>依照本次提供的財務概況、保單資料及保障明細進行整理。</p></div><div class="result-body"><div class="result-section"><h3>報告說明</h3><p>本報告呈現已輸入的資料、資料來源及尚待確認事項。資料筆數或額度不直接代表保障是否充足；實際保障範圍仍須依保單條款及正式文件核對。</p><div class="notice">資料來源：${proEsc(proData.source||"尚未提供")}。整體確認狀態：${proEsc(({ready:"可作為初步整理依據",partial:"部分資料仍需核對",draft:"目前僅供初步參考"})[proData.confirmation]||"尚未確認")}。</div></div><div class="result-section"><h3>財務概況</h3><div class="result-grid">${[["每月個人收入",proMoney(p.monthlyIncome)],["每月家庭必要支出",proMoney(p.monthlyExpense)],["每月保險費支出",proMoney(p.monthlyPremium)],["家庭負債總額",proMoney(p.totalDebt)],["收入依賴情況",p.dependents||"尚未提供"],["緊急預備金期間",p.emergencyReserveMonths||"尚未提供"]].map(([a,b])=>`<div class="result-item"><strong>${a}</strong><span>${proEsc(b)}</span></div>`).join("")}</div></div><div class="result-section"><h3>保單資料總覽</h3><div class="result-grid"><div class="result-item"><strong>保單數量</strong><span>${policies.length} 張</span></div><div class="result-item"><strong>保障明細數量</strong><span>${benefits.length} 筆</span></div><div class="result-item"><strong>待確認保障資料</strong><span>${unknown} 筆</span></div><div class="result-item"><strong>已輸入保單保費合計</strong><span>${proMoney(totalPremium)}（未依繳費頻率換算）</span></div></div><div class="result-grid">${policyRows}</div></div><div class="result-section"><h3>六大保障資料分布</h3><div class="result-grid">${categoryRows}</div></div><div class="result-section"><h3>保障明細</h3><div class="result-grid">${benefitRows}</div></div><div class="result-section"><h3>資料待確認事項</h3><ol class="report-list">${(benefits.filter(x=>["unconfirmed","not_entered"].includes(x.status)).map(x=>`${PRO_CATEGORIES[x.category]?.label||"保障"}－${x.type}：尚待確認資料來源或條款內容。`).concat(policies.length?[]:["尚未建立保單資料，無法整理個別保單保障內容。"])).map(x=>`<li>${proEsc(x)}</li>`).join("")||"<li>目前沒有標記為待確認的保障明細；仍建議以正式保單文件核對資料。</li>"}</ol></div><div class="notice">本報告僅供一般保險教育及資料整理參考，不構成個別保險建議、商品推薦或理賠認定。保單條款、批註、除外責任、等待期間及實際契約內容，均可能影響保障範圍。請勿僅依本報告作出投保或解約決定。</div></div>`;latestReport={title:"專業保障資料整理報告",date,path:"專業分析版",profile:{...p},policies,benefits};hideMainPages();$("resultPage").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});try{localStorage.setItem("insight_latest_report",JSON.stringify(latestReport));}catch(e){}}
+
+
 function startAssessment(path){
+  if(path==="advanced"){proStart();return;}
   currentPath=path;
-  questions=path==="explore"?exploreQuestions:advancedQuestions;
   answers={};currentIndex=0;
+  questions=path==="explore"?insightCommonQuestions.slice():advancedQuestions;
   hideMainPages();
   $("questionPage").classList.remove("hidden");
-
   if(path==="explore"){
-    $("pathKicker").textContent="PATH 01 · EXPLORATION";
-    $("pathTitle").textContent="探索版保障評估";
-    $("pathIntro").textContent="從生活情境開始，不需要懂保險，也能逐步認識自己的風險與財務準備。";
+    $("pathKicker").textContent="INSIGHT · LIFE EXPLORATION";
+    $("pathTitle").textContent="你的生活安全感探索";
+    $("pathIntro").textContent="依照你的生活狀態逐步整理問題。沒有標準答案，不想回答的題目可以跳過。";
   }else{
     $("pathKicker").textContent="PATH 02 · ADVANCED";
     $("pathTitle").textContent="專業分析版";
@@ -1278,74 +1477,109 @@ function startAssessment(path){
 
 function renderQuestion(){
   const q=questions[currentIndex],total=questions.length;
-  const percent=Math.round((currentIndex+1)/total*100);
-  $("progressLabel").textContent="第 "+(currentIndex+1)+" 題，共 "+total+" 題";
+  let percent=0;
+  if(currentPath==="explore"){
+    const commonCount=insightCommonQuestions.length;
+    if(currentIndex<commonCount){
+      // 第一階段：生活輪廓。預留 30% 給共同題，避免載入個人化題目後進度倒退。
+      percent=Math.round(((currentIndex+1)/commonCount)*30);
+      $("progressLabel").textContent="生活輪廓 · 第 "+(currentIndex+1)+" 題，共 "+commonCount+" 題";
+    }else{
+      // 第二階段：個人化探索。從 30% 接續至 100%。
+      const stageTotal=Math.max(1,total-commonCount);
+      const stageIndex=currentIndex-commonCount+1;
+      percent=Math.round(30+(stageIndex/stageTotal)*70);
+      $("progressLabel").textContent="個人化探索 · 第 "+stageIndex+" 題，共 "+stageTotal+" 題";
+    }
+  }else{
+    percent=Math.round(((currentIndex+1)/total)*100);
+    $("progressLabel").textContent="第 "+(currentIndex+1)+" 題，共 "+total+" 題";
+  }
+  percent=Math.min(100,Math.max(0,percent));
   $("progressPercent").textContent=percent+"%";
   $("progressBar").style.width=percent+"%";
   $("prevBtn").disabled=currentIndex===0;
-  $("nextBtn").textContent=currentIndex===total-1?"查看分析報告 →":"下一題 →";
+  $("nextBtn").textContent=currentIndex===total-1?(currentPath==="explore"?"完成生活探索 →":"查看分析報告 →"):"下一題 →";
 
-  let html=`<div class="question-category">${q.category}</div><h2 class="question-title">${q.title}</h2><p class="question-help">${q.help||""}</p>`;
-
+  let html=`<div class="question-category">${insightEscape(q.category||"")}</div><h2 class="question-title">${insightEscape(q.title)}</h2><p class="question-help">${insightEscape(q.help||"")}</p>`;
   if(q.type==="radio"){
     const value=answers[q.key]||"";
     html+='<div class="answer-list">';
     q.options.forEach(([v,label])=>{
-      html+=`<label class="answer-option ${value===v?"selected":""}">
-      <input type="radio" name="answer" value="${v}" ${value===v?"checked":""} onchange="saveRadio('${q.key}',this.value)">
-      <span>${label}</span></label>`;
+      html+=`<label class="answer-option ${value===v?"selected":""}"><input type="radio" name="answer-${insightEscape(q.key)}" value="${insightEscape(v)}" ${value===v?"checked":""} onchange="saveRadio('${insightEscape(q.key)}',this.value)"><span>${insightEscape(label)}</span></label>`;
     });
     html+="</div>";
   }
-
-  if(q.type==="number"){
-    html+=`<label class="field-label" for="numberAnswer">金額（新台幣）</label>
-    <input class="field" id="numberAnswer" type="number" min="0" max="999999999" placeholder="${q.placeholder}" value="${answers[q.key]??""}" oninput="answers['${q.key}']=this.value">
-    <div class="field-hint">可以留空，這不會影響你完成評估。</div>`;
+  if(q.type==="multi"){
+    const values=Array.isArray(answers[q.key])?answers[q.key]:[];
+    html+='<div class="answer-list">';
+    q.options.forEach(([v,label])=>{
+      html+=`<label class="answer-option ${values.includes(v)?"selected":""}"><input type="checkbox" name="answer-${insightEscape(q.key)}" value="${insightEscape(v)}" ${values.includes(v)?"checked":""} onchange="saveMulti('${insightEscape(q.key)}',this.value,this.checked)"><span>${insightEscape(label)}</span></label>`;
+    });
+    html+="</div>";
+    if(values.includes("other"))html+=`<label class="field-label">其他補充（選填）</label><input class="field" value="${insightEscape(answers[q.key+"_other"]||"")}" placeholder="可以簡單補充" oninput="answers['${insightEscape(q.key)}_other']=this.value">`;
   }
-
+  if(q.type==="number"){
+    html+=`<label class="field-label" for="numberAnswer">金額（新台幣）</label><input class="field" id="numberAnswer" type="number" min="0" max="999999999" placeholder="${insightEscape(q.placeholder||"")}" value="${insightEscape(answers[q.key]??"")}" oninput="answers['${insightEscape(q.key)}']=this.value"><div class="field-hint">可以留空，這不會影響你完成評估。</div>`;
+  }
   if(q.type==="coverage"){
     const a=answers[q.key]||{};
-    html+=`<label class="field-label">目前保障狀態</label>
-    <select class="field" onchange="updateCoverage('${q.key}','status',this.value)">
-      <option value="">請選擇</option>
-      <option value="yes" ${a.status==="yes"?"selected":""}>有這類保障，已確認保單</option>
-      <option value="no" ${a.status==="no"?"selected":""}>已確認目前沒有這類保障</option>
-      <option value="unknown" ${a.status==="unknown"?"selected":""}>不清楚，需要確認</option>
-      <option value="na" ${a.status==="na"?"selected":""}>不適用／暫不評估</option>
-    </select>
-    <label class="field-label">保障額度或給付內容（選填）</label>
-    <input class="field" type="text" placeholder="例如：住院日額 2,000 元、醫療雜費 20 萬元" value="${escapeAttr(a.amount||"")}" oninput="updateCoverage('${q.key}','amount',this.value)">
-    <label class="field-label">保障期間／續保條件（選填）</label>
-    <input class="field" type="text" placeholder="例如：至 75 歲、保證續保至 80 歲" value="${escapeAttr(a.term||"")}" oninput="updateCoverage('${q.key}','term',this.value)">
-    <label class="field-label">條款、除外責任或其他備註（選填）</label>
-    <textarea class="field" rows="3" placeholder="可填寫自己已確認的條款重點，勿輸入保單號碼或個資" oninput="updateCoverage('${q.key}','notes',this.value)">${escapeHtml(a.notes||"")}</textarea>
-    <div class="field-hint">請不要填寫身分證字號、完整保單號碼、地址或其他敏感資料。</div>`;
+    html+=`<label class="field-label">目前保障狀態</label><select class="field" onchange="updateCoverage('${q.key}','status',this.value)"><option value="">請選擇</option><option value="yes" ${a.status==="yes"?"selected":""}>有這類保障，已確認保單</option><option value="no" ${a.status==="no"?"selected":""}>已確認目前沒有這類保障</option><option value="unknown" ${a.status==="unknown"?"selected":""}>不清楚，需要確認</option><option value="na" ${a.status==="na"?"selected":""}>不適用／暫不評估</option></select><label class="field-label">保障額度或給付內容（選填）</label><input class="field" type="text" placeholder="例如：住院日額 2,000 元" value="${escapeAttr(a.amount||"")}" oninput="updateCoverage('${q.key}','amount',this.value)"><label class="field-label">保障期間／續保條件（選填）</label><input class="field" type="text" placeholder="例如：至 75 歲" value="${escapeAttr(a.term||"")}" oninput="updateCoverage('${q.key}','term',this.value)"><label class="field-label">條款或其他備註（選填）</label><textarea class="field" rows="3" placeholder="填寫已確認的條款重點，勿輸入保單號碼或個資" oninput="updateCoverage('${q.key}','notes',this.value)">${escapeHtml(a.notes||"")}</textarea><div class="field-hint">請不要填寫身分證字號、完整保單號碼或地址。</div>`;
   }
+  if(currentPath==="explore")html+='<div class="field-hint">這份探索沒有標準答案；不方便回答的題目可以直接按「下一題」，不需要勉強填寫。</div>';
   $("questionArea").innerHTML=html;
 }
 
-function saveRadio(key,value){answers[key]=value;renderQuestion()}
-function updateCoverage(key,field,value){if(!answers[key])answers[key]={};answers[key][field]=value}
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escapeAttr(value){return escapeHtml(value)}
+function saveRadio(key,value){
+  answers[key]=value;
+  if(key==="workType")answers.life=({student:"student",employee:"employee",manager:"employee",self:"self",business:"self",homemaker:"other",retired:"other",unemployed:"other",other:"other",unknown:"unknown"})[value]||"unknown";
+  renderQuestion();
+}
+
+function saveMulti(key,value,checked){
+  const current=Array.isArray(answers[key])?answers[key].slice():[];
+  const exclusive=["none","unknown","not_sure","na"];
+  let next=current.filter(x=>x!==value);
+  if(checked){
+    if(exclusive.includes(value))next=[value];
+    else next=[...next.filter(x=>!exclusive.includes(x)),value];
+  }
+  answers[key]=next;
+  renderQuestion();
+}
+
+function updateCoverage(key,field,value){if(!answers[key])answers[key]={};answers[key][field]=value;}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeAttr(value){return escapeHtml(value);}
 
 function nextQuestion(){
   const q=questions[currentIndex];
-  if(q.type==="radio"&&!answers[q.key])return showModal("還差一個答案","請選擇一個選項，或選擇「不清楚」。");
-  if(q.type==="coverage"&&(!answers[q.key]||!answers[q.key].status))return showModal("請確認保障狀態","可以選擇有保障、沒有保障、不清楚或不適用。");
-  if(q.type==="number"&&answers[q.key]!==undefined&&answers[q.key]!==""&&Number(answers[q.key])<0)return showModal("金額格式不正確","請輸入 0 或正數。");
-
-  if(currentIndex<questions.length-1){
-    currentIndex++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
-  }else buildReport();
+  if(currentPath!=="explore"){
+    if(q.type==="radio"&&!answers[q.key])return showModal("還差一個答案","請選擇一個選項，或選擇「不清楚」。");
+    if(q.type==="coverage"&&(!answers[q.key]||!answers[q.key].status))return showModal("請確認保障狀態","可以選擇有保障、沒有保障、不清楚或不適用。");
+    if(q.type==="number"&&answers[q.key]!==undefined&&answers[q.key]!==""&&Number(answers[q.key])<0)return showModal("金額格式不正確","請輸入 0 或正數。");
+  }
+  // 最後一題共同輪廓完成或跳過後，才依多重身分動態載入延伸題。
+  if(currentPath==="explore"&&currentIndex===insightCommonQuestions.length-1){
+    questions=insightBuildExploreQuestions();
+    currentIndex=insightCommonQuestions.length;
+    renderQuestion();window.scrollTo({top:0,behavior:"smooth"});return;
+  }
+  if(currentIndex<questions.length-1){currentIndex++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+  else buildReport();
 }
 
 function previousQuestion(){
-  if(currentIndex>0){
-    currentIndex--;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
-  }
+  if(currentIndex>0){currentIndex--;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
 }
+
+window.INSIGHTQuestionEngine={
+  version:"1.0",
+  getSelectedGroups:insightSelectedGroups,
+  getQuestionCount:()=>questions.length,
+  getAnswers:()=>JSON.parse(JSON.stringify(answers)),
+  getQuestionIds:()=>questions.map(q=>q.id)
+};
 
 function labelFor(key,options){
   const found=options.find(x=>x[0]===key);
