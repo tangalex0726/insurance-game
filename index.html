@@ -150,8 +150,6 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 .personality-result-top h2{font-size:32px;margin:16px 0}
 .personality-result-top p{color:#c1d0df;font-size:13px;line-height:2}
 .personality-symbol{width:76px;height:76px;border:1px solid #8eb9df;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#a9d2f5;margin-bottom:20px}
-
-/* 四款人格公仔 */
 .personality-mascot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .personality-mascot-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:#f7f9fc;text-align:center;padding:12px 10px 16px}
 .personality-mascot-image{width:100%;height:155px;display:block;object-fit:contain;object-position:center bottom;background:transparent}
@@ -169,6 +167,9 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 .share-card-wrap{margin:20px auto;max-width:380px}
 #personalityCanvas{width:100%;height:auto;display:block;border-radius:8px}
 .personality-tip{font-size:11px;color:#8995a2;line-height:1.8;margin-top:12px}
+
+/* SIMULATION (家庭人生模擬器) */
+.sim-frame{width:100%;height:calc(100vh - 76px);border:0;display:block;background:#0a1424}
 
 /* PRINT */
 @page{size:A4;margin:15mm 14mm 17mm}
@@ -218,65 +219,12 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   .personality-mascot-grid{grid-template-columns:1fr 1fr;gap:10px}
   .personality-mascot-image{height:145px}
   .personality-result-mascot{width:160px;height:180px}
+  .sim-frame{height:calc(100vh - 66px)}
 }
 @media(max-width:400px){
   .modules{grid-template-columns:1fr}
   .hero h1{font-size:36px}
 }
-
-
-/* RISK SIMULATION */
-.simulation-page{min-height:calc(100vh - 76px);background:#f5f7fa;padding:45px 20px 80px}
-.simulation-wrap{max-width:900px;margin:auto}
-.simulation-intro{background:linear-gradient(135deg,#101b2c,#203b59);color:white;padding:32px;border-radius:8px;margin-bottom:22px}
-.simulation-intro h2{font-size:27px;margin:12px 0}
-.simulation-intro p{font-size:13px;line-height:2;color:#c1d0df}
-.simulation-scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.simulation-choice{border:1px solid var(--line);background:white;padding:18px 15px;border-radius:6px;text-align:left;cursor:pointer;transition:.2s;color:var(--ink)}
-.simulation-choice:hover,.simulation-choice.active{border-color:#6799c7;background:#eef6fd;box-shadow:0 5px 18px #17263b0b}
-.simulation-choice strong{display:block;font-size:14px;margin-bottom:7px}
-.simulation-choice span{font-size:11px;color:var(--muted);line-height:1.7}
-.simulation-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.simulation-fields .field-group{min-width:0}
-.simulation-result{margin-top:24px;border:1px solid var(--line);background:#fbfcfd;border-radius:7px;padding:22px}
-.simulation-result h3{margin:0 0 16px;font-size:18px}
-.simulation-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.simulation-metric{background:white;border:1px solid var(--line);border-radius:5px;padding:15px}
-.simulation-metric span{display:block;font-size:11px;color:#778697;margin-bottom:7px}
-.simulation-metric strong{font-size:20px;color:#24415e;overflow-wrap:anywhere}
-.simulation-gap{margin-top:15px;padding:18px;background:#edf4fa;border-left:3px solid #8eb4d9;border-radius:3px}
-.simulation-gap strong{display:block;font-size:23px;color:#24415e;margin:5px 0}
-.simulation-note{font-size:11px;line-height:1.9;color:#8995a2;margin-top:16px}
-.simulation-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-@media(max-width:700px){
- .simulation-page{padding:30px 14px 60px}
- .simulation-intro{padding:25px 20px}
- .simulation-scenarios{grid-template-columns:1fr}
- .simulation-fields{grid-template-columns:1fr}
- .simulation-metrics{grid-template-columns:1fr}
-}
-
-
-/* SIMULATION: MEDICAL CHOICE COMPARISON */
-.sim-choice-intro{margin:24px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
-.sim-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.sim-option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:14px;background:#fff;min-width:0}
-.sim-option input{margin-top:4px;accent-color:#356b9c;flex:0 0 auto}
-.sim-option-copy{flex:1;min-width:0}
-.sim-option-copy strong{display:block;font-size:13px;color:#263b52;margin-bottom:5px}
-.sim-option-copy small{display:block;font-size:11px;line-height:1.7;color:#7c8998}
-.sim-option-price{width:116px;flex:0 0 116px}
-.sim-option-price label{display:block;font-size:10px;color:#7c8998;margin-bottom:4px}
-.sim-option-price input{width:100%;padding:8px;border:1px solid #dce3eb;border-radius:4px;font-size:12px}
-.sim-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.sim-compare-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:15px;min-width:0}
-.sim-compare-card span{display:block;color:#778697;font-size:11px;line-height:1.6}
-.sim-compare-card strong{display:block;color:#24415e;font-size:20px;margin:8px 0;overflow-wrap:anywhere}
-.sim-compare-card small{font-size:10px;color:#8995a2;line-height:1.6}
-.sim-explanation{padding:15px;background:#f2f6fa;border-radius:5px;margin-top:14px;font-size:12px;line-height:1.9;color:#536579}
-.sim-disclaimer{padding:15px;border:1px solid #e5eaf0;background:#fafbfd;border-radius:5px;margin-top:18px;font-size:11px;line-height:1.9;color:#7c8998}
-@media(max-width:700px){.sim-option-grid,.sim-compare{grid-template-columns:1fr}.sim-option{flex-wrap:wrap}.sim-option-price{width:100%;flex-basis:100%}}
-
 </style>
 </head>
 
@@ -325,9 +273,9 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
       <span class="module-tag">PERSONALITY TEST</span><span class="module-arrow">↗</span>
     </a>
     <a class="module" href="#simulation" onclick="openSimulation(event)">
-      <div class="module-no">03 / SIMULATION</div><h3>情境模擬</h3>
-      <p>體驗不同生活風險可能帶來的經濟影響。</p>
-      <span class="module-tag">RISK SIMULATION</span><span class="module-arrow">↗</span>
+      <div class="module-no">03 / SIMULATION</div><h3>家庭人生模擬器</h3>
+      <p>模擬自己的一生，體驗風險、收入、醫療與保障如何影響家庭財務。</p>
+      <span class="module-tag">FAMILY LIFE SIMULATOR</span><span class="module-arrow">↗</span>
     </a>
     <a class="module" href="#" onclick="showComing(event,'風險分析','整合保障資料與財務資訊，探索值得進一步確認的風險。')">
       <div class="module-no">04 / ANALYTICS</div><h3>風險分析</h3>
@@ -462,7 +410,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   </div>
 </section>
 
-<!-- EXISTING ASSESSMENT QUESTIONS -->
+<!-- ASSESSMENT QUESTIONS -->
 <section class="app-page hidden" id="questionPage">
   <div class="app-wrap">
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
@@ -482,7 +430,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   </div>
 </section>
 
-<!-- EXISTING ASSESSMENT RESULT -->
+<!-- ASSESSMENT RESULT -->
 <section class="app-page hidden" id="resultPage">
   <div class="app-wrap">
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
@@ -496,62 +444,9 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   </div>
 </section>
 
-
-
-<!-- RISK SIMULATION -->
-<section class="simulation-page hidden" id="simulationPage">
-  <div class="simulation-wrap">
-    <button class="back-link" onclick="goHome()">← 返回首頁</button>
-    <div class="simulation-intro">
-      <div class="eyebrow">INSIGHT RISK SIMULATION</div>
-      <h2>當醫療選擇不只受預算限制</h2>
-      <p>模擬疾病、意外或收入中斷時的生活支出，也可以自行選擇疼痛控制、舒適照護等自費項目，觀察不同費用假設下的財務差異。</p>
-      <p>保障的意義不是讓疼痛消失，而是在符合醫療評估與契約條件的前提下，讓你在面對醫療選擇時多一份財務彈性。</p>
-    </div>
-    <div class="panel">
-      <div class="kicker">STEP 01 · CHOOSE A SCENARIO</div>
-      <h2 style="font-size:21px;margin:10px 0">選擇模擬情境</h2>
-      <div class="simulation-scenarios">
-        <button type="button" class="simulation-choice active" data-scenario="illness" onclick="selectSimulationScenario('illness')"><strong>疾病／住院</strong><span>需要治療、休養，可能產生醫療與生活支出</span></button>
-        <button type="button" class="simulation-choice" data-scenario="accident" onclick="selectSimulationScenario('accident')"><strong>意外受傷</strong><span>可能暫時無法工作，並增加醫療及復原費用</span></button>
-        <button type="button" class="simulation-choice" data-scenario="income" onclick="selectSimulationScenario('income')"><strong>收入中斷</strong><span>收入來源暫停，仍需支付日常必要開銷</span></button>
-      </div>
-      <div class="kicker" style="margin-top:25px">STEP 02 · FINANCIAL ASSUMPTIONS</div>
-      <h2 style="font-size:21px;margin:10px 0">填寫你的財務假設</h2>
-      <p class="desc">金額皆以新台幣計算。請依自己的情況調整，預設數字僅為示範。</p>
-      <div class="simulation-fields">
-        <div class="field-group"><label class="field-label" for="simIncome">每月收入</label><input class="field" id="simIncome" type="number" min="0" step="1000" value="40000" oninput="calculateSimulation()"></div>
-        <div class="field-group"><label class="field-label" for="simExpense">每月必要生活支出</label><input class="field" id="simExpense" type="number" min="0" step="1000" value="25000" oninput="calculateSimulation()"></div>
-        <div class="field-group"><label class="field-label" for="simSavings">可動用存款／緊急預備金</label><input class="field" id="simSavings" type="number" min="0" step="1000" value="60000" oninput="calculateSimulation()"></div>
-        <div class="field-group"><label class="field-label" for="simDays">預估無法正常工作天數</label><input class="field" id="simDays" type="number" min="0" max="3650" step="1" value="30" oninput="calculateSimulation()"></div>
-        <div class="field-group"><label class="field-label" for="simMedical">基本醫療／復原等其他費用</label><input class="field" id="simMedical" type="number" min="0" step="1000" value="50000" oninput="calculateSimulation()"></div>
-        <div class="field-group"><label class="field-label" for="simBenefit">假設可取得的保險給付</label><input class="field" id="simBenefit" type="number" min="0" step="1000" value="0" oninput="calculateSimulation()"><div class="field-hint">自行輸入假設金額；不是理賠認定，也不代表自費項目一定在保障範圍內。</div></div>
-      </div>
-
-      <div class="sim-choice-intro">
-        <div class="kicker">STEP 03 · OPTIONAL SELF-PAY CHOICES</div>
-        <h2 style="font-size:21px;margin:10px 0">選擇想納入比較的自費項目</h2>
-        <p class="desc">勾選項目並修改估計費用。各項目用途不同，並非每個人都適用，也不代表費用較高就一定較好。</p>
-        <div class="sim-option-grid">
-          <div class="sim-option"><input type="checkbox" id="simOptPca" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>病人自控式止痛（PCA）</strong><small>由醫療團隊評估是否適用的術後疼痛控制方式；使用方式、效果及風險因人而異。</small></div><div class="sim-option-price"><label for="simPricePca">假設費用（NT$）</label><input id="simPricePca" type="number" min="0" step="500" value="8000" oninput="calculateSimulation()"></div></div>
-          <div class="sim-option"><input type="checkbox" id="simOptPain" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>其他疼痛控制／麻醉相關自費</strong><small>依手術、病況與醫療團隊評估，可能有不同疼痛控制或麻醉安排；不保證無痛。</small></div><div class="sim-option-price"><label for="simPricePain">假設費用（NT$）</label><input id="simPricePain" type="number" min="0" step="500" value="12000" oninput="calculateSimulation()"></div></div>
-          <div class="sim-option"><input type="checkbox" id="simOptRoom" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>單人／較高隱私病房</strong><small>主要涉及隱私、休息環境與陪伴需求，不等同於疼痛治療。</small></div><div class="sim-option-price"><label for="simPriceRoom">假設費用（NT$）</label><input id="simPriceRoom" type="number" min="0" step="500" value="6000" oninput="calculateSimulation()"></div></div>
-          <div class="sim-option"><input type="checkbox" id="simOptMaterial" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>特殊醫材／耗材差額</strong><small>實際品項、必要性、替代方案及費用應由醫療人員說明。</small></div><div class="sim-option-price"><label for="simPriceMaterial">假設費用（NT$）</label><input id="simPriceMaterial" type="number" min="0" step="500" value="15000" oninput="calculateSimulation()"></div></div>
-          <div class="sim-option"><input type="checkbox" id="simOptRehab" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>復健／復原相關自費</strong><small>依復原狀況與專業評估，項目、頻率及所需期間可能不同。</small></div><div class="sim-option-price"><label for="simPriceRehab">假設費用（NT$）</label><input id="simPriceRehab" type="number" min="0" step="500" value="5000" oninput="calculateSimulation()"></div></div>
-          <div class="sim-option"><input type="checkbox" id="simOptCare" class="sim-option-check" onchange="calculateSimulation()"><div class="sim-option-copy"><strong>照護／看護服務</strong><small>協助日常照護與陪伴，服務內容及是否需要應依個別情況評估。</small></div><div class="sim-option-price"><label for="simPriceCare">假設費用（NT$）</label><input id="simPriceCare" type="number" min="0" step="500" value="10000" oninput="calculateSimulation()"></div></div>
-        </div>
-        <div class="field-group" style="margin-top:12px"><label class="field-label" for="simOther">其他自訂自費項目（自行填寫金額）</label><input class="field" id="simOther" type="number" min="0" step="500" value="0" oninput="calculateSimulation()"></div>
-      </div>
-      <div id="simulationResult" class="simulation-result" aria-live="polite"></div>
-      <div class="simulation-actions">
-        <button class="btn btn-blue" type="button" onclick="calculateSimulation()">重新試算</button>
-        <button class="btn btn-light" type="button" onclick="resetSimulation()">恢復預設數值</button>
-        <button class="btn" type="button" onclick="goHome()">回到首頁</button>
-      </div>
-      <div class="sim-disclaimer"><strong>使用及模擬聲明</strong><br>本功能提供一般醫療資訊與假設性財務情境試算，不構成醫療診斷、治療建議、醫療服務推薦、保險招攬、保險商品推薦或正式理賠認定。所有醫療項目、費用及疼痛控制資訊僅供教育參考；實際醫療選擇、適用性、風險及治療效果，應由合格醫療人員依個別情況評估。保險給付金額為使用者輸入的假設值，實際保障範圍及理賠結果應以有效保險契約條款、相關文件及保險公司正式審核結果為準。本工具不保證任何醫療費用均可獲得保險給付，亦不保證試算結果與實際醫療支出或理賠金額一致。</div>
-      <p class="simulation-note">費用均為自行輸入或示範假設，並非醫院報價。疼痛感受具個別差異，本工具不預測疼痛程度、不提供疼痛分數，也不保證任何方式能達到無痛。是否使用自費項目，應先向醫療團隊了解適用性、效益、風險及替代方案。</p>
-    </div>
-  </div>
+<!-- 家庭人生模擬器（內嵌遊戲，第一次開啟時才載入） -->
+<section class="hidden" id="simulationPage">
+  <iframe class="sim-frame" id="simFrame" title="INSIGHT 家庭人生模擬器"></iframe>
 </section>
 
 <div class="disclaimer">
@@ -572,6 +467,220 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <button class="btn" onclick="closeModal()">我知道了</button>
   </div>
 </div>
+
+<script id="gameSource" type="text/plain"><!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>INSIGHT｜家庭人生模擬器</title>
+<style>
+:root{--bg:#0a1424;--cd:#121f36;--c2:#18273f;--ln:#243556;--tx:#e6edf7;--mu:#8fa3c2;--bl:#3b82f6;--gr:#2dd4bf;--rd:#f4606b;--gd:#e8b64c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ln);background:#0c1a30}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.04em}h1 small{color:var(--mu);font-weight:400;margin-left:8px}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:18px 0 8px}p{margin:6px 0}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav span{padding:4px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);font-size:13px}nav .on{background:var(--bl);border-color:var(--bl);color:#fff}
+main{max-width:980px;margin:0 auto;padding:18px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:12px 0}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g3{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;color:var(--mu)}input,select{width:100%;margin-top:3px;padding:9px 10px;background:#0b1730;border:1px solid var(--ln);border-radius:8px;color:var(--tx);font:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}
+button{background:var(--bl);color:#fff;border:0;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}button.s{background:var(--c2);border:1px solid var(--ln)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+.k{background:var(--c2);border-radius:10px;padding:10px 12px}.k b{display:block;font-size:19px}.k span{font-size:12px;color:var(--mu)}
+.pos{color:var(--gr)}.neg{color:var(--rd)}.gold{color:var(--gd)}.mu{color:var(--mu);font-size:13px}
+.ev{border-color:var(--gd)}.opt{display:block;width:100%;text-align:left;background:var(--c2);border:1px solid var(--ln);margin:8px 0;padding:12px}.opt:hover{border-color:var(--bl)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1px solid var(--ln);text-align:right;font-size:14px}td:first-child,th:first-child{text-align:left}
+.bar{height:8px;background:#0b1730;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gr)}
+.opt.sel{border-color:var(--bl);background:#10294d}nav span{cursor:pointer}header{position:sticky;top:0;z-index:5}button{min-height:44px;transition:filter .15s,transform .1s;font-weight:600}button:hover{filter:brightness(1.12)}button:active{transform:scale(.97)}button.s{font-weight:500}button.danger{background:transparent;color:var(--rd);border:1px solid var(--rd)}.dock{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:4}.dock button{flex:1 1 140px;margin:0}#pr{display:none}@media print{@page{margin:14mm}body{background:#fff;color:#111}body>*:not(#pr){display:none!important}#pr{display:block;font-size:12px}#pr h1,#pr h2{color:#0a1424}#pr td,#pr th{border-bottom:1px solid #ccc;padding:5px}#pr .pos{color:#0a8a78}#pr .neg{color:#c62f3b}#pr .mu{color:#555}}#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d3157;border:1px solid var(--bl);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;z-index:9;max-width:90vw;pointer-events:none}.log{font-size:13px;border-left:3px solid var(--ln);padding:2px 10px;margin:6px 0}
+@media(prefers-reduced-motion:no-preference){.card{animation:f .25s}}@keyframes f{from{opacity:.4}}
+</style></head><body>
+<header><h1>INSIGHT｜保障研究所<small>家庭人生模擬器</small></h1><nav id="nav"></nav><button class="s" id="homeBtn" hidden style="min-height:34px;padding:4px 12px;margin:0">← 返回 INSIGHT 首頁</button><button class="danger" style="min-height:34px;padding:4px 12px;margin:0" onclick="rst()">重新開始</button></header><div id="pr"></div><main id="app"></main>
+<script>
+"use strict";
+/* ===== 模組：工具 ===== */
+const $=s=>document.querySelector(s),N=v=>Math.round(v).toLocaleString(),M=v=>(v<0?'-':'')+'NT$'+N(Math.abs(v)),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const H=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%100000)/100000};
+const R=(S,k,a)=>H(S.seed+'|'+k+'|'+a),GA=(S,k,a)=>Math.sqrt(-2*Math.log(R(S,k+'a',a)+1e-9))*Math.cos(6.2832*R(S,k+'b',a));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ===== 模組：預設資料 ===== */
+const DEF={age:32,job:'上班族',income:70000,growth:2,retire:65,married:1,sAge:31,sInc:40000,sRet:63,kids:'3',kidCost:12000,edu:150000,parents:0,pAge:65,pCost:10000,living:45000,infl:2,cash:300000,invest:200000,house:8000000,mort:5000000,mortYears:25,car:300000,debt:0};
+const F=[['age','年齡','n'],['job','職業','s',['上班族','專業人士','自營業者','公職人員','技術工作者']],['income','本人月收入','n'],['growth','預估年收入成長 %','n'],['retire','退休年齡','n'],['married','婚姻狀態','s',[[1,'已婚'],[0,'單身']]],['sAge','配偶年齡','n','m'],['sInc','配偶月收入','n','m'],['sRet','配偶退休年齡','n','m'],['kids','子女年齡（逗號分隔，無則留空）','t'],['kidCost','每名子女每月支出','n'],['edu','子女 18–21 歲每年教育費','n'],['parents','是否扶養父母','s',[[0,'否'],[1,'是']]],['pAge','父母年齡','n','p'],['pCost','每月扶養費','n','p'],['living','每月家庭基本生活費','n'],['infl','每年通膨率 %','n'],['cash','現金／存款','n'],['invest','投資','n'],['house','房屋市值','n'],['mort','房貸餘額','n'],['mortYears','房貸剩餘年數','n'],['car','車輛價值','n'],['debt','其他負債','n']];
+const NOP={med:{on:0,lim:200000},room:0,self:0,acc:0,life:0,ci:0,dis:0,ltc:0};
+const BASIC={med:{on:1,lim:200000},room:1,self:0,acc:2000000,life:5000000,ci:1000000,dis:0,ltc:0};
+const FULL={med:{on:1,lim:400000},room:1,self:1,acc:3000000,life:10000000,ci:2000000,dis:30000,ltc:30000};
+/* ===== 模組：保費（遊戲假設）===== */
+function prem(pl,age){const f=1+Math.max(0,age-25)*.035;let m=0;
+ if(pl.med.on)m+=500*f*pl.med.lim/200000;if(pl.room)m+=350*f;if(pl.self)m+=500*f;if(pl.ltc)m+=pl.ltc/1e4*260*f;
+ if(age<65){m+=pl.acc/1e6*120+pl.life/1e6*260*f*f+pl.ci/1e6*800*f+pl.dis/1e4*220*f}return m*12}
+/* ===== 模組：事件資料庫 ===== */
+const inf=S=>Math.pow(1+S.p.infl/100,S.t),kidsN=S=>S.kids.length;
+const EV=[
+{id:'hosp',t:'住院治療',k:'med',c:S=>S.age>=22,p:S=>.05+S.age*.0012,d:'突發疾病需要住院數日。你要選擇哪一種治療與病房？',o:[
+ {n:'健保基本治療',b:50000,c:60,lm:.5,x:'標準病房與標準治療，費用最低。'},{n:'升級單人病房',b:50000,r:40000,c:80,lm:.5,x:'環境較安靜，病房差額多為自費。'},{n:'自費進階醫材＋單人房',b:50000,r:40000,s:200000,c:90,lm:.5,x:'舒適度較高，但自費金額大，不代表醫療必要。'}]},
+{id:'surg',t:'手術與復健',k:'med',c:S=>S.age>=30,p:S=>.03,d:'醫師建議手術，有不同方式可選。',o:[
+ {n:'健保基本手術',b:150000,c:55,lm:1,x:'標準術式，恢復期較長。'},{n:'自費微創手術',b:150000,s:120000,c:78,lm:.7,x:'傷口較小、恢復較快，需自費醫材。'},{n:'微創＋單人房＋復健',b:150000,s:120000,r:40000,c:85,lm:.7,x:'完整照護，總支出最高。'}]},
+{id:'ca',t:'重大疾病：癌症診斷',k:'ci',c:S=>S.age>=35&&!S.ciUsed,p:S=>.006+(S.age-35)*.0009,d:'檢查確診癌症，治療期間可能影響工作數個月。',o:[
+ {n:'標準治療',b:500000,c:45,lm:8,f:.6,ci:1,x:'依標準療程，收入中斷較長。'},{n:'標靶藥物＋自費藥',b:500000,s:900000,c:70,lm:6,f:.6,ci:1,x:'副作用與療效因人而異，自費高。'},{n:'保守治療',b:300000,c:35,lm:10,f:.7,ci:1,x:'支出較低，但病程與收入影響較長。'}]},
+{id:'acc',t:'機車／汽車事故',k:'acc',c:S=>S.age>=18&&S.age<75,p:S=>.05,d:'行車途中發生事故，造成骨折。',o:[{n:'基本治療與復健',b:40000,c:60,lm:1,x:'依健保流程治療。'},{n:'自費復健與輔具',b:40000,s:80000,c:75,lm:.7,x:'復健較密集。'}]},
+{id:'accS',t:'嚴重意外導致部分失能',k:'acc',c:S=>S.age>=22&&S.age<65&&!S.hadSev,p:S=>.012,d:'意外後需長期復健，工作能力下降。',o:[{n:'基本復健',b:250000,r:40000,c:50,lm:6,f:.8,dis:1,perm:-.15,x:'長期收入下降 15%。'},{n:'密集復健',b:250000,r:40000,s:200000,c:65,lm:4,f:.8,dis:1,perm:-.05,x:'自費較高，收入影響較小。'}]},
+{id:'lay',t:'公司裁員',k:'inc',c:S=>!S.retired&&S.age<S.ret,p:S=>.06,d:'公司組織調整，你失去了工作。商業保險通常不補償失業。',o:[{n:'積極求職',lm:3,c:50,x:'約 3 個月無收入，薪資不變。'},{n:'接受較低薪職位',lm:1,perm:-.1,c:50,x:'1 個月空窗，薪資永久 -10%。'},{n:'進修轉職',b:100000,lm:6,perm:.05,c:50,x:'花費進修費，6 個月無收入，之後薪資 +5%。'}]},
+{id:'par',t:'父母生病',k:'fam',c:S=>S.p.parents&&S.age>=40&&S.age<=70,p:S=>.08,d:'扶養的父母需要照護。',o:[{n:'家人輪流照護',b:30000,lm:3,f:.5,c:50,x:'費用低，但你的工作時間受影響。'},{n:'聘請看護',b:200000,c:50,x:'費用較高，家庭負擔較平穩。'}]},
+{id:'big',t:'家庭突發大額支出',k:'fam',c:S=>true,p:S=>.05,d:'房屋漏水與家電損壞同時發生。',o:[{n:'全額修繕',b:150000,c:50,x:'一次支付。'}]},
+{id:'ltc',t:'長期照護需求',k:'ltc',c:S=>S.age>=70&&!S.hadLTC,p:S=>.12,d:'健康衰退，需要連續數年的照護。',o:[{n:'居家照護',ltc:360000,c:60,x:'每年約 36 萬（今日幣值），家人負擔較重。'},{n:'機構照護',ltc:720000,c:75,x:'每年約 72 萬（今日幣值）。'}]},
+{id:'die',t:'家庭主要收入者身故',k:'die',c:S=>S.age>=35&&S.age<=75&&!S.dead,p:S=>.003+(S.age-35)*.0004,d:'人生在此告一段落，系統將結算家庭狀況。',o:[{n:'查看家庭結算',c:50,x:''}]},
+{id:'ret',t:'退休決策',k:'ret',c:S=>!S.retired&&S.age>=S.ret,p:S=>1,d:'你到了預定退休年齡。工作收入將改為退休收入（約為最後收入的 40%）。',o:[{n:'正常退休',x:'r0',c:50},{n:'再工作 3 年',x:'r1',c:50},{n:'退休並降低生活水準（支出 -20%）',x:'r2',c:50}]}];
+/* ===== 模組：模擬引擎 ===== */
+function newS(p,pl,seed,ans){const kids=String(p.kids||'').split(',').map(Number).filter(x=>x>=0&&!isNaN(x)&&String(p.kids).trim()!=='');const mort=+p.mort||0,r=.022,n=Math.max(1,+p.mortYears||1);
+ return{forced:[...(G.forced||[])],p,plan:pl,seed,ans,age:+p.age,t:0,cash:+p.cash,invest:+p.invest,house:+p.house,car:+p.car,mort,mort0:mort,pmt:mort*r/(1-Math.pow(1+r,-n)),debt:+p.debt,inc:+p.income,sinc:+p.married?+p.sInc:0,ret:+p.retire,imult:1,lm:1,kids,retired:false,end:false,dead:false,q:null,log:[],hist:[],ltcLeft:0,ltcCost:0,
+ tot:{inc:0,exp:0,prem:0,pay:0,lump:0,lost:0,oop:{med:0,ci:0,acc:0,ltc:0,inc:0,fam:0}}}}
+const nw=S=>S.cash+S.invest+S.house+S.car-S.mort-S.debt;
+function ev(S,e,i){const o=e.o[i],pl=S.plan,m=inf(S),a=S.age,b=(o.b||0)*m,r=(o.r||0)*m,s=(o.s||0)*m;let cost=b+r+s,pay=0,lump=0,dp=0;
+ if(['med','ci','acc'].includes(e.k)&&pl.med.on){pay+=Math.min(b,pl.med.lim);if(r&&pl.room)pay+=r*.8;if(s&&pl.self)pay+=Math.min(s*.7,300000)}
+ if(e.k==='acc'&&pl.acc>0&&a<65)pay+=Math.min((cost-pay)*.6,pl.acc*.08);
+ if(o.ci&&pl.ci>0&&a<65&&!S.ciUsed)lump+=pl.ci;if(o.dis&&pl.acc>0&&a<65)lump+=pl.acc*.3;
+ const mi=S.retired?0:S.inc*S.imult,lost=mi*(o.lm||0)*(o.f||1);
+ if(o.lm&&['med','ci','acc'].includes(e.k)&&pl.dis>0&&a<65)dp=Math.min(pl.dis,mi*.6)*o.lm;
+ if(o.ltc){cost=o.ltc*m;pay=Math.min(pl.ltc*12,cost)}
+ pay=Math.min(pay,cost);return{cost,pay,lump,dp,lost,oop:cost-pay}}
+function legacy(S){const life=S.plan.life>0&&S.age<65?S.plan.life:0,assets=S.cash+S.invest+S.house+S.car,debts=S.mort+S.debt,yrs=Math.max(S.kids.length?22-Math.min(...S.kids.map(k=>k+S.t)):0,0)+(S.p.married?5:0),need=S.p.living*12*.7*inf(S)*Math.max(yrs,S.p.married||S.kids.length?5:0);
+ return{assets,debts,estate:assets-debts,life,need,gap:assets-debts+life-need}}
+function apply(S,e,i){const o=e.o[i],r=ev(S,e,i),T=S.tot;
+ if(e.k==='ret'){if(o.x==='r0')S.retired=true;if(o.x==='r1'){if(S.ret>=72)S.retired=true;else S.ret+=3}if(o.x==='r2'){S.retired=true;S.lm=.8}}
+ else if(e.k==='die'){S.dead=true;S.legacy=legacy(S)}
+ else{if(o.ltc){S.ltcLeft=4;S.ltcCost=r.cost;S.hadLTC=true}else{S.yr.exp+=r.cost;T.oop[e.k]+=r.oop}
+  S.yr.pay+=r.pay+r.lump+r.dp;S.yr.lost+=r.lost;T.pay+=r.pay+r.dp;T.lump+=r.lump;T.lost+=r.lost-r.dp;if(o.ci)S.ciUsed=true;if(e.id==='accS')S.hadSev=true;if(o.perm)S.inc*=1+o.perm;
+  S.log.push({age:S.age,t:e.t,o:o.n,k:e.k,cost:r.cost,pay:r.pay+r.lump+r.dp,oop:r.oop,lost:r.lost,cmf:o.c})}}
+function finish(S){const p=S.p,t=S.t,I=inf(S),y=S.yr,T=S.tot,age=S.age;
+ let wi=S.inc*12*S.imult*(S.retired?.4:1);const sa=+p.sAge+t;let si=0;if(+p.married)si=sa<p.sRet?S.sinc*12:S.sinc*12*.3;
+ let inc=wi+si-y.lost+y.pay;
+ let ex=p.living*12*I*S.lm+y.exp;S.kids.forEach(k=>{const a=k+t;if(a<22)ex+=p.kidCost*12*I;if(a>=18&&a<22)ex+=p.edu*I});
+ if(+p.parents&&(+p.pAge||60)+t<=88)ex+=p.pCost*12*I;
+ if(S.mort>0){const it=S.mort*.022,pa=Math.min(S.pmt,S.mort+it);ex+=pa;S.mort+=it-pa}
+ const pr=prem(S.plan,age);ex+=pr;T.prem+=pr;
+ if(S.ltcLeft>0){const pay=Math.min(S.plan.ltc*12,S.ltcCost*I);ex+=S.ltcCost*I;inc+=pay;T.oop.ltc+=S.ltcCost*I-pay;T.pay+=pay;S.ltcLeft--}
+ T.inc+=inc;T.exp+=ex;S.last={inc,ex,pr};
+ S.cash+=inc-ex;
+ if(S.cash<0){const d=Math.min(S.invest,-S.cash);S.invest-=d;S.cash+=d;if(S.cash<0){S.debt-=S.cash;S.cash=0;S.distress=(S.distress||0)+1}}
+ if(S.debt>0){S.lm=Math.min(S.lm,.75);S.debt*=1.06;const rp=Math.min(S.debt,Math.max(0,S.cash-ex/4));S.debt-=rp;S.cash-=rp}
+ S.invest*=1+cl(.035+.1*GA(S,'inv',age),-.25,.25);S.house*=1+cl(.02+.03*GA(S,'hs',age),-.08,.1);S.car*=.9;
+ const keep=ex*.5;if(S.cash>ex+keep){const mv=(S.cash-ex-keep)*.5;S.cash-=mv;S.invest+=mv}
+ S.inc*=1+(S.retired?p.infl:p.growth)/100;if(+p.married)S.sinc*=1+(sa+1<p.sRet?p.growth:p.infl)/100;
+ S.hist.push({age,nw:nw(S),cash:S.cash,inc,ex});if(age+1>85)S.end=true}
+function step(S){if(S.end)return{end:1};
+ if(!S.q){S.yr={exp:0,pay:0,lost:0};S.q=EV.concat((S.forced||[]).map(mk)).filter(e=>e.c(S)&&R(S,e.id,S.age)<e.p(S))}
+ while(S.q.length){const e=S.q[0],key=S.age+':'+e.id;if(e.o.length>1&&S.ans[key]===undefined)return{pending:e,key};
+  apply(S,e,S.ans[key]||0);S.q.shift();if(S.dead){S.end=true;S.q=null;S.hist.push({age:S.age,nw:nw(S),cash:S.cash,inc:0,ex:0});return{end:1}}}
+ finish(S);S.q=null;S.age++;S.t++;return{ok:1}}
+function runAll(p,pl,seed,ans){const S=newS(p,pl,seed,{...ans});for(let i=0;i<400&&!S.end;i++){const r=step(S);if(r.pending)S.ans[r.key]=0}return S}
+/* ===== 模組：財務韌性 ===== */
+function resil(S){const ex=(S.last?S.last.ex:S.p.living*12)/12,em=S.cash/ex,inc=S.retired?.4:1,mi=(S.inc*inc+(+S.p.married?S.sinc:0))*12,dr=(S.mort+S.debt)/Math.max(1,mi),L=legacy(S),pl=S.plan,cov=cl((pl.life/Math.max(1,L.need+S.mort))*.5+(pl.ci>0?.2:0)+(pl.med.on?.2:0)+(pl.dis>0?.1:0),0,1),stab=+S.p.married&&S.sinc>0?.9:.6;
+ const sc=.3*cl(em/6,0,1)+.25*(1-cl(dr/5,0,1))+.2*stab+.25*cov,why=[];
+ why.push(`緊急預備金約 ${em.toFixed(1)} 個月支出（建議至少 6 個月）。`);why.push(`負債約為年收入 ${dr.toFixed(1)} 倍。`);why.push(+S.p.married&&S.sinc>0?'雙薪家庭，收入來源較分散。':'僅單一收入來源，收入中斷風險集中。');
+ why.push(S.plan.life||S.plan.ci||S.plan.med.on?`保障完整度約 ${Math.round(cov*100)}%（遊戲假設）。`:'目前沒有商業保險，風險由家庭自行承擔。');return{sc:Math.round(sc*100),why}}
+/* ===== 模組：儲存 ===== */
+const KEY='insight_fls_v1';let G={phase:'lab',p:{...DEF},plan:JSON.parse(JSON.stringify(BASIC)),seed:'s'+Date.now(),ans:{},S:null,sid:'ss'+Date.now(),done:false,doneAt:null,lab:labDef(),forced:[]};
+function pack(){return{project:'INSIGHT',game_id:'family-life-simulator',game_version:'1.0',session_id:G.sid,completed:G.done,completed_at:G.doneAt,profile:G.p,answers:G.ans,events:G.S?G.S.log:[],scenario_lab:G.lab,forced_events:G.forced,results:G.S?{net_worth:Math.round(nw(G.S)),age:G.S.age,total_premium:Math.round(G.S.tot.prem),seed:G.seed,phase:G.phase}:{seed:G.seed,phase:G.phase},insurance:G.plan}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}}
+function load(o){if(!o||o.game_id!=='family-life-simulator')throw new Error('格式不符');G.p={...DEF,...o.profile};G.lab=o.scenario_lab||labDef();G.forced=o.forced_events||[];G.plan={...JSON.parse(JSON.stringify(NOP)),...o.insurance};G.plan.med={...NOP.med,...(o.insurance||{}).med};G.ans=o.answers||{};G.seed=(o.results||{}).seed||G.seed;G.sid=o.session_id||G.sid;G.done=!!o.completed;G.doneAt=o.completed_at||null;const ph=(o.results||{}).phase||'setup';
+ if(['play','report','compare'].includes(ph)){G.S=newS(G.p,G.plan,G.seed,G.ans);for(let i=0;i<120;i++){const r=step(G.S);if(r.pending||G.S.end)break}G.phase=G.S.end?'report':'play'}else G.phase=ph==='plan'?'plan':ph==='lab'?'lab':'setup'}
+function boot(){try{const s=localStorage.getItem(KEY);if(s)load(JSON.parse(s))}catch(e){}}
+
+/* ===== 模組：情境快測（遊戲化）===== */
+const LAB=[{n:'疾病／住院',d:'需要檢查、住院，可能影響生活支出',basic:50000,days:30,it:[['PCA 病人自控止痛',8000,12,'s'],['其他疾病控制／麻醉自費',12000,10,'s'],['單人／較高階病房',8000,10,'r'],['特殊醫材／耗材',15000,12,'s'],['復健／後續自費',5000,8,'s'],['照護／看護服務',10000,8,'c']]},
+{n:'意外受傷',d:'骨折或受傷，需要治療與復健，暫時無法工作',basic:40000,days:45,it:[['自費骨科固定器材',60000,12,'s'],['單人病房',8000,8,'r'],['密集復健課程',30000,12,'s'],['看護／交通接送',15000,8,'c']]},
+{n:'收入中斷',d:'收入來源中斷，仍需支付生活費用',basic:0,days:90,it:[['進修轉職課程',30000,6,'c'],['求職與面試開銷',8000,4,'c'],['短期貸款利息',6000,0,'c'],['心理諮詢／身心調適',9000,10,'c']]}];
+function labDef(){return{sc:0,inc:40000,exp:25000,cash:60000,days:30,basic:50000,ins:0,other:0,sel:[],amt:null}}
+function labSc(i){const L=G.lab,s=LAB[i];Object.assign(L,{sc:i,basic:s.basic,days:s.days,sel:[],amt:s.it.map(x=>x[1]),ins:0});save();draw()}
+function labDice(){const i=Math.floor(Math.random()*3),s=LAB[i],L=G.lab;labSc(i);L.basic=Math.round(s.basic*(.6+Math.random()*1.4)/1000)*1000;L.days=Math.round(s.days*(.5+Math.random()*1.5));L.sel=s.it.map(()=>Math.random()<.4);save();draw()}
+function labFam(){const p=G.p,L=G.lab;L.inc=+p.income+(+p.married?+p.sInc:0);L.exp=+p.living;L.cash=G.S?Math.round(G.S.cash):+p.cash;save();draw()}
+function labSet(k,v){G.lab[k]=v;save();labRes()}function labTog(i,v){G.lab.sel[i]=v;save();labRes()}function labAmt(i,v){G.lab.amt[i]=v;save();labRes()}
+function labSum(){const L=G.lab,it=LAB[L.sc].it;let sel=+L.other||0,cm=40;it.forEach((x,i)=>{if(L.sel[i]){sel+=+L.amt[i]||0;cm+=x[2]}});return{sel,cm:Math.min(100,cm),cost:L.basic+sel}}
+function labPlan(){const L=G.lab,pl=G.plan,it=LAB[L.sc].it,{cost}=labSum();let pay=0;
+ if(L.sc<2&&pl.med.on){pay+=Math.min(L.basic,pl.med.lim);it.forEach((x,i)=>{if(!L.sel[i])return;if(x[3]==='r'&&pl.room)pay+=L.amt[i]*.8;if(x[3]==='s'&&pl.self)pay+=Math.min(L.amt[i]*.7,300000)})}
+ if(L.sc===1&&pl.acc>0)pay+=Math.min((cost-pay)*.6,pl.acc*.08);if(L.sc<2&&pl.dis>0)pay+=Math.min(pl.dis,L.inc*.6)*L.days/30;
+ L.ins=Math.round(Math.min(pay,cost+(L.inc/30*L.days)));save();draw()}
+function vLab(){const L=G.lab,sc=LAB[L.sc];if(!L.amt)L.amt=sc.it.map(x=>x[1]);
+ return`<h2>情境快測</h2><p class="mu">先選一個突發事件，填入財務假設，再勾選想比較的自費項目。也可以擲骰子隨機抽情境，或把結果排進你的家庭人生。</p>
+<div class="card"><div class="g3">${LAB.map((x,i)=>`<button class="opt ${i===L.sc?'sel':''}" onclick="labSc(${i})"><b>${x.n}</b><br><span class="mu">${x.d}</span></button>`).join('')}</div><button class="s" onclick="labDice()">隨機抽一個情境</button><button class="s" onclick="labFam()">帶入我的家庭資料</button></div>
+<div class="card"><h3 style="margin-top:0">填寫你的財務假設</h3><div class="g">${[['inc','每月收入'],['exp','每月必要生活支出'],['cash','可動用存款／緊急預備金'],['days','預估無法正常工作天數'],['basic','基本醫療／復原費用'],['ins','假設可取得的保險給付']].map(([k,l])=>`<label>${l}<input type="number" value="${L[k]}" oninput="labSet('${k}',+this.value)"></label>`).join('')}</div><button class="s" onclick="labPlan()">依我的保障規劃估算保險給付</button></div>
+<div class="card"><h3 style="margin-top:0">想納入比較的自費項目</h3><div class="g">${sc.it.map((x,i)=>`<div class="k"><label style="color:var(--tx)"><input type="checkbox" ${L.sel[i]?'checked':''} onchange="labTog(${i},this.checked)">${x[0]}</label><span>舒適度 +${x[2]}</span><input type="number" value="${L.amt[i]}" oninput="labAmt(${i},+this.value)"></div>`).join('')}</div><label style="margin-top:10px">其他自費項目（自行填金額）<input type="number" value="${L.other}" oninput="labSet('other',+this.value)"></label></div><div id="lr"></div>`}
+function labRes(){const e=$('#lr');if(!e)return;const L=G.lab,sc=LAB[L.sc],{sel,cm,cost}=labSum(),lost=L.inc/30*L.days,ins=Math.min(L.ins,cost);
+ const col=(n,c,i,cmf)=>{const oop=c-i,rem=L.cash-oop-lost,mo=rem/Math.max(1,L.exp),ok=mo>=3&&cmf>=70;return`<div class="k"><span>${n}</span><b>${M(rem)}</b><span>自付 ${M(oop)}</span><br><span class="${mo<0?'neg':mo<3?'gold':'pos'}">${mo<0?'缺口 '+M(-rem)+'，需舉債':'可支撐約 '+mo.toFixed(1)+' 個月'}</span><br><span>舒適度 ${cmf}</span><div class="bar"><i style="width:${cmf}%;background:var(--bl)"></i></div><p class="${ok?'gold':'mu'}">${ok?'挑戰達成：撐得住也夠舒適':'挑戰：存款撐 3 個月以上，且舒適度 70 以上'}</p></div>`};
+ e.innerHTML=`<div class="card"><h3 style="margin-top:0">模擬結果：${sc.n}</h3><div class="g3"><div class="k"><span>基本費用</span><b>${M(L.basic)}</b></div><div class="k"><span>自費項目合計</span><b>${M(sel)}</b></div><div class="k"><span>預估收入損失</span><b class="neg">${M(lost)}</b></div><div class="k"><span>可動用存款</span><b>${M(L.cash)}</b></div><div class="k"><span>假設保險給付（上限為總費用）</span><b class="pos">${M(ins)}</b></div></div>
+<h3>同一組選擇，不同財務結果</h3><div class="g3">${col('只做基本治療（不計保險）',L.basic,0,40)}${col('加上自費選擇（不計保險）',cost,0,cm)}${col('加上自費選擇（計入假設給付）',cost,ins,cm)}</div>
+<p class="mu">舒適度是遊戲化指標，不是醫療評估。自費不一定比較好，有保險也不代表應盲目選高價項目；保險給付受契約條款與核保限制，這裡的數字都是遊戲假設。</p><div class="dock"><button onclick="labInject()">排進我的人生（下一年發生）</button><button class="s" onclick="labDice()">再抽一次</button></div></div>`}
+function labInject(){if(!G.S){toast('請先到「建立家庭」開始人生模擬，再把情境排進去');return}const L=G.lab,{sel,cm}=labSum(),f={id:Date.now(),age:G.S.age+1,sc:L.sc,name:LAB[L.sc].n,basic:L.basic,s:sel,lm:L.days/30,c:cm};G.forced.push(f);G.S.forced.push(f);save();toast('已排入 '+f.age+' 歲：之後會依你當時的保障規劃計算給付')}
+function mk(f){return{id:'lab'+f.id,t:'情境快測：'+f.name,k:['med','acc','inc'][f.sc],c:S=>S.age===f.age,p:()=>1,d:'你先前在情境快測設定的突發事件，在這一年發生了。',o:[{n:'依你設定的自費組合',b:f.basic,s:f.s,lm:f.lm,f:1,c:f.c,x:'來自情境快測'}]}}
+/* ===== 模組：圖表 ===== */
+function chart(ser){const all=ser.flatMap(s=>s.d.map(d=>d.nw)),mn=Math.min(0,...all),mx=Math.max(1,...all),W=600,Hh=200,n=Math.max(...ser.map(s=>s.d.length));
+ const pt=(i,v)=>[30+i*(W-40)/Math.max(1,n-1),Hh-20-(v-mn)/(mx-mn||1)*(Hh-40)];
+ return`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="淨資產趨勢"><line x1="30" x2="${W-10}" y1="${pt(0,0)[1]}" y2="${pt(0,0)[1]}" stroke="#243556"/>`+ser.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${s.d.map((d,i)=>pt(i,d.nw).join(',')).join(' ')}"/>`).join('')+`<text x="32" y="14" fill="#8fa3c2" font-size="11">${ser.map(s=>s.n).join(' / ')}（${M(mx)}）</text><text x="30" y="${Hh-4}" fill="#8fa3c2" font-size="11">${ser[0].d[0]?ser[0].d[0].age:''} 歲</text><text x="${W-60}" y="${Hh-4}" fill="#8fa3c2" font-size="11">${ser[0].d.length?ser[0].d.at(-1).age:''} 歲</text></svg>`}
+/* ===== 模組：畫面 ===== */
+const STEPS=[['lab','情境快測'],['setup','1 建立家庭'],['plan','2 保障規劃'],['play','3 人生模擬'],['report','4 結算報告'],['compare','5 兩種人生']];
+function go(ph){G.phase=ph;save();draw()}
+function draw(){setTimeout(()=>{if(G.phase==='plan')ps()},0);$('#nav').innerHTML=STEPS.map(s=>`<span role="button" tabindex="0" onclick="go('${s[0]}')" onkeydown="if(event.key==='Enter')go('${s[0]}')" class="${s[0]===G.phase?'on':''}">${s[1]}</span>`).join('');setTimeout(()=>{if(G.phase==='lab')labRes()},0);const v={lab:vLab,setup:vSetup,plan:vPlan,play:vPlay,report:vReport,compare:vCompare}[G.phase]();$('#app').innerHTML=v+tools();scrollTo(0,0)}
+function tools(){return`<p class="mu">本遊戲所有保費、保額與給付皆為「遊戲假設」，非真實商品或理賠承諾。實際理賠依契約條款、承保範圍、等待期、除外責任、核保及法令判斷。資料只存在這台裝置的瀏覽器，不會上傳。</p>`}
+function pdfBlob(jp,w,h){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{parts.push(b);len+=b.length},st=x=>push(enc.encode(x)),ob=(n,fn)=>{offs[n]=len;st(n+' 0 obj\n');fn();st('endobj\n')};
+ st('%PDF-1.4\n');ob(1,()=>st('<</Type/Catalog/Pages 2 0 R>>\n'));ob(2,()=>st('<</Type/Pages/Kids[3 0 R]/Count 1>>\n'));ob(3,()=>st('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\n'));
+ ob(4,()=>{st(`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jp.length}>>\nstream\n`);push(jp);st('\nendstream\n')});
+ const cs='q 595 0 0 842 0 0 cm /I Do Q';ob(5,()=>st(`<</Length ${cs.length}>>\nstream\n${cs}\nendstream\n`));const xr=len;st('xref\n0 6\n0000000000 65535 f \n');for(let n=1;n<6;n++)st(String(offs[n]).padStart(10,'0')+' 00000 n \n');st(`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+function pdf(){const S=G.S;if(!S){toast('請先完成人生模擬');return}const A=runAll(G.p,G.plan,G.seed,G.ans),B=runAll(G.p,JSON.parse(JSON.stringify(NOP)),G.seed,G.ans),la=A.legacy||legacy(A),lb=B.legacy||legacy(B),p=G.p,pl=G.plan;
+ const rows=[['最終淨資產',nw(A),nw(B),1],['現金＋投資',A.cash+A.invest,B.cash+B.invest,1],['累積保費',A.tot.prem,B.tot.prem,0],['保險給付總額',A.tot.pay+A.tot.lump,B.tot.pay+B.tot.lump,1],['醫療自付',A.tot.oop.med,B.tot.oop.med,0],['重大疾病自付',A.tot.oop.ci,B.tot.oop.ci,0],['意外自付',A.tot.oop.acc,B.tot.oop.acc,0],['長照自付',A.tot.oop.ltc,B.tot.oop.ltc,0],['收入中斷損失',A.tot.lost,B.tot.lost,0],['房貸餘額',A.mort,B.mort,0],['家庭傳承資金（淨資產＋壽險）',la.estate+la.life,lb.estate+lb.life,1]];
+ const ins='醫療險：'+(pl.med.on?'每次上限 '+M(pl.med.lim):'無')+'；病房差額：'+(pl.room?'有':'無')+'；自費醫療：'+(pl.self?'有':'無')+'；意外險：'+(pl.acc?M(pl.acc):'無')+'；定期壽險：'+(pl.life?M(pl.life):'無')+'；重大疾病：'+(pl.ci?M(pl.ci):'無')+'；失能月給付：'+(pl.dis?M(pl.dis):'無')+'；長照月給付：'+(pl.ltc?M(pl.ltc):'無');
+ const cv=document.createElement('canvas');cv.width=1190;cv.height=1684;const c=cv.getContext('2d');c.scale(2,2);c.fillStyle='#fff';c.fillRect(0,0,595,842);const FN='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+ const T=(t,x,y,sz,col,b,al)=>{c.font=(b?'700 ':'400 ')+sz+'px '+FN;c.fillStyle=col||'#111';c.textAlign=al||'left';c.fillText(t,x,y)},W=(t,x,y,sz,col,lh)=>{c.font='400 '+sz+'px '+FN;let ln='';for(const ch of t){if(c.measureText(ln+ch).width>515){T(ln,x,y,sz,col);y+=lh;ln=ch}else ln+=ch}T(ln,x,y,sz,col);return y+lh};
+ c.fillStyle='#0a1424';c.fillRect(0,0,595,58);T('INSIGHT｜家庭人生模擬器',40,28,17,'#fff',1);T('同一人生，兩種結局：專屬報告',40,46,11,'#8fa3c2');
+ let y=80;T(`產生日期 ${new Date().toLocaleDateString('zh-TW')}｜模擬 ${p.age}–${A.age} 歲｜${+p.married?'已婚':'單身'}，子女 ${A.kids.length} 人｜結束原因：${A.dead?'主要收入者身故':'模擬至 85 歲'}`,40,y,10,'#555');y+=18;y=W('A（有保障）配置：'+ins,40,y,10,'#222',15)+4;
+ T('項目',40,y,10,'#555',1);T('A 有保障',330,y,10,'#555',1,'right');T('B 無保險',440,y,10,'#555',1,'right');T('A－B',555,y,10,'#555',1,'right');y+=6;c.strokeStyle='#bbb';c.beginPath();c.moveTo(40,y);c.lineTo(555,y);c.stroke();y+=16;
+ rows.forEach(r=>{const d=r[1]-r[2],good=r[3]?d>0:d<0;T(r[0],40,y,10.5);T(M(r[1]),330,y,10.5,'#111',0,'right');T(M(r[2]),440,y,10.5,'#111',0,'right');T((d>0?'+':'')+M(d),555,y,10.5,d===0?'#111':good?'#0a8a78':'#c62f3b',1,'right');y+=19;c.strokeStyle='#eee';c.beginPath();c.moveTo(40,y-13);c.lineTo(555,y-13);c.stroke()});
+ y+=8;const all=[...A.hist,...B.hist].map(h=>h.nw),mn=Math.min(0,...all),mx=Math.max(1,...all),n=Math.max(A.hist.length,B.hist.length),cx=i=>40+i*515/Math.max(1,n-1),cy=v=>y+150-(v-mn)/(mx-mn||1)*150;
+ c.strokeStyle='#ccc';c.beginPath();c.moveTo(40,cy(0));c.lineTo(555,cy(0));c.stroke();[[A,'#0a8a78','A 有保障'],[B,'#c62f3b','B 無保險']].forEach(([S2,col,nm],k)=>{c.strokeStyle=col;c.lineWidth=2;c.beginPath();S2.hist.forEach((h,i)=>i?c.lineTo(cx(i),cy(h.nw)):c.moveTo(cx(i),cy(h.nw)));c.stroke();c.lineWidth=1;T(nm,40+k*90,y-4,10,col,1)});
+ T(`淨資產趨勢（最高 ${M(mx)}）`,555,y-4,9,'#777',0,'right');T(p.age+' 歲',40,y+166,9,'#777');T(A.age+' 歲',555,y+166,9,'#777',0,'right');y+=190;
+ y=W(nw(A)>=nw(B)?'在這組事件下，保障減少了財務衝擊，最終淨資產較高。':'在這組事件下，累積保費超過保險給付，最終淨資產較低；保障的價值在於降低重大風險，不保證創造更多財富。',40,y,11,'#111',16)+4;
+ W('兩種情境使用相同家庭條件、相同事件與選擇；A 已計入累積保費。所有保費、保額與給付皆為遊戲假設，實際理賠依契約條款、承保範圍、等待期、除外責任、核保及法令判斷；壽險給付不等於遺產。',40,y,9,'#777',13);
+ const b64=cv.toDataURL('image/jpeg',.92).split(',')[1],bin=atob(b64),jp=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jp[i]=bin.charCodeAt(i);
+ const a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob(jp,1190,1684));a.download='INSIGHT-兩種人生報告.pdf';document.body.appendChild(a);a.click();a.remove();toast('PDF 已下載')}
+function exp(){const b=new Blob([JSON.stringify(pack(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='insight-family-life-'+G.sid+'.json';a.click()}
+function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result));save();draw()}catch(e){toast('匯入失敗：'+e.message)}};r.readAsText(f)}
+function rst(){if(!confirm('確定要清除進度並重新開始？'))return;localStorage.removeItem(KEY);G={phase:'lab',p:{...DEF},plan:JSON.parse(JSON.stringify(BASIC)),seed:'s'+Date.now(),ans:{},S:null,sid:'ss'+Date.now(),done:false,doneAt:null,lab:labDef(),forced:[]};draw()}
+/* 步驟1 */
+function vSetup(){return`<h2>建立你的家庭</h2><p class="mu">所有欄位都可修改。單身不會計算配偶；沒有子女或父母，就不會出現相關事件與支出。</p><div class="card"><div class="g">`+F.filter(f=>!(f[3]==='m'&&!+G.p.married)&&!(f[3]==='p'&&!+G.p.parents)).map(f=>{const[k,l,t,o]=f,v=G.p[k];if(t==='s'){const op=o.map(x=>Array.isArray(x)?x:[x,x]);return`<label>${l}<select data-k="${k}" onchange="sp(this)">${op.map(x=>`<option value="${esc(x[0])}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join('')}</select></label>`}
+ return`<label>${l}<input data-k="${k}" type="${t==='n'?'number':'text'}" ${t==='n'?'min="0" inputmode="decimal"':''} value="${esc(v)}" onchange="sp(this)"></label>`}).join('')+`</div></div><div class="dock"><button onclick="toPlan()">下一步：規劃保障</button><button class="s" onclick="go('lab')">先玩情境快測</button></div>`}
+function sp(el){const k=el.dataset.k,f=F.find(x=>x[0]===k);G.p[k]=f[2]==='n'?(+el.value||0):(f[2]==='s'&&!isNaN(el.value)?+el.value:el.value);save();if(k==='married'||k==='parents'){const y=scrollY;draw();scrollTo(0,y)}}
+function toPlan(){const p=G.p;if(Object.keys(p).some(k=>typeof p[k]==='number'&&(isNaN(p[k])||p[k]<0))){toast('請確認所有數字欄位都是 0 以上的數字');return}if(+p.married&&p.sRet<=p.sAge&&false){}if(p.retire<=p.age){toast('退休年齡必須大於目前年齡');return}if(p.age<18||p.age>80){toast('年齡請介於 18–80');return}if(+p.mort>0&&+p.house<=0){toast('有房貸請填寫房屋市值')}go('plan')}
+/* 步驟2 */
+function vPlan(){const p=G.p,pl=G.plan,ck=(k,l)=>`<label><input type="checkbox" ${pl[k]?'checked':''} onchange="pc('${k}',this.checked?1:0)">${l}</label>`,nm=(k,l,st)=>`<label>${l}<input type="number" step="${st}" value="${pl[k]}" onchange="pc('${k}',+this.value)"></label>`;
+ return`<h2>保障規劃中心</h2><p class="mu">保費太高會壓縮現金流與緊急預備金，並不是買越多越好。調整後下方即時更新。</p><button class="s" onclick="pre(NOP)">全部不買</button><button class="s" onclick="pre(BASIC)">基本保障</button><button class="s" onclick="pre(FULL)">完整保障</button>
+<div class="card"><h3 style="margin-top:0">醫療險</h3><div class="g"><label><input type="checkbox" ${pl.med.on?'checked':''} onchange="pmo(this.checked?1:0)">住院／手術／雜費（實支實付）</label><label>每次事件醫療給付上限<input type="number" step="50000" value="${pl.med.lim}" onchange="pm(+this.value)"></label>${ck('room','病房差額保障')}${ck('self','自費醫療／特殊治療')}</div>
+<h3>意外、壽險、重大疾病、失能、長照</h3><div class="g">${nm('acc','意外險保額（醫療＋失能）',500000)}${nm('life','定期壽險保額',1000000)}${nm('ci','重大疾病一次性給付',500000)}${nm('dis','失能月給付（收入中斷）',5000)}${nm('ltc','長照月給付',5000)}</div></div><div id="ps"></div><div class="dock"><button onclick="startGame()">開始人生模擬</button><button class="s" onclick="go('setup')">返回修改家庭</button></div>`}
+function pc(k,v){G.plan[k]=v;save();ps()}function pmo(v){G.plan.med.on=v;save();ps()}function pm(v){G.plan.med.lim=v;G.plan.med.on=G.plan.med.on||0;save();ps()}function pre(x){G.plan=JSON.parse(JSON.stringify(x));save();draw();ps()}
+function ps(){const e=$('#ps');if(!e)return;const p=G.p,pl=G.plan,a=prem(pl,p.age),mi=(+p.income+(+p.married?+p.sInc:0))*12,S=newS(p,pl,'x',{}),L=legacy(S),ex=p.living*12+(+p.mort>0?S.pmt:0),g=[];
+ pl.med.on||g.push('尚無醫療險：住院、手術費用由家庭自付。');pl.life<L.need+S.mort&&g.push(`壽險缺口約 ${M(L.need+S.mort-pl.life)}（參考：房貸＋約 5 年以上家庭生活費）。`);pl.ci<mi*.5&&g.push(`重大疾病保障低於半年家庭收入（缺口約 ${M(mi*.5-pl.ci)}）。`);pl.dis<G.p.income*.5&&g.push('失能月給付低於收入 50%，長期收入損失需自行承擔。');pl.ltc||g.push('尚無長照保障。');
+ const emerg=G.p.cash/(ex/12);e.innerHTML=`<div class="card"><div class="g3"><div class="k"><span>每月保費</span><b>${M(a/12)}</b></div><div class="k"><span>年度保費</span><b>${M(a)}</b></div><div class="k"><span>占家庭年收入</span><b class="${a/mi>.15?'neg':'pos'}">${(a/mi*100).toFixed(1)}%</b></div><div class="k"><span>現有存款可支撐</span><b>${emerg.toFixed(1)} 月</b></div></div><p class="${a/mi>.15?'neg':'mu'}">${a/mi>.15?'保費占收入超過 15%，可能壓縮緊急預備金與家庭現金流。':'保費占比在遊戲設定的合理範圍內。'}</p><h3>保障缺口（遊戲假設）</h3>${g.length?g.map(x=>`<p class="log">${x}</p>`).join(''):'<p class="pos">主要風險均有基本保障。</p>'}</div>`}
+function startGame(){if(G.S&&G.S.t>0&&!G.done&&!confirm('已有進行中的人生，開始新的一局會取代它。確定嗎？'))return;G.ans={};G.seed='s'+Date.now();G.done=false;G.S=newS(G.p,G.plan,G.seed,G.ans);G.phase='play';save();advance()}
+/* 步驟3 */
+function fin(){G.done=true;G.doneAt=new Date().toISOString();go('report')}
+function adv(n){const S=G.S;for(let i=0;i<n;i++){const r=step(S);if(r.pending){G.pend=r;save();draw();return}G.pend=null;if(S.end){fin();return}}save();draw()}
+function advance(){adv(1)}function pick(i){G.ans[G.pend.key]=i;G.pend=null;adv(1)}
+function undo(){const S=G.S,tg=S.age-(G.pend||S.q?0:1)-(G.pend?1:0);if(S.t===0&&!G.pend){toast('已在起點');return}const a2={};for(const k in G.ans)if(+k.split(':')[0]<tg)a2[k]=G.ans[k];G.ans=a2;G.forced=G.forced;G.S=newS(G.p,G.plan,G.seed,G.ans);G.pend=null;while(G.S.age<tg){const r=step(G.S);if(r.pending)break}const r=step(G.S);if(r.pending)G.pend=r;else{G.S=newS(G.p,G.plan,G.seed,G.ans);while(G.S.age<tg){if(step(G.S).pending)break}}save();draw();toast('已回到 '+G.S.age+' 歲')}
+let tt;function toast(m){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,2600)}
+function vPlay(){const S=G.S;if(!S)return'<button onclick="go(\'setup\')">請先建立家庭</button>';const rs=resil(S),l=S.last,e=G.pend;
+ const head=`<h2>${S.age} 歲｜第 ${S.t+1} 年</h2><div class="g3"><div class="k"><span>家庭淨資產</span><b class="${nw(S)<0?'neg':'pos'}">${M(nw(S))}</b></div><div class="k"><span>現金</span><b>${M(S.cash)}</b></div><div class="k"><span>投資</span><b>${M(S.invest)}</b></div><div class="k"><span>房貸＋負債</span><b class="${S.debt>0?'neg':''}">${M(S.mort+S.debt)}</b></div><div class="k"><span>累積保費</span><b>${M(S.tot.prem)}</b></div><div class="k"><span>財務韌性</span><b class="${rs.sc<40?'neg':rs.sc<65?'gold':'pos'}">${rs.sc}/100</b></div></div>`;
+ let body='';if(e){const ee=e.pending,pk=S.age;body=`<div class="card ev"><h3 style="margin-top:0" class="gold">${ee.t}</h3><p>${ee.d}</p><p class="mu">舒適度為遊戲化指標，不是醫療評估；自費選項不一定較好，也不代表有保險就該選高價療程。</p>`+ee.o.map((o,i)=>{const r=ev(S,ee,i);return`<button class="opt" onclick="pick(${i})"><b>${o.n}</b><br><span class="mu">${o.x&&o.x.length>2?o.x:''}</span>${o.x&&o.x.length<=2?'':`<br>假設費用 ${M(r.cost)}｜保險假設給付 ${M(r.pay+r.lump+r.dp)}｜家庭自付 ${M(r.oop)}${r.lost?`｜收入損失約 ${M(r.lost)}`:''}${o.c?`｜舒適度 ${o.c}`:''}`}</button>`}).join('')+'</div><div class="dock"><button class="s" onclick="undo()">回到上一年重選</button></div>'}
+ else body=`<div class="dock"><button onclick="adv(1)">下一年（${S.age+1} 歲）</button><button class="s" onclick="adv(5)">快轉 5 年</button><button class="s" onclick="undo()">回上一年</button></div><p class="mu">快轉遇到需要你決定的事件會自動停下。</p>`;
+ return head+body+`<div class="card"><h3 style="margin-top:0">淨資產趨勢</h3>${S.hist.length>1?chart([{n:'淨資產',c:'#3b82f6',d:S.hist}]):'<p class="mu">完成第一年後顯示。</p>'}${l?`<p class="mu">上一年：收入 ${M(l.inc)}｜支出 ${M(l.ex)}（含保費 ${M(l.pr)}）｜現金流 ${M(l.inc-l.ex)}</p>`:''}</div><div class="card"><h3 style="margin-top:0">財務韌性說明</h3>${rs.why.map(x=>`<p class="log">${x}</p>`).join('')}${S.distress?'<p class="neg">已出現現金不足而舉債的財務困境。</p>':''}</div><div class="card"><h3 style="margin-top:0">人生事件紀錄</h3>${S.log.length?S.log.slice(-8).reverse().map(x=>`<div class="log"><b>${x.age} 歲 ${x.t}</b>：${x.o}<br><span class="mu">費用 ${M(x.cost)}｜保險假設給付 ${M(x.pay)}｜自付 ${M(x.oop)}</span></div>`).join(''):'<p class="mu">尚無事件。</p>'}</div><div class="dock"><button class="s" onclick="go('report')">前往第 4 步：結算報告</button></div>`}
+/* 步驟4 */
+function vReport(){const S=G.S;if(!S)return'<button onclick="go(\'setup\')">請先建立家庭</button>';const T=S.tot,rs=resil(S),L=S.legacy||legacy(S),oop=T.oop,top=[...S.log].sort((a,b)=>b.oop-a.oop).slice(0,3),paid=S.log.filter(x=>x.pay>0),un=S.log.filter(x=>x.oop>0.5*x.cost&&x.cost>0);
+ const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+ return`<h2>人生結算報告</h2><p class="mu">${S.dead?`${S.age} 歲時發生主要收入者身故，以下為家庭結算。`:(S.end?'模擬已進行到 85 歲。':`人生模擬尚未結束，目前進行到 ${S.age} 歲，以下為目前狀況。`)}</p><div class="card"><h3 style="margin-top:0">家庭財務結果</h3><table>${row('最終家庭淨資產',M(nw(S)))+row('現金存款',M(S.cash))+row('投資資產',M(S.invest))+row('房產',M(S.house))+row('房貸＋其他負債',M(S.mort+S.debt))+row('累積收入',M(T.inc))+row('累積支出',M(T.exp))}</table>${chart([{n:'淨資產',c:'#3b82f6',d:S.hist}])}</div>
+<div class="card"><h3 style="margin-top:0">保險結果（遊戲假設）</h3><table>${row('累積保費',M(T.prem))+row('保險給付（補償型）',M(T.pay))+row('一次性給付（重疾／失能）',M(T.lump))+row('醫療自付',M(oop.med))+row('重大疾病自付',M(oop.ci))+row('意外自付',M(oop.acc))+row('長照自付',M(oop.ltc))}</table><p class="mu">保險不會支付所有費用；不同險種不可混用，給付不超過遊戲設定上限。</p></div>
+<div class="card"><h3 style="margin-top:0">家庭風險結果</h3><p>財務韌性 <b>${rs.sc}/100</b>。</p>${rs.why.map(x=>`<p class="log">${x}</p>`).join('')}<p class="log">收入中斷損失合計約 ${M(T.lost)}（已扣除失能給付）。</p><p class="log">${S.distress?'曾因現金不足而舉債，緊急預備金不足。':'未出現強迫舉債。'}</p></div>
+<div class="card"><h3 style="margin-top:0">家庭傳承壓力測試（${S.dead?'實際身故':'假設此刻身故'}）</h3><table>${row('資產（現金＋投資＋房＋車）',M(L.assets))+row('負債',M(-L.debts))+row('家庭淨資產（遺產規劃另論）',M(L.estate))+row('假設壽險給付（依受益人，獨立呈現）',M(L.life))+row('家人未來生活資金需求（遊戲假設）',M(-L.need))+row('家庭後續財務缺口／餘裕',`<span class="${L.gap<0?'neg':'pos'}">${M(L.gap)}</span>`)}</table><p class="mu">壽險給付不等於遺產，實際繼承、遺產稅與保險金法律效果須依個案判斷。</p></div>
+<div class="card"><h3 style="margin-top:0">人生決策回顧</h3>${top.length?'<p><b>造成最大自付的事件</b></p>'+top.map(x=>`<p class="log">${x.age} 歲 ${x.t}（${x.o}）：自付 ${M(x.oop)}</p>`).join(''):''}<p><b>發揮保障效果</b></p>${paid.length?paid.slice(0,4).map(x=>`<p class="log">${x.age} 歲 ${x.t}：假設給付 ${M(x.pay)}</p>`).join(''):'<p class="log">沒有事件獲得保險給付。</p>'}<p><b>尚未被準備的風險</b></p>${un.length?un.slice(0,4).map(x=>`<p class="log">${x.age} 歲 ${x.t}：${M(x.oop)} 幾乎由家庭自行承擔</p>`).join(''):'<p class="log">無明顯未被準備的事件。</p>'}</div><div class="dock"><button onclick="go('compare')">比較兩種人生</button><button class="s" onclick="go('setup')">重新設定家庭</button></div>`}
+/* 步驟5 */
+function vCompare(){const S=G.S;if(!S)return'<button onclick="go(\'setup\')">請先建立家庭</button>';const A=runAll(G.p,G.plan,G.seed,G.ans),B=runAll(G.p,JSON.parse(JSON.stringify(NOP)),G.seed,G.ans),la=A.legacy||legacy(A),lb=B.legacy||legacy(B);
+ const r=(n,a,b,hi)=>{const d=a-b;return`<tr><td>${n}</td><td>${M(a)}</td><td>${M(b)}</td><td class="${(hi?d>0:d<0)?'pos':d===0?'':'neg'}">${M(d)}</td></tr>`};
+ return`<h2>同一人生，兩種結局</h2><p class="mu">A：你的保障配置（已計入累積保費）。B：沒有商業保險。兩者使用相同家庭條件、相同事件與相同選擇。</p><div class="card"><table><tr><th></th><th>A 有保障</th><th>B 無保險</th><th>A－B</th></tr>${r('最終淨資產',nw(A),nw(B),1)+r('現金＋投資',A.cash+A.invest,B.cash+B.invest,1)+r('累積保費',A.tot.prem,B.tot.prem,0)+r('保險給付總額',A.tot.pay+A.tot.lump,B.tot.pay+B.tot.lump,1)+r('醫療自付',A.tot.oop.med,B.tot.oop.med,0)+r('重大疾病自付',A.tot.oop.ci,B.tot.oop.ci,0)+r('意外自付',A.tot.oop.acc,B.tot.oop.acc,0)+r('長照自付',A.tot.oop.ltc,B.tot.oop.ltc,0)+r('收入中斷損失',A.tot.lost,B.tot.lost,0)+r('房貸餘額',A.mort,B.mort,0)+r('家庭傳承資金（淨資產＋壽險）',la.estate+la.life,lb.estate+lb.life,1)}</table></div><div class="card">${chart([{n:'A 有保障',c:'#2dd4bf',d:A.hist},{n:'B 無保險',c:'#f4606b',d:B.hist}])}<p>${nw(A)>=nw(B)?'在這組事件下，保障減少了財務衝擊並使最終淨資產較高。':'在這組事件下，保費累積超過了保險給付，最終淨資產較低；但保障的價值在於降低重大風險，而非保證創造更多財富。'}</p><p class="mu">結果取決於事件是否發生。可返回重新模擬，觀察不同事件組合下保障的作用。</p></div><div class="dock"><button onclick="go('report')">返回報告</button><button class="s" onclick="go('plan')">調整保障再玩一次</button><button class="s" onclick="pdf()">下載 PDF 報告</button></div>`}
+if(window.parent!==window){const hb=$('#homeBtn');hb.hidden=false;hb.onclick=()=>parent.postMessage('insight-home','*')}
+boot();draw();
+<\/script></body></html>
+</script>
 
 <script>
 /* ==================================================
@@ -616,10 +725,26 @@ function openPersonality(event){
 }
 
 /* ==================================================
+   家庭人生模擬器（內嵌）
+================================================== */
+function openSimulation(event){
+  if(event)event.preventDefault();
+  hideMainPages();
+  const frame=$("simFrame");
+  if(!frame.dataset.loaded){
+    frame.srcdoc=$("gameSource").textContent.replace(/<\\\/script/g,"</script");
+    frame.dataset.loaded="1";
+  }
+  $("simulationPage").classList.remove("hidden");
+  window.scrollTo({top:0});
+}
+window.addEventListener("message",e=>{
+  if(e.data==="insight-home")goHome();
+});
+
+/* ==================================================
    PERSONALITY TEST
 ================================================== */
-
-/* 四種人格對應的公仔圖片 */
 const personalityMascots={
   planner:"mascot-planner.png",
   family:"mascot-family.png",
@@ -627,7 +752,6 @@ const personalityMascots={
   aware:"mascot-aware.png"
 };
 
-/* 圖片快取：避免每次繪製分享卡都重新載入 */
 const personalityMascotImageCache={};
 
 function loadPersonalityMascot(type){
@@ -962,10 +1086,7 @@ function renderPersonalityResult(){
 
 /* ==================================================
    PERSONALITY SHARE CARD
-   修正：移除公仔背後的半透明白色底框
-   並保留 PNG 原有透明度
 ================================================== */
-
 function drawPersonalityCard(){
   const canvas=$("personalityCanvas");
   if(!canvas)return Promise.resolve(null);
@@ -974,7 +1095,6 @@ function drawPersonalityCard(){
   const main=personalityTypes[personalityMain];
   const secondary=personalityTypes[personalitySecondary];
 
-  /* 清除畫布並繪製分享卡背景 */
   ctx.clearRect(0,0,900,1200);
 
   const gradient=ctx.createLinearGradient(0,0,900,1200);
@@ -1004,12 +1124,6 @@ function drawPersonalityCard(){
   ctx.fillStyle="#9fc8ed";
   ctx.font="bold 24px Arial";
   ctx.fillText("MY PROTECTION PERSONALITY",75,220);
-
-  /*
-    公仔區域：
-    不繪製白色底框、不繪製背景色。
-    讓透明 PNG 直接顯示後方的深藍色分享卡背景。
-  */
 
   ctx.strokeStyle="#8dbce7";
   ctx.lineWidth=2;
@@ -1048,7 +1162,6 @@ function drawPersonalityCard(){
 
   ctx.textAlign="left";
 
-  /* 載入主要人格公仔後再繪製 */
   return loadPersonalityMascot(personalityMain).then(img=>{
     if(!img){
       console.warn("分享卡未能載入公仔圖片");
@@ -1063,7 +1176,6 @@ function drawPersonalityCard(){
     const drawX=(900-drawW)/2;
     const drawY=270+(360-drawH)/2;
 
-    /* 使用 source-over 正常合成，保留 PNG Alpha */
     ctx.save();
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation="source-over";
@@ -1097,7 +1209,6 @@ async function downloadPersonalityCard(){
   const canvas=$("personalityCanvas");
   if(!canvas)return;
 
-  /* 等待圖片完成載入與繪製 */
   await drawPersonalityCard();
 
   canvas.toBlob(blob=>{
@@ -1119,7 +1230,7 @@ async function downloadPersonalityCard(){
 }
 
 /* ==================================================
-   EXISTING INSURANCE ASSESSMENT
+   INSURANCE ASSESSMENT
 ================================================== */
 const categories=["醫療保障","意外保障","壽險保障","重大疾病保障","失能與長照保障","責任與財產風險"];
 
@@ -1420,95 +1531,6 @@ function buildReport(){
 }
 
 function restartAssessment(){startAssessment(currentPath)}
-
-
-/* ==================================================
-   RISK SIMULATION
-================================================== */
-let simulationScenario="illness";
-const simulationDefaults={income:40000,expense:25000,savings:60000,days:30,medical:50000,benefit:0};
-const simulationScenarioLabels={illness:"疾病／住院",accident:"意外受傷",income:"收入中斷"};
-const simulationOptions=[
-  {id:"Pca",name:"病人自控式止痛（PCA）"},
-  {id:"Pain",name:"其他疼痛控制／麻醉相關自費"},
-  {id:"Room",name:"單人／較高隱私病房"},
-  {id:"Material",name:"特殊醫材／耗材差額"},
-  {id:"Rehab",name:"復健／復原相關自費"},
-  {id:"Care",name:"照護／看護服務"}
-];
-function openSimulation(event){
-  if(event)event.preventDefault();
-  hideMainPages();
-  $("simulationPage").classList.remove("hidden");
-  selectSimulationScenario(simulationScenario);
-  calculateSimulation();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function selectSimulationScenario(scenario){
-  if(!simulationScenarioLabels[scenario])return;
-  simulationScenario=scenario;
-  document.querySelectorAll(".simulation-choice").forEach(button=>button.classList.toggle("active",button.dataset.scenario===scenario));
-  const days=$("simDays"),medical=$("simMedical");
-  if(scenario==="illness"){days.value=30;medical.value=50000;}
-  else if(scenario==="accident"){days.value=45;medical.value=30000;}
-  else{days.value=90;medical.value=0;}
-  calculateSimulation();
-}
-function simulationNumber(id){
-  const el=$(id);const value=el?Number(el.value):0;
-  return Number.isFinite(value)&&value>=0?value:0;
-}
-function formatNT(value){return "NT$ "+Math.round(value).toLocaleString("zh-TW");}
-function calculateSimulation(){
-  const income=simulationNumber("simIncome"),expense=simulationNumber("simExpense"),savings=simulationNumber("simSavings");
-  const days=Math.min(3650,simulationNumber("simDays")),medical=simulationNumber("simMedical"),benefit=simulationNumber("simBenefit");
-  const months=days/30,livingCost=expense*months,incomeLoss=income*months;
-  const selected=simulationOptions.filter(o=>$("simOpt"+o.id)?.checked);
-  const selectedCost=selected.reduce((sum,o)=>sum+simulationNumber("simPrice"+o.id),0)+simulationNumber("simOther");
-  const basicTotal=livingCost+medical;
-  const chosenTotal=basicTotal+selectedCost;
-  const appliedBenefit=Math.min(benefit,chosenTotal);
-  const basicGap=Math.max(0,basicTotal-savings);
-  const noBenefitGap=Math.max(0,chosenTotal-savings);
-  const withBenefitGap=Math.max(0,chosenTotal-savings-appliedBenefit);
-  const savingFromAssumption=Math.max(0,noBenefitGap-withBenefitGap);
-  const result=$("simulationResult");if(!result)return;
-  const selectedNames=selected.map(o=>o.name).concat(simulationNumber("simOther")>0?["其他自訂項目"]:[]);
-  const optionRows=selected.map(o=>`<li>${o.name}：${formatNT(simulationNumber("simPrice"+o.id))}</li>`).join("");
-  result.innerHTML=`
-    <div class="kicker">STEP 04 · SIMULATION RESULT</div>
-    <h3>${simulationScenarioLabels[simulationScenario]}｜醫療選擇與費用比較</h3>
-    <div class="simulation-metrics">
-      <div class="simulation-metric"><span>模擬期間必要生活支出</span><strong>${formatNT(livingCost)}</strong></div>
-      <div class="simulation-metric"><span>基本醫療／復原費用</span><strong>${formatNT(medical)}</strong></div>
-      <div class="simulation-metric"><span>所選自費項目合計</span><strong>${formatNT(selectedCost)}</strong></div>
-      <div class="simulation-metric"><span>期間收入減少估計（另列）</span><strong>${formatNT(incomeLoss)}</strong></div>
-      <div class="simulation-metric"><span>可動用存款</span><strong>${formatNT(savings)}</strong></div>
-      <div class="simulation-metric"><span>假設保險給付（計入上限）</span><strong>${formatNT(appliedBenefit)}</strong></div>
-    </div>
-    <div class="sim-explanation"><strong>你選擇納入的項目</strong><br>${selectedNames.length?`<ul style="margin:7px 0 0;padding-left:20px">${optionRows}${simulationNumber("simOther")>0?`<li>其他自訂項目：${formatNT(simulationNumber("simOther"))}</li>`:""}</ul>`:"目前沒有勾選額外自費項目。"}<br>這些項目用途不同：疼痛控制、隱私舒適、醫材或照護不能視為同一種效果。</div>
-    <h3 style="margin-top:22px">同一組醫療選擇，不同財務假設</h3>
-    <div class="sim-compare">
-      <div class="sim-compare-card"><span>基本情境<br>不計入假設保險給付</span><strong>${formatNT(basicGap)}</strong><small>基本費用扣除存款後的資金缺口</small></div>
-      <div class="sim-compare-card"><span>選擇自費項目<br>不計入假設保險給付</span><strong>${formatNT(noBenefitGap)}</strong><small>加入所選自費項目後的資金缺口</small></div>
-      <div class="sim-compare-card"><span>選擇自費項目<br>計入假設保險給付</span><strong>${formatNT(withBenefitGap)}</strong><small>依你輸入的假設給付計算，不代表實際理賠</small></div>
-    </div>
-    <div class="simulation-gap"><span>假設給付帶來的資金缺口差異</span><strong>${formatNT(savingFromAssumption)}</strong><span>這代表在本次輸入條件下，假設給付可減少的資金缺口；並非保證能用於支付上述自費項目。</span></div>
-    <p class="simulation-note">計算方式：模擬期間必要生活支出＋基本醫療費＋所選自費項目－可動用存款－假設保險給付（給付不超過本次總費用）。收入減少估計另行顯示，不重複計入資金缺口。以上僅為簡化試算，未納入所有可能收入、補助、費用與契約限制。</p>
-  `;
-  try{localStorage.setItem("insight_simulation_last",JSON.stringify({scenario:simulationScenario,income,expense,savings,days,medical,benefit,selectedOptions:selectedNames,selectedCost,basicGap,noBenefitGap,withBenefitGap,updatedAt:new Date().toISOString()}));}catch(e){}
-}
-function resetSimulation(){
-  Object.entries(simulationDefaults).forEach(([key,value])=>{const ids={income:"simIncome",expense:"simExpense",savings:"simSavings",days:"simDays",medical:"simMedical",benefit:"simBenefit"};$(ids[key]).value=value;});
-  simulationOptions.forEach(o=>{$("simOpt"+o.id).checked=false;});
-  const prices={Pca:8000,Pain:12000,Room:6000,Material:15000,Rehab:5000,Care:10000};
-  Object.entries(prices).forEach(([id,value])=>$("simPrice"+id).value=value);
-  $("simOther").value=0;
-  simulationScenario="illness";
-  document.querySelectorAll(".simulation-choice").forEach(button=>button.classList.toggle("active",button.dataset.scenario==="illness"));
-  calculateSimulation();
-}
-
 
 /* MODAL */
 function showModal(title,text){
