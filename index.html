@@ -479,7 +479,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
     <div id="resultContent"></div>
     <div class="btn-row">
-      <button class="btn btn-blue" onclick="window.print()">列印／另存 PDF</button>
+      <button class="btn btn-blue" onclick="downloadInsightPDF()">下載 PDF</button>
       <button class="btn btn-light" onclick="restartAssessment()">重新評估</button>
       <button class="btn" onclick="goHome()">回到首頁</button>
     </div>
@@ -678,7 +678,7 @@ function pdf(){const S=G.S;if(!S){toast('請先完成人生模擬');return}const
  y=W(nw(A)>=nw(B)?'在這組事件下，保障減少了財務衝擊，最終淨資產較高。':'在這組事件下，累積保費超過保險給付，最終淨資產較低；保障的價值在於降低重大風險，不保證創造更多財富。',40,y,11,'#111',16)+4;
  W('兩種情境使用相同家庭條件、相同事件與選擇；A 已計入累積保費。所有保費、保額與給付皆為遊戲假設，實際理賠依契約條款、承保範圍、等待期、除外責任、核保及法令判斷；壽險給付不等於遺產。',40,y,9,'#777',13);
  const b64=cv.toDataURL('image/jpeg',.92).split(',')[1],bin=atob(b64),jp=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jp[i]=bin.charCodeAt(i);
- const a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob(jp,1190,1684));a.download='INSIGHT-兩種人生報告.pdf';document.body.appendChild(a);a.click();a.remove();toast('PDF 已下載')}
+ const pdfFile=parent.insightBuildPdfFromJpegs?parent.insightBuildPdfFromJpegs([{width:1190,height:1684,bytes:jp}]):pdfBlob(jp,1190,1684);const pdfUrl=URL.createObjectURL(pdfFile);const a=document.createElement('a');a.href=pdfUrl;a.download='INSIGHT-兩種人生報告.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(pdfUrl),30000);toast('PDF 已直接下載')}
 function exp(){const b=new Blob([JSON.stringify(pack(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='insight-family-life-'+G.sid+'.json';a.click()}
 function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result));save();draw()}catch(e){toast('匯入失敗：'+e.message)}};r.readAsText(f)}
 function rst(){if(!confirm('確定要清除進度並重新開始？'))return;localStorage.removeItem(KEY);G={phase:'lab',p:{...DEF},plan:JSON.parse(JSON.stringify(BASIC)),seed:'s'+Date.now(),ans:{},S:null,sid:'ss'+Date.now(),done:false,doneAt:null,lab:labDef(),forced:[]};draw()}
@@ -1767,6 +1767,101 @@ function buildReport(){
 function restartAssessment(){startAssessment(currentPath)}
 
 /* MODAL */
+/* ==================================================
+   INSIGHT UNIFIED BUILT-IN PDF ENGINE
+   直接由網站產生 PDF，不呼叫瀏覽器列印功能。
+================================================== */
+function insightBuildPdfFromJpegs(images, pageWidth=595, pageHeight=842){
+  const chunks=[], offsets=[]; let length=0;
+  const pushBytes=b=>{chunks.push(b);length+=b.length;};
+  const pushText=t=>pushBytes(new TextEncoder().encode(t));
+  const addObj=(id,fn)=>{offsets[id]=length;pushText(`${id} 0 obj\n`);fn();pushText('endobj\n');};
+  const pageIds=images.map((_,i)=>3+i*3);
+  const totalObjects=2+images.length*3;
+  pushText('%PDF-1.4\n%INSIGHT\n');
+  addObj(1,()=>pushText('<</Type/Catalog/Pages 2 0 R>>\n'));
+  addObj(2,()=>pushText(`<</Type/Pages/Kids[${pageIds.map(id=>id+' 0 R').join(' ')}]/Count ${images.length}>>\n`));
+  images.forEach((img,i)=>{
+    const pageId=3+i*3, imageId=pageId+1, contentId=pageId+2;
+    addObj(pageId,()=>pushText(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pageWidth} ${pageHeight}]/Resources<</XObject<</Im0 ${imageId} 0 R>>>>/Contents ${contentId} 0 R>>\n`));
+    addObj(imageId,()=>{pushText(`<</Type/XObject/Subtype/Image/Width ${img.width}/Height ${img.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.bytes.length}>>\nstream\n`);pushBytes(img.bytes);pushText('\nendstream\n');});
+    const stream=`q ${pageWidth} 0 0 ${pageHeight} 0 0 cm /Im0 Do Q`;
+    addObj(contentId,()=>pushText(`<</Length ${stream.length}>>\nstream\n${stream}\nendstream\n`));
+  });
+  const xref=length;
+  pushText(`xref\n0 ${totalObjects+1}\n0000000000 65535 f \n`);
+  for(let id=1;id<=totalObjects;id++)pushText(String(offsets[id]).padStart(10,'0')+' 00000 n \n');
+  pushText(`trailer\n<</Size ${totalObjects+1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+
+function insightGetStyles(){
+  let css='';
+  for(const sheet of Array.from(document.styleSheets)){
+    try{for(const rule of Array.from(sheet.cssRules||[]))css+=rule.cssText+'\n';}
+    catch(e){/* 跨來源樣式表略過；報告主要樣式來自頁面內嵌 CSS */}
+  }
+  return css;
+}
+
+async function downloadInsightPDF(){
+  const source=$('resultContent');
+  if(!source || !source.innerHTML.trim()){
+    showModal('尚無報告資料','請先完成評估並開啟分析報告，再下載 PDF。');
+    return;
+  }
+  const button=document.querySelector('#resultPage .btn-row .btn-blue');
+  const oldText=button?.textContent;
+  if(button){button.disabled=true;button.textContent='正在產生 PDF…';}
+  let host;
+  try{
+    host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-20000px;top:0;width:794px;background:#ffffff;color:#192638;z-index:-1;overflow:visible;';
+    const style=document.createElement('style');
+    style.textContent=insightGetStyles()+`\nhtml,body{background:#fff!important}.result-export-root{width:794px!important;max-width:794px!important;background:#fff!important;color:#192638!important;padding:0!important;margin:0!important}.result-export-root .result-header{border-radius:0!important}.result-export-root .result-body{box-shadow:none!important}.result-export-root .result-section,.result-export-root .result-item{break-inside:avoid;page-break-inside:avoid}.result-export-root *{animation:none!important;transition:none!important}`;
+    const section=document.createElement('section');
+    section.id='resultPage';section.className='app-page result-export-root';
+    section.appendChild(style);
+    section.style.cssText='display:block!important;position:static!important;visibility:visible!important;width:794px!important;max-width:794px!important;min-height:0!important;padding:0!important;margin:0!important;background:#fff!important;';
+    const wrap=document.createElement('div');wrap.className='app-wrap';wrap.style.cssText='width:794px!important;max-width:794px!important;padding:0!important;margin:0!important;';
+    const clone=source.cloneNode(true);clone.id='resultContent';clone.style.cssText='display:block!important;width:794px!important;max-width:794px!important;background:#fff!important;';
+    wrap.appendChild(clone);section.appendChild(wrap);host.appendChild(section);document.body.appendChild(host);
+    await Promise.all(Array.from(host.querySelectorAll('img')).map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;setTimeout(resolve,2500);} )));
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const width=1190, scale=1.5;
+    const height=Math.max(900,Math.ceil(section.getBoundingClientRect().height*scale));
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><foreignObject x="0" y="0" width="${width}" height="${height}"><xhtml:div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;background:#fff;transform:scale(${scale});transform-origin:top left;">${new XMLSerializer().serializeToString(section)}</xhtml:div></foreignObject></svg>`;
+    const svgBlob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    const svgUrl=URL.createObjectURL(svgBlob);
+    const image=new Image();
+    await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('無法轉換報告版面'));image.src=svgUrl;});
+    const full=document.createElement('canvas');full.width=width;full.height=height;
+    const ctx=full.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(image,0,0,width,height);URL.revokeObjectURL(svgUrl);
+    const pageW=1190,pageH=1684,totalPages=Math.ceil(height/pageH),pages=[];
+    for(let i=0;i<totalPages;i++){
+      const page=document.createElement('canvas');page.width=pageW;page.height=pageH;
+      const pc=page.getContext('2d',{alpha:false});pc.fillStyle='#fff';pc.fillRect(0,0,pageW,pageH);
+      pc.drawImage(full,0,i*pageH,pageW,Math.min(pageH,height-i*pageH),0,0,pageW,Math.min(pageH,height-i*pageH));
+      const blob=await new Promise(resolve=>page.toBlob(resolve,'image/jpeg',0.9));
+      if(!blob)throw new Error('PDF 頁面轉換失敗');
+      pages.push({width:pageW,height:pageH,bytes:new Uint8Array(await blob.arrayBuffer())});
+    }
+    const pdfBlob=insightBuildPdfFromJpegs(pages);
+    const url=URL.createObjectURL(pdfBlob),a=document.createElement('a');
+    const isProfessional=latestReport?.path==='專業分析版';
+    a.href=url;a.download=isProfessional?'INSIGHT-專業保障資料分析報告.pdf':'INSIGHT-保障分析報告.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    if(typeof toast==='function')toast('PDF 已直接下載');
+  }catch(error){
+    console.error('INSIGHT PDF error:',error);
+    showModal('PDF 產生失敗','目前瀏覽器無法完成 PDF 轉換。請使用最新版 Chrome 或 Edge 後再試。');
+  }finally{
+    if(host)host.remove();
+    if(button){button.disabled=false;button.textContent=oldText||'下載 PDF';}
+  }
+}
+
 function showModal(title,text){
   $("modalTitle").textContent=title;
   $("modalText").textContent=text;
