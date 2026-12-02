@@ -578,15 +578,17 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   <iframe class="sim-frame" id="simFrame" title="INSIGHT 家庭人生模擬器"></iframe>
 </section>
 
-<div class="disclaimer">
-  重要聲明：INSIGHT 為保險教育與保障資訊整理平台。本網站內容僅供一般教育及自我檢視參考，不構成個別保險建議、商品推薦或投保邀約。實際保障內容應以保單條款、契約及保險公司正式文件為準。請勿在公開網站輸入身分證字號、完整保單號碼或其他敏感個人資料。
+<div id="homeFooter">
+  <div class="disclaimer">
+    重要聲明：INSIGHT 為保險教育與保障資訊整理平台。本網站內容僅供一般教育及自我檢視參考，不構成個別保險建議、商品推薦或投保邀約。實際保障內容應以保單條款、契約及保險公司正式文件為準。請勿在公開網站輸入身分證字號、完整保單號碼或其他敏感個人資料。
+  </div>
+  <footer>
+    <div class="footer-brand">INSIGHT</div>
+    INSURANCE RESEARCH · YOUR PERSONAL PROTECTION LAB
+    <br><br>KNOW YOUR RISK. UNDERSTAND YOUR PROTECTION.
+    <br><br>© 2026 INSIGHT. FOR EDUCATIONAL PURPOSES.
+  </footer>
 </div>
-<footer>
-  <div class="footer-brand">INSIGHT</div>
-  INSURANCE RESEARCH · YOUR PERSONAL PROTECTION LAB
-  <br><br>KNOW YOUR RISK. UNDERSTAND YOUR PROTECTION.
-  <br><br>© 2026 INSIGHT. FOR EDUCATIONAL PURPOSES.
-</footer>
 
 
 <!-- INSIGHT RISK CENTER -->
@@ -697,7 +699,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
     </div>
     <div class="travel-panel">
       <h3>04｜風險分析與保障檢視</h3>
-      <p class="travel-muted">按下分析後，系統會依目的地、旅遊期間、活動與航班安排，分開檢視飲食飲水、蚊蟲媒介疾病、海外醫療、活動意外、航班及行李等風險，並提供目的地官方健康資訊連結。風險等級是行前注意優先度，不是感染率、事故機率或醫療診斷。</p>
+      <p class="travel-muted">按下分析後，系統會依本次填答產生相對風險提示、保障項目清單、保單條款核對提醒及資料來源。風險等級是規則式篩檢，不是事故機率或醫療診斷。</p>
       <div class="travel-actions">
         <button class="btn btn-blue" type="button" onclick="runTravelAnalysis()">開始旅遊風險分析</button>
         <button class="btn btn-light" type="button" onclick="resetTravelForm()">清除本次資料</button>
@@ -903,7 +905,10 @@ function canvasToJpegBytes(canvas,quality=.92){
   }catch(error){fallback()}
  });
 }
-function pdfBlob(jp,w,h){return window.parent.INSIGHTPDF.createFromJpegPages([jp],w,h)}
+function pdfBlob(jp,w,h){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{parts.push(b);len+=b.length},st=x=>push(enc.encode(x)),ob=(n,fn)=>{offs[n]=len;st(n+' 0 obj\n');fn();st('endobj\n')};
+ st('%PDF-1.4\n');ob(1,()=>st('<</Type/Catalog/Pages 2 0 R>>\n'));ob(2,()=>st('<</Type/Pages/Kids[3 0 R]/Count 1>>\n'));ob(3,()=>st('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\n'));
+ ob(4,()=>{st(`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jp.length}>>\nstream\n`);push(jp);st('\nendstream\n')});
+ const cs='q 595 0 0 842 0 0 cm /I Do Q';ob(5,()=>st(`<</Length ${cs.length}>>\nstream\n${cs}\nendstream\n`));const xr=len;st('xref\n0 6\n0000000000 65535 f \n');for(let n=1;n<6;n++)st(String(offs[n]).padStart(10,'0')+' 00000 n \n');st(`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
 async function pdf(){const S=G.S;if(!S){toast('請先完成人生模擬');return}const A=runAll(G.p,G.plan,G.seed,G.ans),B=runAll(G.p,JSON.parse(JSON.stringify(NOP)),G.seed,G.ans),la=A.legacy||legacy(A),lb=B.legacy||legacy(B),p=G.p,pl=G.plan;
  const rows=[['最終淨資產',nw(A),nw(B),1],['現金＋投資',A.cash+A.invest,B.cash+B.invest,1],['累積保費',A.tot.prem,B.tot.prem,0],['保險給付總額',A.tot.pay+A.tot.lump,B.tot.pay+B.tot.lump,1],['醫療自付',A.tot.oop.med,B.tot.oop.med,0],['重大疾病自付',A.tot.oop.ci,B.tot.oop.ci,0],['意外自付',A.tot.oop.acc,B.tot.oop.acc,0],['長照自付',A.tot.oop.ltc,B.tot.oop.ltc,0],['收入中斷損失',A.tot.lost,B.tot.lost,0],['房貸餘額',A.mort,B.mort,0],['家庭傳承資金（淨資產＋壽險）',la.estate+la.life,lb.estate+lb.life,1]];
  const ins='醫療險：'+(pl.med.on?'每次上限 '+M(pl.med.lim):'無')+'；病房差額：'+(pl.room?'有':'無')+'；自費醫療：'+(pl.self?'有':'無')+'；意外險：'+(pl.acc?M(pl.acc):'無')+'；定期壽險：'+(pl.life?M(pl.life):'無')+'；重大疾病：'+(pl.ci?M(pl.ci):'無')+'；失能月給付：'+(pl.dis?M(pl.dis):'無')+'；長照月給付：'+(pl.ltc?M(pl.ltc):'無');
@@ -920,7 +925,9 @@ async function pdf(){const S=G.S;if(!S){toast('請先完成人生模擬');return
  W('兩種情境使用相同家庭條件、相同事件與選擇；A 已計入累積保費。所有保費、保額與給付皆為遊戲假設，實際理賠依契約條款、承保範圍、等待期、除外責任、核保及法令判斷；壽險給付不等於遺產。',40,y,9,'#777',13);
  try{
   const jp=await canvasToJpegBytes(cv,.92);
-  window.parent.INSIGHTPDF.download(pdfBlob(jp,1190,1684),'INSIGHT-兩種人生報告.pdf');
+  const url=URL.createObjectURL(pdfBlob(jp,1190,1684));
+  const a=document.createElement('a');a.href=url;a.download='INSIGHT-兩種人生報告.pdf';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
   toast('PDF 已下載');
  }catch(error){console.error('家庭人生 PDF 產生失敗',error);toast('PDF 產生失敗：'+(error&&error.message?error.message:'請改用最新版 Chrome 或 Edge'))}
 }
@@ -976,7 +983,7 @@ boot();draw();
 ================================================== */
 const pageIds=[
   "homePage","assessmentPage","questionPage","professionalPage","resultPage",
-  "personalityPage","personalityQuestionPage","personalityResultPage","simulationPage","riskCenterPage","travelPage"
+  "personalityPage","personalityQuestionPage","personalityResultPage","simulationPage","riskCenterPage","travelPage","homeFooter"
 ];
 const $=id=>document.getElementById(id);
 
@@ -988,6 +995,7 @@ function goHome(event,section){
   if(event)event.preventDefault();
   hideMainPages();
   $("homePage").classList.remove("hidden");
+  $("homeFooter").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
   if(section)setTimeout(()=>$(section)?.scrollIntoView({behavior:"smooth"}),100);
 }
@@ -2127,51 +2135,43 @@ function canvasToJpegBytes(canvas,quality=.92){
   }catch(error){fallback()}
  });
 }
-/* INSIGHT 全站統一 PDF 引擎：共用 PDF 組裝與下載流程 */
-const INSIGHTPDF=(()=>{
-  function createFromJpegPages(pageImages,width=1240,height=1754){
-    if(!Array.isArray(pageImages)||!pageImages.length)throw new Error("PDF 沒有可輸出的頁面");
-    const enc=new TextEncoder(),parts=[],offsets=[];let length=0;
-    const push=bytes=>{parts.push(bytes);length+=bytes.length;};
-    const str=value=>push(enc.encode(value));
-    const object=(id,write)=>{offsets[id]=length;str(id+" 0 obj\n");write();str("endobj\n");};
-    const count=2+pageImages.length*3;
-    str("%PDF-1.4\n");
-    object(1,()=>str("<</Type/Catalog/Pages 2 0 R>>\n"));
-    const kids=pageImages.map((_,i)=>(3+i*3)+" 0 R").join(" ");
-    object(2,()=>str(`<</Type/Pages/Kids[${kids}]/Count ${pageImages.length}>>\n`));
-    pageImages.forEach((jpeg,i)=>{
-      const pageId=3+i*3,imageId=pageId+1,contentId=pageId+2;
-      object(pageId,()=>str(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 ${imageId} 0 R>>>>/Contents ${contentId} 0 R>>\n`));
-      object(imageId,()=>{str(`<</Type/XObject/Subtype/Image/Width ${width}/Height ${height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>\nstream\n`);push(jpeg);str("\nendstream\n");});
-      const commands="q 595 0 0 842 0 0 cm /Im0 Do Q";
-      object(contentId,()=>str(`<</Length ${commands.length}>>\nstream\n${commands}\nendstream\n`));
+function assessmentPdfBlob(pageImages){
+  const enc=new TextEncoder(),parts=[],offsets=[];
+  let length=0;
+  const push=bytes=>{parts.push(bytes);length+=bytes.length;};
+  const str=value=>push(enc.encode(value));
+  const object=(id,write)=>{offsets[id]=length;str(id+" 0 obj\n");write();str("endobj\n");};
+  const count=2+pageImages.length*3;
+  str("%PDF-1.4\n");
+  object(1,()=>str("<</Type/Catalog/Pages 2 0 R>>\n"));
+  const kids=pageImages.map((_,i)=>(3+i*3)+" 0 R").join(" ");
+  object(2,()=>str(`<</Type/Pages/Kids[${kids}]/Count ${pageImages.length}>>\n`));
+  pageImages.forEach((jpeg,i)=>{
+    const pageId=3+i*3,imageId=pageId+1,contentId=pageId+2;
+    object(pageId,()=>str(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 ${imageId} 0 R>>>>/Contents ${contentId} 0 R>>\n`));
+    object(imageId,()=>{
+      str(`<</Type/XObject/Subtype/Image/Width 1240/Height 1754/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpeg.length}>>\nstream\n`);
+      push(jpeg);str("\nendstream\n");
     });
-    const xref=length;str(`xref\n0 ${count+1}\n0000000000 65535 f \n`);
-    for(let id=1;id<=count;id++)str(String(offsets[id]).padStart(10,"0")+" 00000 n \n");
-    str(`trailer\n<</Size ${count+1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
-    return new Blob(parts,{type:"application/pdf"});
-  }
-  function download(blob,filename){
-    if(!(blob instanceof Blob)||blob.type!=="application/pdf")throw new Error("PDF 檔案格式不正確");
-    const safeName=String(filename||"INSIGHT_報告.pdf").replace(/[\\/:*?"<>|]/g,"_");
-    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=safeName;
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-  }
-  async function fromCanvases(canvases,{width=1240,height=1754,quality=.92}={}){
-    const pages=await Promise.all(canvases.map(canvas=>canvasToJpegBytes(canvas,quality)));
-    return createFromJpegPages(pages,width,height);
-  }
-  return Object.freeze({createFromJpegPages,download,fromCanvases,version:"1.0.0"});
-})();
-window.INSIGHTPDF=INSIGHTPDF; // 供同源家庭人生模擬器 iframe 共用同一 PDF 引擎
-function assessmentPdfBlob(pageImages){return INSIGHTPDF.createFromJpegPages(pageImages,1240,1754)}
+    const commands="q 595 0 0 842 0 0 cm /Im0 Do Q";
+    object(contentId,()=>str(`<</Length ${commands.length}>>\nstream\n${commands}\nendstream\n`));
+  });
+  const xref=length;
+  str(`xref\n0 ${count+1}\n0000000000 65535 f \n`);
+  for(let id=1;id<=count;id++)str(String(offsets[id]).padStart(10,"0")+" 00000 n \n");
+  str(`trailer\n<</Size ${count+1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:"application/pdf"});
+}
 
 async function downloadAssessmentPDF(){
   try{
     const built=await buildAssessmentPdf(.92);
     if(!built)return;
-    INSIGHTPDF.download(built.blob,built.filename);
+    const url=URL.createObjectURL(built.blob);
+    const link=document.createElement("a");
+    link.href=url;link.download=built.filename;
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
   }catch(error){
     console.error("保障評估 PDF 產生失敗",error);
     showModal("PDF 產生失敗","原因："+(error&&error.message?error.message:"未知錯誤")+"。請使用最新版 Chrome 或 Edge 直接開啟網頁後再試。");
@@ -2515,9 +2515,8 @@ function restartAssessment(){startAssessment(currentPath)}
 ================================================== */
 let latestTravelReport=null;
 const TRAVEL_SOURCES=[
- {name:"衛生福利部疾病管制署－國際旅遊處方箋",url:"https://www.cdc.gov.tw/Internationaltravel/Index/7710?cid=629",note:"依目的國查看疫情、飲食飲水、疫苗、預防藥物及行前健康建議；出發前應再次查閱。"},
- {name:"衛生福利部疾病管制署－出國前注意事項",url:"https://www.cdc.gov.tw/En/Category/MPage/dD0xcwJor_qG8nlP5UiL4g",note:"旅遊型態、特殊活動、飲食衛生及行前健康風險提醒。"},
- {name:"SITA Baggage IT Insights 2025",url:"https://www.sita.aero/about-us/pressroom/news-releases/more-air-passengers-than-ever-with-one-of-the-lowest-rates-of-mishandled-baggage-thanks-to-tech-investments/",note:"2024 年全球行李處理統計；僅作全球備用基準，不代表任何單一機場。"}
+  {name:"衛生福利部疾病管制署－出國前注意事項",url:"https://www.cdc.gov.tw/En/Category/MPage/dD0xcwJor_qG8nlP5UiL4g",note:"旅遊型態、特殊活動、飲食衛生及行前健康風險提醒。"},
+  {name:"SITA Baggage IT Insights 2025",url:"https://www.sita.aero/about-us/pressroom/news-releases/more-air-passengers-than-ever-with-one-of-the-lowest-rates-of-mishandled-baggage-thanks-to-tech-investments/",note:"2024 年全球行李處理統計；僅作全球備用基準，不代表任何單一機場。"}
 ];
 function travelValue(id){return (document.getElementById(id)?.value||"").trim()}
 function travelChecked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
@@ -2527,40 +2526,15 @@ function travelDateDays(start,end){
   const n=Math.round((b-a)/86400000);
   return Number.isFinite(n)&&n>=0?n+1:null;
 }
-const TRAVEL_DESTINATION_PROFILES=[
- {key:"Japan",name:"日本",english:"Japan",aliases:["日本","japan","東京","大阪","京都","北海道","沖繩","札幌","名古屋","福岡"],detail:"請依實際城市、季節及旅遊活動查閱疾管署國別處方箋的最新疫情與健康建議；不同季節及活動可能有不同環境風險。"},
- {key:"South Korea",name:"韓國",english:"South Korea",aliases:["韓國","南韓","south korea","korea","首爾","釜山","濟州島"],detail:"請依實際城市、季節及旅遊活動查閱疾管署國別處方箋的最新疫情與健康建議。"},
- {key:"Thailand",name:"泰國",english:"Thailand",aliases:["泰國","thailand","曼谷","清邁","芭達雅","普吉","蘇美島"],detail:"疾管署國別資訊指出，瘧疾風險主要在部分叢林、丘陵及邊境鄉村地區；曼谷、清邁、芭達雅、蘇美島及普吉島主要觀光／城市區的風險條件不同。"},
- {key:"Vietnam",name:"越南",english:"Vietnam",aliases:["越南","vietnam","河內","胡志明市","峴港","芽莊","富國島","會安"],detail:"疾管署資料指出，瘧疾風險集中於特定偏遠、高原或部分省分；都市中心、紅河三角洲、湄公河三角洲及部分沿海平原地區的風險條件不同，應依實際城市與行程確認。"},
- {key:"Indonesia",name:"印尼",english:"Indonesia",aliases:["印尼","印度尼西亞","indonesia","峇里島","巴里島","雅加達","泗水","龍目島"],detail:"印尼的疾病與預防建議須依實際島嶼、城市及活動地點確認；勿將峇里島、雅加達與偏遠島嶼視為相同風險。"},
- {key:"Philippines",name:"菲律賓",english:"Philippines",aliases:["菲律賓","philippines","馬尼拉","宿霧","長灘島","巴拉望","民答那峨"],detail:"疾管署資料指出，瘧疾風險區包括巴拉望、蘇丹庫達拉及民答那峨部分地區；馬尼拉及其他都市地區的風險條件不同，需按實際目的地核對。"},
- {key:"Malaysia",name:"馬來西亞",english:"Malaysia",aliases:["馬來西亞","malaysia","吉隆坡","檳城","沙巴","亞庇","蘭卡威"],detail:"馬來西亞需依西馬／東馬、城市或自然區域及當期疫情資訊判斷；請查閱疾管署國別頁的最新疫情與預防建議。"},
- {key:"Cambodia",name:"柬埔寨",english:"Cambodia",aliases:["柬埔寨","cambodia","金邊","暹粒","吳哥窟"],detail:"疾管署國別處方箋列有登革熱、日本腦炎、屈公病、瘧疾等健康注意事項，並提醒注意霍亂、傷寒等飲食飲水安全；應依城市、鄉村及活動地點再確認。"},
- {key:"Singapore",name:"新加坡",english:"Singapore",aliases:["新加坡","singapore"],detail:"以新加坡實際城市行程為準；仍應查閱疾管署當期疫情資訊，並遵守一般食物、飲水及防蚊衛生措施。"},
- {key:"Laos",name:"寮國",english:"Laos",aliases:["寮國","老撾","laos","永珍","琅勃拉邦"],detail:"寮國各地區、鄉村活動及交通方式可能影響健康與醫療可近性；請依實際城市及活動查閱疾管署最新國別處方箋。"},
- {key:"Myanmar",name:"緬甸",english:"Myanmar",aliases:["緬甸","myanmar","仰光","曼德勒"],detail:"緬甸需依實際城市、行程區域及出發當期官方旅遊與健康資訊評估；不應以國名推定所有地區相同。"}
-];
-function travelDestinationProfiles(dest){const d=String(dest||"").toLowerCase();return TRAVEL_DESTINATION_PROFILES.filter(p=>p.aliases.some(a=>d.includes(a.toLowerCase())));}
 function travelDestFlags(dest){
- const d=String(dest||"").toLowerCase(),profiles=travelDestinationProfiles(dest);
- return {
-  japan:/日本|東京|大阪|京都|北海道|沖繩|札幌|名古屋|福岡|japan|tokyo|osaka|kyoto|sapporo|fukuoka/.test(d),
-  southeastAsia:/東南亞|泰國|越南|印尼|菲律賓|馬來西亞|新加坡|柬埔寨|寮國|老撾|緬甸|thailand|vietnam|indonesia|philippines|malaysia|singapore|cambodia|laos|myanmar|曼谷|清邁|芭達雅|普吉|河內|胡志明|峇里|巴里|雅加達|馬尼拉|宿霧|吉隆坡|檳城|沙巴|金邊|暹粒|永珍|琅勃拉邦|仰光|曼德勒/.test(d),
-  southAsia:/印度|尼泊爾|孟加拉|斯里蘭卡|巴基斯坦|india|nepal|bangladesh|sri lanka|pakistan/.test(d),
-  highMedical:/美國|加拿大|瑞士|挪威|英國|usa|canada|switzerland|norway|united kingdom/.test(d),profiles
- };
+  const d=dest.toLowerCase();
+  return {
+    japan:/日本|東京|大阪|京都|北海道|沖繩|札幌|名古屋|福岡/.test(d),
+    southeastAsia:/東南亞|泰國|越南|印尼|菲律賓|馬來西亞|新加坡|柬埔寨|寮國|緬甸/.test(d),
+    highMedical:/美國|加拿大|瑞士|挪威|英國/.test(d)
+  };
 }
 function travelLevel(score){return score>=4?"較高":score>=2?"中等":"一般"}
-function buildDestinationHealthSummary(destination,flags){
- const base="https://www.cdc.gov.tw/InternationalTravel/Index/ZkNLTkRxQ0NyQmc5Rk50dmZZZlI2Zz09?keyword=";
- const countrySources=(flags.profiles||[]).map(p=>({name:`疾管署國際旅遊處方箋－${p.name}`,url:base+encodeURIComponent(p.english),note:p.detail}));
- if(!countrySources.length&&destination)countrySources.push({name:`疾管署國際旅遊處方箋－${destination}`,url:base+encodeURIComponent(destination),note:"目前未建立此目的地的本地化規則；請開啟官方國別頁面確認最新疫情、飲食飲水、疫苗及預防建議，資料不足時不推定風險等級。"});
- const foodWaterPriority=(flags.southeastAsia||flags.southAsia)?"較高優先留意":"一般衛生注意";
- const foodWaterNote=(flags.southeastAsia||flags.southAsia)
-  ?"疾管署對東南亞、南亞旅遊提醒注意食物與飲水衛生；建議避免生飲、生食及來源不明的冰塊，優先選擇充分煮熟、現做熱食與密封包裝飲水。這是行前防護優先度，不代表每個國家、城市或餐廳都有相同感染率。"
-  :"目前沒有足夠資料可僅憑目的地名稱判定食源性疾病風險高低；仍應注意手部衛生、食物保存、熟食及安全飲水。";
- return {profiles:flags.profiles||[],countrySources,foodWaterPriority,foodWaterNote,generatedAt:new Date().toLocaleDateString("zh-TW"),destination};
-}
 // 目的地機場行李資料：只接受可追溯至機場／監管機關的統計；不把全球數字冒充機場數字。
 function resolveAirportBaggageData(code){
   const airportCode=String(code||"").trim().toUpperCase();
@@ -2757,18 +2731,11 @@ function runTravelAnalysis(){
   const airportBaggage=resolveAirportBaggageData(destinationAirport);
   const risks=[];let overall=0;
   const addRisk=(name,level,score,why,actions)=>{risks.push({name,level,score,why,actions});overall+=score;};
-  const destinationHealth=buildDestinationHealthSummary(destination,flags);
-  const foodScore=(flags.southeastAsia||flags.southAsia)?3:1;
-  addRisk("目的地飲食與飲水衛生",foodScore>=3?"較高":"一般",foodScore,destinationHealth.foodWaterNote,["優先選擇充分煮熟、現做熱食及衛生條件良好的店家。","飲用密封瓶裝水或確認安全的煮沸水；冰塊與生食來源不明時避免食用。","旅途中若持續不適，應及早尋求當地醫療協助；返國後就醫時告知旅遊史。"]);
-  let vectorScore=flags.southeastAsia?2:flags.southAsia?2:1;
-  const vectorWhy=flags.southeastAsia
-   ?"目的地屬東南亞旅遊區域，疾管署國別資訊可能列出登革熱、屈公病、瘧疾等不同疾病與不同地理範圍；風險會因國家、城市、季節及是否前往鄉村／森林地區而不同，不能用區域平均值代替。"
-   :flags.southAsia?"目的地屬南亞區域，部分國家及地區需留意蚊媒或其他傳染病；應依國別與實際行程查閱疾管署最新資訊。":"依目的地及季節確認蚊蟲、蜱蟲或其他環境暴露風險；目前不以目的地名稱推定特定疾病流行。";
-  if(activities.some(x=>["登山／健行","露營／野外活動","其他特殊活動"].includes(x))&&vectorScore>=2)vectorScore=Math.min(4,vectorScore+1);
-  addRisk("蚊蟲媒介與戶外環境風險",vectorScore>=4?"較高":vectorScore>=2?"中等":"一般",vectorScore,vectorWhy,["依目的地官方資訊確認登革熱、瘧疾、屈公病等疾病的實際流行區域，不要把整個國家視為同一風險。","戶外活動時採取適當防蚊措施，住宿環境留意紗窗、空調及蚊蟲防護。","如需疫苗或預防藥物，應提早向旅遊醫學門診或醫師諮詢，不自行用藥。"]);
-  let health=flags.highMedical?3:1,healthWhy=flags.highMedical?"目的地可能有較高的海外就醫費用，應特別核對海外突發疾病醫療額度、住院費用及醫療轉送安排。":"海外突發疾病與醫療可近性仍需依實際城市、醫療院所及旅程型態確認；目前沒有足夠資料僅憑目的地名稱估算醫療費用。";
+  let health=1,healthWhy="跨國旅遊可能面臨飲食、環境變化及突發疾病等一般健康風險。";
+  if(flags.southeastAsia){health=3;healthWhy="目的地包含東南亞地區，應特別留意飲食與飲水衛生、蚊蟲叮咬及出發前的最新疫情資訊；實際風險依國家、城市與季節而異。";}
+  else if(flags.japan){health=2;healthWhy="目的地包含日本，仍需留意季節性疾病、氣候與活動環境；若前往雪地或戶外地區，應另外核對當地天候及活動風險。";}
   if(days>=15)health=Math.min(4,health+1);
-  addRisk("海外醫療費用與就醫可近性",health>=3?"較高":health===2?"中等":"一般",health,healthWhy,["確認海外突發疾病及意外醫療的承保範圍、每次事故／每日限額與總限額。","確認急診、住院、門診、醫療轉送及返國後治療是否有不同限制。","先查詢目的地主要城市的就醫資訊與緊急聯絡方式。"]);
+  addRisk("海外醫療與突發疾病",health>=3?"較高":health===2?"中等":"一般",health,healthWhy,["確認海外突發疾病及意外醫療的承保範圍、每次事故／每日限額與總限額。","確認急診、住院、門診、醫療轉送及返國後治療是否有不同限制。","出發前查閱疾病管制署目的地最新旅遊健康資訊。"]);
   const activityRisk=activities.some(x=>["滑雪／雪地活動","登山／健行","水上活動","潛水活動","騎乘機車／自行車","其他特殊活動"].includes(x));
   addRisk("意外事故與活動風險",activityRisk?"較高":"一般",activityRisk?4:1,activityRisk?"你勾選了至少一項特殊或戶外活動；不同保單對滑雪、登山、水上活動、潛水、騎乘及競賽可能有不同承保限制。":"目前填答以一般觀光為主，仍需檢視一般意外事故保障及交通事故相關限制。",activityRisk?["逐項確認活動名稱是否屬承保活動，並確認休閒／競賽、專業／非專業及海拔／深度等定義。","確認意外身故、失能、傷害醫療及緊急救援的保障範圍。","若活動被列為除外責任或需加保，不能只依商品名稱推定已承保。"]:["確認意外身故／失能與傷害醫療的保障額度。","確認大眾運輸、租車或其他交通事故是否有額外條件。"]);
   const transferScore=transfer==="需要轉機"?(Number.isFinite(layover)&&layover>0?(layover<90?4:layover<150?3:2):3):(transfer==="尚未確定"?2:1);
@@ -2782,7 +2749,7 @@ function runTravelAnalysis(){
   const high=risks.filter(r=>r.level==="較高").length,medium=risks.filter(r=>r.level==="中等").length;
   const overallLevel=high>=2?"較高":high===1||medium>=3?"中等":"一般";
   const outboundFlight=buildTravelFlightData("outbound"),returnFlight=buildTravelFlightData("return");
-  const report={createdAt:new Date().toLocaleString("zh-TW"),origin,destination,destinationAirport,returnOrigin:travelValue("trReturnOrigin"),returnDestination:travelValue("trReturnDest"),airportBaggage,start,end,days,purpose:travelValue("trPurpose"),companions:travelValue("trCompanions"),transport,bags:travelValue("trBags"),activities,transfer,layover:travelValue("trLayover"),outboundFlight,returnFlight,flight:outboundFlight.flightNo,route:`${origin} → ${destinationAirport}`,flightDate:start,returnDate:end,airline:outboundFlight.airline,risks,overallLevel,high,medium,healthFlags:flags,destinationHealth};
+  const report={createdAt:new Date().toLocaleString("zh-TW"),origin,destination,destinationAirport,returnOrigin:travelValue("trReturnOrigin"),returnDestination:travelValue("trReturnDest"),airportBaggage,start,end,days,purpose:travelValue("trPurpose"),companions:travelValue("trCompanions"),transport,bags:travelValue("trBags"),activities,transfer,layover:travelValue("trLayover"),outboundFlight,returnFlight,flight:outboundFlight.flightNo,route:`${origin} → ${destinationAirport}`,flightDate:start,returnDate:end,airline:outboundFlight.airline,risks,overallLevel,high,medium,healthFlags:flags};
   latestTravelReport=report;
   renderTravelReport(report);
 }
@@ -2805,8 +2772,7 @@ function renderTravelReport(r){
   const baggage=`<div class="travel-alert"><strong>目的地機場行李資料｜${escapeTravelHtml(r.destinationAirport||"尚未指定機場")}</strong><p>${escapeTravelHtml(r.airportBaggage?.note||"尚無機場專屬資料。")}</p><p>目前狀態：${escapeTravelHtml(r.airportBaggage?.level||"待確認")}。本報告不會將全球平均值、旅客申訴數或搜尋量當成該機場的行李遺失率。</p>${r.airportBaggage?.value===null?`<p><strong>全球備用參考：</strong>SITA《Baggage IT Insights 2025》公布 2024 年全球行李處理異常率為每千名旅客 6.3 件；這是全球整體行李處理異常率，包含延誤、損壞及遺失等情形，並非目的地機場遺失率。</p>`:""}</div>`;
   const flightCard=(name,f)=>`${name}：${escapeTravelHtml(f?.flightNo||"未提供")}｜${escapeTravelHtml(f?.airline||"航空公司未填")}｜${escapeTravelHtml(f?.date||"日期未填")}｜${escapeTravelHtml(f?.origin||"")} → ${escapeTravelHtml(f?.destination||"")}｜起飛 ${escapeTravelHtml(f?.departureTime||"未填")}｜抵達 ${escapeTravelHtml(f?.arrivalTime||"未填")}${f?.officialUrl?`｜<a href="${escapeTravelHtml(f.officialUrl)}" target="_blank" rel="noopener">機場官方網站</a>`:""}`;
   const flight=`<h3 style="margin-top:22px">航班資訊與資料可信度</h3><p class="travel-muted">${flightCard("去程",r.outboundFlight)}<br>${flightCard("回程",r.returnFlight)}</p><p class="travel-small">航班資訊由使用者自行查詢官方機場或航空公司網站後提供。INSIGHT 僅協助整理文字與檢查欄位格式，未向航空公司即時驗證航班真實性、訂位狀態、航班異動或準點率；請以航空公司及機場最新公告為準。</p>`;
-  const destinationSources=(r.destinationHealth?.countrySources||[]).map(x=>`<li><a href="${escapeTravelHtml(x.url)}" target="_blank" rel="noopener">${escapeTravelHtml(x.name)}</a>：${escapeTravelHtml(x.note)}</li>`).join("");
-  const sources=`<h3 style="margin-top:22px">資料來源與限制</h3><p class="travel-small">本報告產生日期：${escapeTravelHtml(r.destinationHealth?.generatedAt||"未記錄")}。國別資訊請點選疾管署官方頁面查看最新疫情、疫苗及預防建議；本網站不會將舊資料冒充即時疫情數值。</p><ol class="travel-list">${destinationSources}${TRAVEL_SOURCES.map(x=>`<li><a href="${escapeTravelHtml(x.url)}" target="_blank" rel="noopener">${escapeTravelHtml(x.name)}</a>：${escapeTravelHtml(x.note)}</li>`).join("")}</ol><p class="travel-small">飲食衛生與環境風險等級是行前注意優先度，不是感染機率、醫療診斷或國家安全排名。國內外疫情、城市、季節與個人狀況會改變風險，請以出發前官方最新資料為準。</p>`;
+  const sources=`<h3 style="margin-top:22px">資料來源與限制</h3><ol class="travel-list">${TRAVEL_SOURCES.map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a>：${x.note}</li>`).join("")}</ol><p class="travel-small">風險規則為 INSIGHT 依使用者輸入建立的教育性篩檢，沒有使用即時疫情、外交旅遊警示、個人健康資料或保險公司條款資料。請在出發前再次查閱官方最新資訊。</p>`;
   document.getElementById("trRiskSections").innerHTML=riskHtml+coverHtml+baggage+flight+sources+`<div class="travel-alert"><strong>重要聲明：</strong>本報告僅供一般旅遊風險教育與保險條款檢視參考，不構成保險商品推薦、投保建議、承保確認或理賠認定。實際保障依保單條款、批註、除外責任、等待期間及保險公司正式文件為準。</div>`;
   result.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -2824,7 +2790,7 @@ async function downloadTravelPDF(){
   if(!latestTravelReport){showModal("尚未產生分析","請先完成旅程資料並執行分析。");return;}
   try{
     const built=await buildTravelPdf(latestTravelReport);
-    INSIGHTPDF.download(built,`INSIGHT_TRAVEL_${latestTravelReport.start}.pdf`);
+    const url=URL.createObjectURL(built);const a=document.createElement("a");a.href=url;a.download=`INSIGHT_TRAVEL_${latestTravelReport.start}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
   }catch(error){console.error("旅遊分析 PDF 產生失敗",error);showModal("PDF 產生失敗",(error?.message||"未知錯誤")+"。請使用最新版 Chrome 或 Edge 再試。原本保障分析 PDF 功能不受影響。");}
 }
 async function buildTravelPdf(r){
@@ -2849,12 +2815,8 @@ async function buildTravelPdf(r){
   heading("三、建議核對的保障項目");
   [["海外突發疾病醫療","醫療限額、住院／門診、急診、醫療轉送、既往症及除外條款。"],["意外身故與失能","事故定義、失能等級表、活動除外責任及給付方式。"],["傷害醫療","實支實付或定額、單次上限、自負額及收據要求。"],["旅遊不便保障","班機延誤、取消、改降、行程縮短／更改及等待時數。"],["行李保障","延誤、遺失、損壞、竊盜、單件上限及高價物品除外。"],["個人責任保障","第三人身體傷害／財物損失定義，租車及汽機車事故限制。"],["緊急救援與醫療轉送","指定協助中心、事前通知要求、轉送範圍及額度。"]].forEach(x=>{row(x[0],x[1]);});
   heading("四、航班與行李資料限制");para(`目的地機場：${r.destinationAirport||"未指定"}。${r.airportBaggage?.note||"目前未取得機場專屬行李資料。"} 全球 SITA 統計僅作背景參考，不能當作本機場行李遺失率。航班資料由使用者自行查詢官方機場或航空公司網站後提供；INSIGHT 未即時驗證航班真實性、訂位狀態、異動或準點率。請以航空公司及機場最新公告為準。`);
-  heading("五、目的地國別健康資訊與資料來源");
-  para(`本報告產生日期：${r.destinationHealth?.generatedAt||"未記錄"}。飲食與飲水風險依官方區域性旅遊健康提醒設定為行前注意優先度，不代表感染率。國別疫情、疫苗及預防藥物資訊請以疾管署最新頁面為準。`);
-  (r.destinationHealth?.countrySources||[]).forEach(x=>bullet(x.name+"｜"+x.url+"｜"+x.note));
-  TRAVEL_SOURCES.forEach(x=>{bullet(x.name+"｜"+x.url+"｜"+x.note);});
-  heading("六、重要聲明");para("本報告僅供一般旅遊風險教育與保險條款檢視參考，不構成保險商品推薦、投保建議、承保確認或理賠認定。風險提示依使用者填答及簡化規則產生；國別官方頁面提供最新疫情與健康建議的查詢連結，本網站不即時擷取或保證該頁面的動態數值。風險等級是行前注意優先度，不代表實際感染率或事故機率。航班資料未即時向航空公司驗證，機場行李資料若無專屬官方數據即標示未知。實際保障以保單條款、批註、除外責任、等待期間及保險公司正式文件為準。出發前請查閱政府最新旅遊與健康資訊。");
-
+  heading("五、資料來源");TRAVEL_SOURCES.forEach(x=>{bullet(x.name+"｜"+x.url+"｜"+x.note);});
+  heading("六、重要聲明");para("本報告僅供一般旅遊風險教育與保險條款檢視參考，不構成保險商品推薦、投保建議、承保確認或理賠認定。風險提示依使用者填答及簡化規則產生，未即時連接目的地疫情、旅遊警示、航空公司航班資料或正式保單條款。實際保障以保單條款、批註、除外責任、等待期間及保險公司正式文件為準。出發前請查閱政府最新旅遊與健康資訊。");
   pages.push(canvas);
   pages.forEach((pg,i)=>{const c=pg.getContext("2d");c.fillStyle=C.line;c.fillRect(M,H-FOOT,CW,2);c.font=font(18,false);c.fillStyle=C.muted;c.textAlign="left";c.fillText("INSIGHT｜TRAVEL INSIGHT　僅供教育參考",M,H-FOOT+42);c.textAlign="right";c.fillText(`第 ${i+1} 頁／共 ${pages.length} 頁`,W-M,H-FOOT+42);});
   const jpg=await Promise.all(pages.map(pg=>canvasToJpegBytes(pg,.9)));
