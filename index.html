@@ -514,7 +514,7 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
           <li><strong>蒐集目的：</strong>客服回訪（回覆你的問題、說明報告內容）。</li>
           <li><strong>蒐集資料：</strong>你填寫的稱呼、Gmail、補充說明，以及報告 PDF（內容可能包含收入、負債、保單等資料）。</li>
           <li><strong>保存與利用：</strong>資料透過 Google 服務（Apps Script、Gmail）傳送並儲存於管理者信箱，保存 90 天，期滿刪除；僅用於上述目的，不提供給第三方。</li>
-          <li><strong>你的權利：</strong>可隨時來信 tangalex0726@gmail.com，要求查詢、閱覽、更正、停止使用或刪除你的資料。</li>
+          <li><strong>你的權利：</strong>可隨時來信 insightwork.tw@gmail.com，要求查詢、閱覽、更正、停止使用或刪除你的資料。</li>
           <li><strong>不提供的影響：</strong>不影響下載 PDF 與其他功能，但我們將無法與你進行客服回訪。</li>
         </ul>
       </div>
@@ -2001,7 +2001,7 @@ async function downloadAssessmentPDF(){
 }
 
 /* 同意後傳送報告（Google Apps Script） */
-const REPORT_MAIL_ENDPOINT="https://script.google.com/macros/s/AKfycbzdkMBhRraxy0YG37kHlClCnVprY0FZm1NP6aKSks_BzQReEBRE3eXS0X_ngH4ZFig4/exec";
+const REPORT_MAIL_ENDPOINT="https://script.google.com/macros/s/AKfycbwl4TI4_swjDbgqTxq0ke_mgTwPDvIKYumvNyquoMr4Ah6jyYUXeyuFNtD1F6rHpt3Q/exec";
 let sendingPdf=false,lastSentAt=0;
 function blobToBase64(blob){
   return new Promise((resolve,reject)=>{
