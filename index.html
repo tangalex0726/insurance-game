@@ -100,6 +100,14 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 .send-card input[type=checkbox]{width:20px;height:20px;margin-top:3px;flex:none;cursor:pointer}
 .send-card .send-note{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0 32px}
 .send-card .send-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 0 32px}
+.send-fields{display:grid;gap:12px;margin:16px 0 0 32px;max-width:520px}
+.send-fields label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.send-fields input,.send-fields textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:14px;background:#fff;color:var(--ink)}
+.send-fields input:focus,.send-fields textarea:focus{outline:2px solid #8dbce7;border-color:#8dbce7}
+.send-fields textarea{min-height:76px;resize:vertical}
+.send-privacy{margin:14px 0 0 32px;padding:14px 16px;background:#f5f8fb;border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.9;color:#4b5b6d;max-width:620px}
+.send-privacy strong{color:var(--ink)}
+.send-privacy ul{margin:6px 0 0;padding-left:18px}
 .send-status{font-size:13px;line-height:1.7}
 .send-status.ok{color:#23805a}
 .send-status.err{color:#b4452f}
@@ -492,24 +500,49 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
   <div class="app-wrap">
     <button class="back-link" onclick="backToChoice()">← 返回評估方式</button>
     <div id="resultContent"></div>
-    <div class="btn-row">
-      <button class="btn btn-blue" onclick="downloadAssessmentPDF()">下載保障評估 PDF</button>
-      <button class="btn btn-light" onclick="restartAssessment()">重新評估</button>
-      <button class="btn" onclick="goHome()">回到首頁</button>
-    </div>
     <div class="send-card" id="sendCard">
       <h4>傳送報告給 INSIGHT（選填）</h4>
       <label class="consent">
         <input type="checkbox" id="sendConsent" onchange="updateSendButton()">
-        <span>我同意將本次產生的報告 PDF 傳送給 INSIGHT 管理者，供查看與改善服務使用。我了解報告內容可能包含收入、負債、保單等個人資料。</span>
+        <span>我已閱讀下方「個人資料蒐集告知」，同意將本次產生的報告 PDF，連同我填寫的稱呼與 Gmail，傳送給 INSIGHT 保障研究所，供客服回訪使用。</span>
       </label>
-      <p class="send-note">不勾選也能正常下載 PDF，不影響任何功能。報告會透過 Google 服務寄送。</p>
+      <p class="send-note">不勾選也能正常下載 PDF，不影響任何功能。</p>
+      <div class="send-privacy">
+        <strong>個人資料蒐集告知</strong>
+        <ul>
+          <li><strong>蒐集單位：</strong>INSIGHT 保障研究所</li>
+          <li><strong>蒐集目的：</strong>客服回訪（回覆你的問題、說明報告內容）。</li>
+          <li><strong>蒐集資料：</strong>你填寫的稱呼、Gmail、補充說明，以及報告 PDF（內容可能包含收入、負債、保單等資料）。</li>
+          <li><strong>保存與利用：</strong>資料透過 Google 服務（Apps Script、Gmail）傳送並儲存於管理者信箱，保存 90 天，期滿刪除；僅用於上述目的，不提供給第三方。</li>
+          <li><strong>你的權利：</strong>可隨時來信 tangalex0726@gmail.com，要求查詢、閱覽、更正、停止使用或刪除你的資料。</li>
+          <li><strong>不提供的影響：</strong>不影響下載 PDF 與其他功能，但我們將無法與你進行客服回訪。</li>
+        </ul>
+      </div>
+      <div class="send-fields">
+        <div>
+          <label for="sendName">你的稱呼（必填）</label>
+          <input type="text" id="sendName" maxlength="50" placeholder="例如：王小明" autocomplete="name">
+        </div>
+        <div>
+          <label for="sendContact">你的 Gmail（必填）</label>
+          <input type="email" id="sendContact" maxlength="100" placeholder="例如：name@gmail.com" autocomplete="email" inputmode="email">
+        </div>
+        <div>
+          <label for="sendNote">想補充的事（選填）</label>
+          <textarea id="sendNote" maxlength="500" placeholder="例如：想詢問的問題、方便聯絡的時段（請勿填寫病歷或診斷等健康細節）"></textarea>
+        </div>
+      </div>
       <div class="send-actions">
         <button class="btn" id="sendPdfBtn" onclick="sendAssessmentPDF()" disabled>同意並傳送報告</button>
         <span class="send-status info" id="sendStatus" role="status" aria-live="polite"></span>
       </div>
     </div>
-    <p class="small-note">報告為自我檢視與教育用途，不代表保單理賠認定、保障充足性或個別投保建議。</p>
+    <div class="btn-row" id="resultActions">
+      <button class="btn btn-blue" onclick="downloadAssessmentPDF()">下載保障評估 PDF</button>
+      <button class="btn btn-light" onclick="restartAssessment()">重新評估</button>
+      <button class="btn" onclick="goHome()">回到首頁</button>
+    </div>
+    <p class="small-note">報告為自我檢視與教育用途，不代表保單理賠認定、保障充足性或個別投保建議，內容依你輸入的資料產生，INSIGHT 不保證其完整或正確。</p>
   </div>
 </section>
 
@@ -1998,6 +2031,12 @@ async function sendAssessmentPDF(){
   const consent=$("sendConsent");
   if(!consent||!consent.checked){showModal("請先勾選同意","需要先勾選同意，才能傳送報告。");return;}
   if(!latestReport){showModal("尚未產生報告","請先完成評估並開啟分析報告。");return;}
+  const name=($("sendName")?.value||"").trim();
+  const contact=($("sendContact")?.value||"").trim();
+  const note=($("sendNote")?.value||"").trim();
+  if(!name){setSendStatus("請填寫你的稱呼。","err");$("sendName")?.focus();return;}
+  if(!contact){setSendStatus("請填寫你的 Gmail，讓我們知道如何回覆你。","err");$("sendContact")?.focus();return;}
+  if(!/^[A-Za-z0-9._%+\-]+@gmail\.com$/i.test(contact)){setSendStatus("請輸入正確的 Gmail 地址，例如 name@gmail.com。","err");$("sendContact")?.focus();return;}
   if(sendingPdf)return;
   if(Date.now()-lastSentAt<30000){setSendStatus("剛剛已經傳送過了，請稍候再試。","info");return;}
   sendingPdf=true;updateSendButton();
@@ -2012,7 +2051,7 @@ async function sendAssessmentPDF(){
       method:"POST",
       mode:"no-cors",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({pdfBase64,filename:built.filename})
+      body:JSON.stringify({pdfBase64,filename:built.filename,name,contact,note,reportType:latestReport.path||""})
     });
     lastSentAt=Date.now();
     setSendStatus("已送出，謝謝你的同意。","ok");
@@ -2273,7 +2312,7 @@ async function buildAssessmentPdf(jpegQuality=.92){
     });
   }
 
-  noticeBox("重要聲明","本報告僅供一般保險教育、自我檢視及資料整理參考，不構成個別保險建議、商品推薦或理賠認定。報告內容依本次輸入資料產生，未必已與正式保單文件及實際條款核對。實際保障範圍仍應以保單條款、契約、批註、除外責任、等待期間及保險公司正式文件為準。");
+  noticeBox("重要聲明","本報告僅供一般保險教育、自我檢視及資料整理參考，不構成個別保險建議、商品推薦或理賠認定。報告內容依使用者本次輸入的資料產生，未必已與正式保單文件及實際條款核對，INSIGHT 不保證其完整或正確，亦不就依本報告所作之決定負責。實際保障範圍仍應以保單條款、契約、批註、除外責任、等待期間及保險公司正式文件為準。");
   pages.push(canvas);
 
   // 頁尾：頁碼
