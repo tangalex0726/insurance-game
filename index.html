@@ -2045,20 +2045,36 @@ async function sendAssessmentPDF(){
     const built=await buildAssessmentPdf(.85);
     if(!built)throw new Error("無法產生 PDF");
     const pdfBase64=await blobToBase64(built.blob);
-    // Apps Script 會轉址，瀏覽器的跨網域限制會讓回應無法讀取，
-    // 因此使用 no-cors：請求會正常送出，但無法讀取伺服器回應。
-    await fetch(REPORT_MAIL_ENDPOINT,{
-      method:"POST",
-      mode:"no-cors",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({pdfBase64,filename:built.filename,name,contact,note,reportType:latestReport.path||""})
-    });
+    // 使用 text/plain 屬於「簡單請求」，不會觸發預檢；Apps Script 轉址後可讀取回應。
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),60000);
+    let response;
+    try{
+      response=await fetch(REPORT_MAIL_ENDPOINT,{
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({pdfBase64,filename:built.filename,name,contact,note,reportType:latestReport.path||""}),
+        signal:controller.signal
+      });
+    }finally{
+      clearTimeout(timer);
+    }
+    if(!response.ok)throw new Error("伺服器回應異常（HTTP "+response.status+"）");
+    let result=null;
+    try{result=await response.json();}
+    catch(e){throw new Error("伺服器回應格式不正確，請確認 Apps Script 已重新部署，且「誰可以存取」設為「任何人」");}
+    if(!result||result.ok!==true){
+      throw new Error(result&&result.error?result.error:"伺服器沒有回報成功");
+    }
     lastSentAt=Date.now();
-    setSendStatus("已送出，謝謝你的同意。","ok");
+    setSendStatus("已成功傳送，謝謝你的同意。","ok");
   }catch(error){
     console.error("傳送報告失敗",error);
-    const network=error instanceof TypeError;
-    setSendStatus(network?"無法連線到傳送服務，請檢查網路後再試。你仍可先下載 PDF。":"傳送失敗："+(error&&error.message?error.message:"未知錯誤"),"err");
+    let message;
+    if(error&&error.name==="AbortError")message="傳送逾時，請稍後再試。你仍可先下載 PDF。";
+    else if(error instanceof TypeError)message="無法連線到傳送服務，或無法確認是否送達。請稍後再試；為避免重複寄送，若你不確定，請先下載 PDF 並直接聯絡我們。";
+    else message="傳送失敗："+(error&&error.message?error.message:"未知錯誤");
+    setSendStatus(message,"err");
   }finally{
     sendingPdf=false;updateSendButton();
   }
