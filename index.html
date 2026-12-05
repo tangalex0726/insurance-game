@@ -1669,19 +1669,20 @@ function insightUniqueQuestions(list,alreadyAsked=[]){
 function insightBuildExploreQuestions(){
   const groups=insightSelectedGroups();
   const modules=groups.map(id=>insightGroupModules[id]);
-  const selected=[];
+  const candidates=[];
   const maxModuleQuestions=Math.max(0,28-insightCommonQuestions.length-insightProtectionQuestions.length);
-  // 多身分輪流加入題目，讓每個符合的身分都有被理解的機會。
-  for(let round=0;selected.length<maxModuleQuestions;round++){
-    let added=false;
+  // 先依多身分輪替順序建立完整候選清單，不在這一步套用題數上限。
+  for(let round=0;round<Math.max(0,...modules.map(module=>module?module.length:0));round++){
     for(const module of modules){
-      if(module&&module[round]&&selected.length<maxModuleQuestions){selected.push(module[round]);added=true;}
+      if(module&&module[round])candidates.push(module[round]);
     }
-    if(!added)break;
   }
+  // 先排除共同題與保障準備題已涵蓋的內容，再從有效題目中取滿模組名額。
+  // 因此某題被去重時，後續不重複題目會自動遞補，不會留下空缺。
+  const selected=insightUniqueQuestions(candidates,[...insightCommonQuestions,...insightProtectionQuestions]).slice(0,maxModuleQuestions);
   // 保留完整題目陣列，讓 currentIndex 仍可從共同題數量接續；
   // 共同題只作為已詢問索引，不會在第二階段再次顯示。
-  return insightUniqueQuestions([...insightCommonQuestions,...selected,...insightProtectionQuestions]);
+  return [...insightCommonQuestions,...selected,...insightProtectionQuestions];
 }
 
 function insightEscape(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
