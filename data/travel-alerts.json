@@ -1,7 +1,2332 @@
 {
  "source": "衛生福利部疾病管制署－國際旅遊疫情建議等級表",
  "sourceUrl": "https://data.gov.tw/dataset/10567",
- "updatedAt": null,
- "count": 0,
- "alerts": []
+ "updatedAt": "2026-12-05 19:10",
+ "count": 112,
+ "alerts": [
+  {
+   "iso": "CD",
+   "zh": "剛果民主共和國",
+   "en": "Congo,Democratic Republic of the",
+   "level": 3,
+   "diseases": [
+    {
+     "name": "伊波拉病毒感染",
+     "level": 3,
+     "effective": "2026-05-27",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 2,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "UG",
+   "zh": "烏干達",
+   "en": "Uganda",
+   "level": 3,
+   "diseases": [
+    {
+     "name": "伊波拉病毒感染",
+     "level": 3,
+     "effective": "2026-05-27",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "馬堡病毒出血熱",
+     "level": 1,
+     "effective": "2026-06-30",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CN",
+   "zh": "中國大陸",
+   "en": "China",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "新型A型流感",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-05-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CF",
+   "zh": "中非共和國",
+   "en": "Central African Republic",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SS",
+   "zh": "南蘇丹共和國",
+   "en": "South Sudan,Republic of",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ID",
+   "zh": "印尼",
+   "en": "Indonesia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2025-08-12",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "IN",
+   "zh": "印度",
+   "en": "India",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-03-31",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "立百病毒感染症",
+     "level": 1,
+     "effective": "2026-04-02",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CO",
+   "zh": "哥倫比亞",
+   "en": "Colombia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-11-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CM",
+   "zh": "喀麥隆",
+   "en": "Republic of Cameroon",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2025-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "NG",
+   "zh": "奈及利亞",
+   "en": "Nigeria",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2025-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "拉薩熱",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BD",
+   "zh": "孟加拉",
+   "en": "Bangladesh",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 2,
+     "effective": "2026-04-21",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-09-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "新型A型流感",
+     "level": 1,
+     "effective": "2025-05-19",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "立百病毒感染症",
+     "level": 1,
+     "effective": "2026-04-02",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BR",
+   "zh": "巴西",
+   "en": "Brazil",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 2,
+     "effective": "2026-08-14",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-08-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "新型A型流感",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "茲卡病毒感染症",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GN",
+   "zh": "幾內亞",
+   "en": "Guinea",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "伊波拉病毒感染",
+     "level": 1,
+     "effective": "2025-02-13",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "LK",
+   "zh": "斯里蘭卡",
+   "en": "Sri Lanka",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-04-01",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "TD",
+   "zh": "查德",
+   "en": "Chad",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2025-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "KH",
+   "zh": "柬埔寨",
+   "en": "Cambodia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-09-01",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "拉薩熱",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "新型A型流感",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BO",
+   "zh": "玻利維亞",
+   "en": "Bolivia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 2,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GT",
+   "zh": "瓜地馬拉",
+   "en": "Guatemala",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 2,
+     "effective": "2026-04-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "RW",
+   "zh": "盧安達",
+   "en": "Rwanda",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PE",
+   "zh": "秘魯",
+   "en": "Peru",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "NA",
+   "zh": "納米比亞",
+   "en": "Namibia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-04-14",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "US",
+   "zh": "美國",
+   "en": "USA",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 2,
+     "effective": "2026-11-17",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "新型A型流感",
+     "level": 1,
+     "effective": "2026-05-19",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "KE",
+   "zh": "肯亞",
+   "en": "Kenya",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-08-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-08-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "YE",
+   "zh": "葉門",
+   "en": "Yemen",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "茲卡病毒感染症",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SD",
+   "zh": "蘇丹",
+   "en": "Sudan",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ET",
+   "zh": "衣索比亞",
+   "en": "Ethiopia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "馬堡病毒出血熱",
+     "level": 1,
+     "effective": "2025-11-18",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "VN",
+   "zh": "越南",
+   "en": "Vietnam",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-06-09",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ZW",
+   "zh": "辛巴威",
+   "en": "Zimbabwe",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2025-08-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "AF",
+   "zh": "阿富汗",
+   "en": "Afghanistan",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 2,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "AR",
+   "zh": "阿根廷",
+   "en": "Argentina",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MY",
+   "zh": "馬來西亞",
+   "en": "Malaysia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2026-06-16",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2026-09-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MW",
+   "zh": "馬拉威",
+   "en": "Malawi",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 2,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MG",
+   "zh": "馬達加斯加",
+   "en": "Madagascar",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 2,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "拉薩熱",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "茲卡病毒感染症",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "IL",
+   "zh": "以色列",
+   "en": "Israel",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-11-18",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "IQ",
+   "zh": "伊拉克",
+   "en": "Iraq",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "IR",
+   "zh": "伊朗",
+   "en": "Iran",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BG",
+   "zh": "保加利亞",
+   "en": "Bulgaria",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CG",
+   "zh": "剛果共和國",
+   "en": "Congo,Republic of the",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CA",
+   "zh": "加拿大",
+   "en": "Canada",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ZA",
+   "zh": "南非",
+   "en": "South Africa",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "QA",
+   "zh": "卡達",
+   "en": "Qatar",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "中東呼吸症候群冠狀病毒感染症",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "EC",
+   "zh": "厄瓜多",
+   "en": "Ecuador",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CU",
+   "zh": "古巴",
+   "en": "Cuba",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-10-21",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "KG",
+   "zh": "吉爾吉斯",
+   "en": "Kyrgyzstan",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "KI",
+   "zh": "吉里巴斯",
+   "en": "Kiribati",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "茲卡病毒感染症",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "KZ",
+   "zh": "哈薩克",
+   "en": "Kazakhstan",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CR",
+   "zh": "哥斯大黎加",
+   "en": "Costa Rica",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GE",
+   "zh": "喬治亞共和國",
+   "en": "Georgia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "TR",
+   "zh": "土耳其",
+   "en": "Turkey",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "TZ",
+   "zh": "坦尚尼亞",
+   "en": "Tanzania",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-02-10",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "EG",
+   "zh": "埃及",
+   "en": "Egypt",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "TJ",
+   "zh": "塔吉克",
+   "en": "Tajikistan",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SN",
+   "zh": "塞內加爾",
+   "en": "Senegal",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "新型A型流感",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SC",
+   "zh": "塞席爾",
+   "en": "Seychelles",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "茲卡病毒感染症",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "RS",
+   "zh": "塞爾維亞共和國",
+   "en": "Serbia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MX",
+   "zh": "墨西哥",
+   "en": "Mexico",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "TG",
+   "zh": "多哥",
+   "en": "Togo",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-08-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "DO",
+   "zh": "多明尼加",
+   "en": "Dominican Rep.",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "AO",
+   "zh": "安哥拉",
+   "en": "Angola",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "HN",
+   "zh": "宏都拉斯",
+   "en": "Honduras",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "LA",
+   "zh": "寮國",
+   "en": "Lao People's Dem Rep",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-05-16",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ZM",
+   "zh": "尚比亞",
+   "en": "Zambia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-11-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "NI",
+   "zh": "尼加拉瓜",
+   "en": "Nicaragua",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "NE",
+   "zh": "尼日",
+   "en": "Niger",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "NP",
+   "zh": "尼泊爾",
+   "en": "Nepal",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PK",
+   "zh": "巴基斯坦",
+   "en": "Pakistan",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2026-06-23",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "茲卡病毒感染症",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PG",
+   "zh": "巴布亞紐幾內亞",
+   "en": "Papua New Guinea",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PY",
+   "zh": "巴拉圭共和國",
+   "en": "Paraguay",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PA",
+   "zh": "巴拿馬共和國",
+   "en": "Panama",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BH",
+   "zh": "巴林王國",
+   "en": "Bahrain",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BF",
+   "zh": "布吉納法索",
+   "en": "Burkina Faso",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "DE",
+   "zh": "德國",
+   "en": "Germany",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-03-05",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MA",
+   "zh": "摩洛哥",
+   "en": "Morocco",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SY",
+   "zh": "敘利亞",
+   "en": "Syria",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SG",
+   "zh": "新加坡",
+   "en": "Singapore",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "JP",
+   "zh": "日本",
+   "en": "Japan",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-09-30",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CL",
+   "zh": "智利",
+   "en": "Chile",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MU",
+   "zh": "模里西斯",
+   "en": "Mauritius",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-10-21",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SA",
+   "zh": "沙烏地阿拉伯",
+   "en": "Saudi Arabia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-03-05",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "FR",
+   "zh": "法國",
+   "en": "France",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-10-21",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GF",
+   "zh": "法屬圭亞那",
+   "en": "French Guiana",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "RE",
+   "zh": "法屬留尼旺島",
+   "en": "Réunion",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-10-21",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MQ",
+   "zh": "法屬馬丁尼克島",
+   "en": "Martinique",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "TH",
+   "zh": "泰國",
+   "en": "Thailand",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-05-12",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2025-12-12",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-03-24",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-05-26",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "HT",
+   "zh": "海地",
+   "en": "Haiti",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "霍亂",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "AU",
+   "zh": "澳大利亞",
+   "en": "Australia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "UA",
+   "zh": "烏克蘭",
+   "en": "Ukraine",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-04-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "JM",
+   "zh": "牙買加",
+   "en": "Jamaica",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SL",
+   "zh": "獅子山",
+   "en": "Sierra Leone",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-02-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SB",
+   "zh": "索羅門群島",
+   "en": "Solomon Islands",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-03-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CV",
+   "zh": "維德角",
+   "en": "Cape Verde",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MM",
+   "zh": "緬甸",
+   "en": "Myanmar",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-10-06",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GB",
+   "zh": "英國",
+   "en": "United Kingdom of Great Britain and Northern Ireland",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "NL",
+   "zh": "荷蘭",
+   "en": "Netherlands",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MZ",
+   "zh": "莫三比克",
+   "en": "Mozambique",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PH",
+   "zh": "菲律賓",
+   "en": "Philippines",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-09-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-06-30",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "PT",
+   "zh": "葡萄牙",
+   "en": "Portugal",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MN",
+   "zh": "蒙古",
+   "en": "Mongolia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BI",
+   "zh": "蒲隆地",
+   "en": "Burundi",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-04-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GY",
+   "zh": "蓋亞那共和國",
+   "en": "Guyana",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-03-31",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SR",
+   "zh": "蘇利南",
+   "en": "Suriname",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "屈公病",
+     "level": 1,
+     "effective": "2026-02-24",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ES",
+   "zh": "西班牙",
+   "en": "Spain",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-03-05",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "CI",
+   "zh": "象牙海岸",
+   "en": "Cote d'Ivoire",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-07-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BJ",
+   "zh": "貝南共和國",
+   "en": "Benin,Republic of",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "小兒麻痺症/急性無力肢體麻痺",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "瘧疾",
+     "level": 1,
+     "effective": "2025-06-30",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "BZ",
+   "zh": "貝里斯",
+   "en": "Belize",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-09-01",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "LR",
+   "zh": "賴比瑞亞",
+   "en": "Liberia",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-04-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2026-08-11",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "GH",
+   "zh": "迦納共和國",
+   "en": "Ghana",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2025-06-27",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "AE",
+   "zh": "阿拉伯聯合大公國",
+   "en": "United Arab Emirates",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "KR",
+   "zh": "韓國",
+   "en": "Korea(South Korea)",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-12-01",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "HK",
+   "zh": "香港特別行政區",
+   "en": "Hong Kong SAR",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 1,
+     "effective": "2026-12-04",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "新型A型流感",
+     "level": 1,
+     "effective": "2026-06-16",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ML",
+   "zh": "馬利",
+   "en": "Republic of Mali",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2025-07-22",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "MV",
+   "zh": "馬爾地夫",
+   "en": "Maldives",
+   "level": 1,
+   "diseases": [
+    {
+     "name": "登革熱",
+     "level": 1,
+     "effective": "2026-08-18",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  }
+ ]
 }
