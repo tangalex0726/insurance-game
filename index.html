@@ -2535,6 +2535,7 @@ function restartAssessment(){startAssessment(currentPath)}
 ================================================== */
 let latestTravelReport=null;
 const TRAVEL_SOURCES=[
+  {name:"衛生福利部疾病管制署－國際旅遊疫情建議等級表（政府開放資料）",url:"https://data.gov.tw/dataset/10567",note:"每日更新；本報告的海外疾病風險提示會依此資料調整（資料更新時間見報告內「即時資料狀態」）。"},
   {name:"衛生福利部疾病管制署－出國前注意事項",url:"https://www.cdc.gov.tw/En/Category/MPage/dD0xcwJor_qG8nlP5UiL4g",note:"旅遊型態、特殊活動、飲食衛生及行前健康風險提醒。"},
   {name:"SITA Baggage IT Insights 2025",url:"https://www.sita.aero/about-us/pressroom/news-releases/more-air-passengers-than-ever-with-one-of-the-lowest-rates-of-mishandled-baggage-thanks-to-tech-investments/",note:"2024 年全球行李處理統計；僅作全球備用基準，不代表任何單一機場。"}
 ];
@@ -2546,15 +2547,130 @@ function travelDateDays(start,end){
   const n=Math.round((b-a)/86400000);
   return Number.isFinite(n)&&n>=0?n+1:null;
 }
-function travelDestFlags(dest){
-  const d=dest.toLowerCase();
-  return {
-    japan:/日本|東京|大阪|京都|北海道|沖繩|札幌|名古屋|福岡/.test(d),
-    southeastAsia:/東南亞|泰國|越南|印尼|菲律賓|馬來西亞|新加坡|柬埔寨|寮國|緬甸/.test(d),
-    highMedical:/美國|加拿大|瑞士|挪威|英國/.test(d)
-  };
+// 目的地風險標記：以「國家／城市關鍵字」為主，機場代碼為輔。
+// 關鍵字一律以 includes 比對（已轉小寫），可同時辨識多個目的地（逗號分隔）。
+const TRAVEL_REGION_KEYWORDS={
+  japan:[
+    "日本","東京","大阪","京都","北海道","沖繩","沖縄","札幌","名古屋","福岡","橫濱","横浜","神戶","神户","奈良",
+    "廣島","仙台","熊本","長崎","那霸","九州","四國","箱根","富士山","河口湖","輕井澤","函館","小樽","旭川",
+    "鹿兒島","金澤","新潟","岡山","石垣","宮古島","日光","鎌倉","別府","由布院","黑部","立山","白馬","二世谷",
+    "留壽都","富良野",
+    "japan","tokyo","osaka","kyoto","hokkaido","okinawa","sapporo","nagoya","fukuoka","yokohama","kobe","hiroshima"
+  ],
+  southeastAsia:[
+    "東南亞","泰國","曼谷","清邁","清萊","普吉","蘇美","甲米","芭達雅","芭堤雅","華欣","喀比","合艾",
+    "越南","河內","胡志明","西貢","峴港","會安","芽莊","富國島","下龍","大叻","美奈","頭頓",
+    "印尼","峇里","峇厘","巴厘","巴里島","雅加達","日惹","泗水","龍目島","巴淡島","婆羅洲",
+    "菲律賓","馬尼拉","宿霧","長灘島","薄荷島","巴拉望","克拉克","達沃",
+    "馬來西亞","吉隆坡","檳城","沙巴","亞庇","蘭卡威","馬六甲","古晉","怡保",
+    "新加坡","柬埔寨","金邊","暹粒","吳哥","西哈努克","寮國","永珍","龍坡邦","琅勃拉邦",
+    "緬甸","仰光","曼德勒","蒲甘","汶萊",
+    "thailand","bangkok","chiang mai","phuket","pattaya","vietnam","hanoi","ho chi minh","saigon","da nang","hoi an",
+    "indonesia","bali","jakarta","philippines","manila","cebu","boracay","malaysia","kuala lumpur","penang","kota kinabalu",
+    "singapore","cambodia","siem reap","phnom penh","laos","myanmar","yangon","brunei"
+  ],
+  highMedical:[
+    "美國","洛杉磯","舊金山","紐約","夏威夷","檀香山","西雅圖","芝加哥","拉斯維加斯","波士頓","華盛頓","邁阿密",
+    "奧蘭多","休士頓","達拉斯","亞特蘭大","聖地牙哥","波特蘭","費城","底特律",
+    "加拿大","溫哥華","多倫多","蒙特婁","卡加利","渥太華",
+    "英國","英格蘭","蘇格蘭","威爾斯","倫敦","愛丁堡","曼徹斯特",
+    "瑞士","蘇黎世","日內瓦","琉森","策馬特","因特拉肯",
+    "挪威","奧斯陸","卑爾根","特羅姆瑟",
+    "united states","america","los angeles","san francisco","new york","hawaii","seattle","chicago","las vegas",
+    "canada","vancouver","toronto","united kingdom","england","scotland","london","switzerland","zurich","geneva","norway","oslo"
+  ]
+};
+// 目的地機場代碼對照（僅在使用者沒填目的地文字時作為判斷依據）。
+const TRAVEL_REGION_AIRPORTS={
+  japan:["NRT","HND","KIX","FUK","CTS","NGO"],
+  southeastAsia:["SIN","BKK","DMK","MNL","KUL","HAN","SGN","DAD"],
+  highMedical:["LAX","SFO","JFK","LHR"]
+};
+function travelDestFlags(dest,airportCode){
+  const d=String(dest||"").toLowerCase();
+  const code=String(airportCode||"").trim().toUpperCase();
+  const hit=region=>TRAVEL_REGION_KEYWORDS[region].some(k=>d.includes(k))||(!!code&&TRAVEL_REGION_AIRPORTS[region].includes(code));
+  return {japan:hit("japan"),southeastAsia:hit("southeastAsia"),highMedical:hit("highMedical")};
 }
 function travelLevel(score){return score>=4?"較高":score>=2?"中等":"一般"}
+/* ===== 即時資料：疾管署國際旅遊疫情建議等級 =====
+   由 GitHub Actions 每日更新 data/travel-alerts.json（scripts/update_travel_data.py）。
+   讀取失敗或尚未更新時，自動退回內建規則，功能不受影響。 */
+const TRAVEL_COUNTRIES=[
+  {zh:"日本",en:"Japan",iso:["JP","JPN"],ap:["NRT","HND","KIX","FUK","CTS","NGO"],kw:["日本","東京","大阪","京都","北海道","沖繩","沖縄","札幌","名古屋","福岡","橫濱","横浜","神戶","奈良","廣島","仙台","熊本","長崎","那霸","九州","箱根","japan","tokyo","osaka","kyoto","hokkaido","okinawa"]},
+  {zh:"泰國",en:"Thailand",iso:["TH","THA"],ap:["BKK","DMK"],kw:["泰國","曼谷","清邁","清萊","普吉","蘇美","甲米","芭達雅","芭堤雅","華欣","thailand","bangkok","chiang mai","phuket","pattaya"]},
+  {zh:"越南",en:"Vietnam",iso:["VN","VNM"],ap:["HAN","SGN","DAD"],kw:["越南","河內","胡志明","西貢","峴港","會安","芽莊","富國島","下龍","大叻","vietnam","hanoi","ho chi minh","saigon","da nang"]},
+  {zh:"印尼",en:"Indonesia",iso:["ID","IDN"],ap:[],kw:["印尼","峇里","峇厘","巴厘","巴里島","雅加達","日惹","泗水","龍目島","巴淡島","indonesia","bali","jakarta"]},
+  {zh:"菲律賓",en:"Philippines",iso:["PH","PHL"],ap:["MNL"],kw:["菲律賓","馬尼拉","宿霧","長灘島","薄荷島","巴拉望","克拉克","philippines","manila","cebu","boracay"]},
+  {zh:"馬來西亞",en:"Malaysia",iso:["MY","MYS"],ap:["KUL"],kw:["馬來西亞","吉隆坡","檳城","沙巴","亞庇","蘭卡威","馬六甲","古晉","malaysia","kuala lumpur","penang","kota kinabalu"]},
+  {zh:"新加坡",en:"Singapore",iso:["SG","SGP"],ap:["SIN"],kw:["新加坡","singapore"]},
+  {zh:"柬埔寨",en:"Cambodia",iso:["KH","KHM"],ap:[],kw:["柬埔寨","金邊","暹粒","吳哥","西哈努克","cambodia","siem reap","phnom penh"]},
+  {zh:"寮國",en:"Laos",iso:["LA","LAO"],ap:[],kw:["寮國","永珍","龍坡邦","琅勃拉邦","laos"]},
+  {zh:"緬甸",en:"Myanmar",iso:["MM","MMR"],ap:[],kw:["緬甸","仰光","曼德勒","蒲甘","myanmar","yangon"]},
+  {zh:"汶萊",en:"Brunei",iso:["BN","BRN"],ap:[],kw:["汶萊","brunei"]},
+  {zh:"韓國",en:"South Korea",iso:["KR","KOR"],ap:["ICN","GMP","PUS"],kw:["韓國","首爾","釜山","濟州","仁川","大邱","korea","seoul","busan","jeju"]},
+  {zh:"香港",en:"Hong Kong",iso:["HK","HKG"],ap:["HKG"],kw:["香港","hong kong"]},
+  {zh:"澳門",en:"Macau",iso:["MO","MAC"],ap:[],kw:["澳門","macau"]},
+  {zh:"中國",en:"China",iso:["CN","CHN"],ap:[],kw:["中國","大陸","北京","上海","廣州","深圳","成都","重慶","西安","杭州","廈門","china","beijing","shanghai","guangzhou","shenzhen"]},
+  {zh:"澳洲",en:"Australia",iso:["AU","AUS"],ap:["SYD","MEL"],kw:["澳洲","雪梨","墨爾本","布里斯本","伯斯","黃金海岸","australia","sydney","melbourne"]},
+  {zh:"美國",en:"United States",iso:["US","USA"],ap:["LAX","SFO","JFK"],kw:["美國","洛杉磯","舊金山","紐約","夏威夷","檀香山","西雅圖","芝加哥","拉斯維加斯","波士頓","華盛頓","邁阿密","奧蘭多","休士頓","達拉斯","亞特蘭大","聖地牙哥","波特蘭","費城","底特律","united states","america","los angeles","san francisco","new york","hawaii","seattle","chicago","las vegas"]},
+  {zh:"加拿大",en:"Canada",iso:["CA","CAN"],ap:[],kw:["加拿大","溫哥華","多倫多","蒙特婁","卡加利","渥太華","canada","vancouver","toronto"]},
+  {zh:"英國",en:"United Kingdom",iso:["GB","GBR","UK"],ap:["LHR"],kw:["英國","英格蘭","蘇格蘭","威爾斯","倫敦","愛丁堡","曼徹斯特","united kingdom","england","scotland","london"]},
+  {zh:"法國",en:"France",iso:["FR","FRA"],ap:["CDG"],kw:["法國","巴黎","尼斯","里昂","馬賽","france","paris"]},
+  {zh:"德國",en:"Germany",iso:["DE","DEU"],ap:["FRA"],kw:["德國","法蘭克福","柏林","慕尼黑","漢堡","germany","berlin","munich","frankfurt"]},
+  {zh:"瑞士",en:"Switzerland",iso:["CH","CHE"],ap:[],kw:["瑞士","蘇黎世","日內瓦","琉森","策馬特","因特拉肯","switzerland","zurich","geneva"]},
+  {zh:"挪威",en:"Norway",iso:["NO","NOR"],ap:[],kw:["挪威","奧斯陸","卑爾根","特羅姆瑟","norway","oslo"]}
+];
+let travelLive={status:"loading",updatedAt:null,alerts:[]};
+async function loadTravelLive(){
+  try{
+    const res=await fetch("data/travel-alerts.json",{cache:"no-store"});
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const d=await res.json();
+    if(!d||!Array.isArray(d.alerts)||!d.updatedAt){travelLive={status:"empty",updatedAt:null,alerts:[]};return;}
+    travelLive={status:"ok",updatedAt:d.updatedAt,alerts:d.alerts};
+  }catch(e){travelLive={status:"unavailable",updatedAt:null,alerts:[]};}
+}
+function travelMatchCountries(dest,airportCode){
+  const d=String(dest||"").toLowerCase(),code=String(airportCode||"").trim().toUpperCase();
+  return TRAVEL_COUNTRIES.filter(c=>c.kw.some(k=>d.includes(k))||(!!code&&c.ap.includes(code)));
+}
+function travelLiveLookup(dest,airportCode){
+  const info={status:travelLive.status,updatedAt:travelLive.updatedAt,stale:false,level:0,items:[],countries:[]};
+  if(travelLive.updatedAt){
+    const ts=new Date(String(travelLive.updatedAt).replace(" ","T")+"+08:00").getTime();
+    info.stale=Number.isFinite(ts)&&(Date.now()-ts)/86400000>7;
+  }
+  if(travelLive.status!=="ok")return info;
+  const countries=travelMatchCountries(dest,airportCode);
+  info.countries=countries.map(c=>c.zh);
+  countries.forEach(c=>{
+    travelLive.alerts.filter(a=>{
+      const iso=String(a.iso||"").toUpperCase();
+      return (iso&&c.iso.includes(iso))||(a.zh&&a.zh.includes(c.zh))||(a.en&&String(a.en).toLowerCase()===c.en.toLowerCase());
+    }).forEach(a=>{
+      const ds=a.diseases||[];
+      info.level=Math.max(info.level,Number(a.level)||0);
+      info.items.push({country:c.zh,level:Number(a.level)||0,diseases:ds.map(x=>x.name).filter(Boolean).join("、"),effective:ds.map(x=>x.effective).filter(Boolean).sort().pop()||""});
+    });
+  });
+  return info;
+}
+const TRAVEL_LIVE_LEVEL_NAME={1:"第 1 級（注意）",2:"第 2 級（警示）",3:"第 3 級（警告）"};
+function travelLiveText(live){
+  return live.items.map(x=>`${x.country}：疾管署旅遊疫情建議${TRAVEL_LIVE_LEVEL_NAME[x.level]||("等級 "+x.level)}${x.diseases?"，相關疾病："+x.diseases:""}${x.effective?"（最新通報 "+x.effective+"）":""}`).join("；");
+}
+function travelLiveStatusText(r){
+  const l=r&&r.live;
+  if(!l||l.status!=="ok"){
+    return "即時資料：尚未取得（"+(l&&l.status==="empty"?"每日更新程式尚未執行":"讀取失敗或使用本機開啟")+"），本次海外疾病風險使用內建規則評分。";
+  }
+  let s="即時資料：疾管署國際旅遊疫情建議等級｜資料更新時間 "+l.updatedAt+(l.stale?"（已超過 7 天未更新，資料可能過期，請以疾管署官網為準）":"")+"。";
+  if(!l.countries.length)s+="無法從目的地文字判斷國家，未套用即時資料；請在目的地欄位填寫國家或城市名稱。";
+  else if(!l.items.length)s+="已辨識目的地為「"+l.countries.join("、")+"」，疾管署目前沒有針對該地區發布旅遊疫情建議等級；這不代表沒有健康風險。";
+  else s+="已套用："+l.items.map(x=>x.country+" "+(TRAVEL_LIVE_LEVEL_NAME[x.level]||x.level)).join("、")+"。";
+  return s;
+}
 // 目的地機場行李資料：只接受可追溯至機場／監管機關的統計；不把全球數字冒充機場數字。
 function resolveAirportBaggageData(code){
   const airportCode=String(code||"").trim().toUpperCase();
@@ -2738,6 +2854,7 @@ function buildTravelFlightData(direction){
   return {flightNo:travelValue(p+"FlightNo"),airline:travelValue(p+"Airline"),departureTime:travelValue(p+"DepartureTime"),arrivalTime:travelValue(p+"ArrivalTime"),date:travelValue(direction==="outbound"?"trStart":"trEnd"),origin,destination,officialUrl:TRAVEL_AIRPORT_OFFICIAL[origin]?.url||"",source:"使用者查詢官方網站後提供；INSIGHT 未即時驗證"};
 }
 updateTravelOfficialLinks();
+loadTravelLive();
 function runTravelAnalysis(){
   const origin=travelValue("trOrigin"),destination=travelValue("trDest")||document.getElementById("trDestAirport").selectedOptions[0].textContent,destinationAirport=travelValue("trDestAirport").toUpperCase(),start=travelValue("trStart"),end=travelValue("trEnd");
   if(!destination||!start||!end){showModal("資料尚未填完整","請至少填寫目的地、出發日期及回程日期，才能進行分析。");return;}
@@ -2747,13 +2864,15 @@ function runTravelAnalysis(){
   const flightNoPattern=/^[A-Z0-9]{2,3}\s?-?\s?\d{2,4}[A-Z]?$/i;
   if(outboundNo&&!flightNoPattern.test(outboundNo)){showModal("去程航班編號格式需確認","請檢查去程航班編號，例如 BR198、CI100；若格式特殊，請確認後再輸入。");return;}
   if(returnNo&&!flightNoPattern.test(returnNo)){showModal("回程航班編號格式需確認","請檢查回程航班編號，例如 BR197、CI101；若格式特殊，請確認後再輸入。");return;}
-  const activities=travelChecked("trActivity"),transfer=travelValue("trTransfer"),layover=Number(travelValue("trLayover")),transport=travelValue("trTransport"),flags=travelDestFlags(destination);
+  const activities=travelChecked("trActivity"),transfer=travelValue("trTransfer"),layover=Number(travelValue("trLayover")),transport=travelValue("trTransport"),flags=travelDestFlags(destination,travelValue("trDest")?"":destinationAirport);
   const airportBaggage=resolveAirportBaggageData(destinationAirport);
   const risks=[];let overall=0;
   const addRisk=(name,level,score,why,actions)=>{risks.push({name,level,score,why,actions});overall+=score;};
   let health=1,healthWhy="跨國旅遊可能面臨飲食、環境變化及突發疾病等一般健康風險。";
   if(flags.southeastAsia){health=3;healthWhy="目的地包含東南亞地區，應特別留意飲食與飲水衛生、蚊蟲叮咬及出發前的最新疫情資訊；實際風險依國家、城市與季節而異。";}
   else if(flags.japan){health=2;healthWhy="目的地包含日本，仍需留意季節性疾病、氣候與活動環境；若前往雪地或戶外地區，應另外核對當地天候及活動風險。";}
+  const live=travelLiveLookup(destination,travelValue("trDest")?"":destinationAirport);
+  if(live.items.length){const liveScore=Math.min(4,1+live.level);if(liveScore>health)health=liveScore;healthWhy=travelLiveText(live)+"。"+healthWhy;}
   if(days>=15)health=Math.min(4,health+1);
   addRisk("海外醫療與突發疾病",health>=3?"較高":health===2?"中等":"一般",health,healthWhy,["確認海外突發疾病及意外醫療的承保範圍、每次事故／每日限額與總限額。","確認急診、住院、門診、醫療轉送及返國後治療是否有不同限制。","出發前查閱疾病管制署目的地最新旅遊健康資訊。"]);
   const activityRisk=activities.some(x=>["滑雪／雪地活動","登山／健行","水上活動","潛水活動","騎乘機車／自行車","其他特殊活動"].includes(x));
@@ -2770,7 +2889,7 @@ function runTravelAnalysis(){
   const overallLevel=high>=2?"較高":high===1||medium>=3?"中等":"一般";
   const outboundFlight=buildTravelFlightData("outbound"),returnFlight=buildTravelFlightData("return");
   const report={createdAt:new Date().toLocaleString("zh-TW"),origin,destination,destinationAirport,returnOrigin:travelValue("trReturnOrigin"),returnDestination:travelValue("trReturnDest"),airportBaggage,start,end,days,purpose:travelValue("trPurpose"),companions:travelValue("trCompanions"),transport,bags:travelValue("trBags"),activities,transfer,layover:travelValue("trLayover"),outboundFlight,returnFlight,flight:outboundFlight.flightNo,route:`${origin} → ${destinationAirport}`,flightDate:start,returnDate:end,airline:outboundFlight.airline,risks,overallLevel,high,medium,healthFlags:flags};
-  latestTravelReport=report;
+  report.live=live;latestTravelReport=report;
   renderTravelReport(report);
 }
 function renderTravelReport(r){
@@ -2793,7 +2912,7 @@ function renderTravelReport(r){
   const flightCard=(name,f)=>`${name}：${escapeTravelHtml(f?.flightNo||"未提供")}｜${escapeTravelHtml(f?.airline||"航空公司未填")}｜${escapeTravelHtml(f?.date||"日期未填")}｜${escapeTravelHtml(f?.origin||"")} → ${escapeTravelHtml(f?.destination||"")}｜起飛 ${escapeTravelHtml(f?.departureTime||"未填")}｜抵達 ${escapeTravelHtml(f?.arrivalTime||"未填")}${f?.officialUrl?`｜<a href="${escapeTravelHtml(f.officialUrl)}" target="_blank" rel="noopener">機場官方網站</a>`:""}`;
   const flight=`<h3 style="margin-top:22px">航班資訊與資料可信度</h3><p class="travel-muted">${flightCard("去程",r.outboundFlight)}<br>${flightCard("回程",r.returnFlight)}</p><p class="travel-small">航班資訊由使用者自行查詢官方機場或航空公司網站後提供。INSIGHT 僅協助整理文字與檢查欄位格式，未向航空公司即時驗證航班真實性、訂位狀態、航班異動或準點率；請以航空公司及機場最新公告為準。</p>`;
   const sources=`<h3 style="margin-top:22px">資料來源與限制</h3><ol class="travel-list">${TRAVEL_SOURCES.map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a>：${x.note}</li>`).join("")}</ol><p class="travel-small">風險規則為 INSIGHT 依使用者輸入建立的教育性篩檢，沒有使用即時疫情、外交旅遊警示、個人健康資料或保險公司條款資料。請在出發前再次查閱官方最新資訊。</p>`;
-  document.getElementById("trRiskSections").innerHTML=riskHtml+coverHtml+baggage+flight+sources+`<div class="travel-alert"><strong>重要聲明：</strong>本報告僅供一般旅遊風險教育與保險條款檢視參考，不構成保險商品推薦、投保建議、承保確認或理賠認定。實際保障依保單條款、批註、除外責任、等待期間及保險公司正式文件為準。</div>`;
+  document.getElementById("trRiskSections").innerHTML=riskHtml+coverHtml+baggage+flight+`<div class="travel-alert"><strong>即時資料狀態</strong><p>${escapeTravelHtml(travelLiveStatusText(r))}</p></div>`+sources+`<div class="travel-alert"><strong>重要聲明：</strong>本報告僅供一般旅遊風險教育與保險條款檢視參考，不構成保險商品推薦、投保建議、承保確認或理賠認定。實際保障依保單條款、批註、除外責任、等待期間及保險公司正式文件為準。</div>`;
   result.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function escapeTravelHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -2835,7 +2954,7 @@ async function buildTravelPdf(r){
   heading("三、建議核對的保障項目");
   [["海外突發疾病醫療","醫療限額、住院／門診、急診、醫療轉送、既往症及除外條款。"],["意外身故與失能","事故定義、失能等級表、活動除外責任及給付方式。"],["傷害醫療","實支實付或定額、單次上限、自負額及收據要求。"],["旅遊不便保障","班機延誤、取消、改降、行程縮短／更改及等待時數。"],["行李保障","延誤、遺失、損壞、竊盜、單件上限及高價物品除外。"],["個人責任保障","第三人身體傷害／財物損失定義，租車及汽機車事故限制。"],["緊急救援與醫療轉送","指定協助中心、事前通知要求、轉送範圍及額度。"]].forEach(x=>{row(x[0],x[1]);});
   heading("四、航班與行李資料限制");para(`目的地機場：${r.destinationAirport||"未指定"}。${r.airportBaggage?.note||"目前未取得機場專屬行李資料。"} 全球 SITA 統計僅作背景參考，不能當作本機場行李遺失率。航班資料由使用者自行查詢官方機場或航空公司網站後提供；INSIGHT 未即時驗證航班真實性、訂位狀態、異動或準點率。請以航空公司及機場最新公告為準。`);
-  heading("五、資料來源");TRAVEL_SOURCES.forEach(x=>{bullet(x.name+"｜"+x.url+"｜"+x.note);});
+  para(travelLiveStatusText(r));heading("五、資料來源");TRAVEL_SOURCES.forEach(x=>{bullet(x.name+"｜"+x.url+"｜"+x.note);});
   heading("六、重要聲明");para("本報告僅供一般旅遊風險教育與保險條款檢視參考，不構成保險商品推薦、投保建議、承保確認或理賠認定。風險提示依使用者填答及簡化規則產生，未即時連接目的地疫情、旅遊警示、航空公司航班資料或正式保單條款。實際保障以保單條款、批註、除外責任、等待期間及保險公司正式文件為準。出發前請查閱政府最新旅遊與健康資訊。");
   pages.push(canvas);
   pages.forEach((pg,i)=>{const c=pg.getContext("2d");c.fillStyle=C.line;c.fillRect(M,H-FOOT,CW,2);c.font=font(18,false);c.fillStyle=C.muted;c.textAlign="left";c.fillText("INSIGHT｜TRAVEL INSIGHT　僅供教育參考",M,H-FOOT+42);c.textAlign="right";c.fillText(`第 ${i+1} 頁／共 ${pages.length} 頁`,W-M,H-FOOT+42);});
