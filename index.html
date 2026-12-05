@@ -1566,7 +1566,7 @@ const insightCommonQuestions=[
   {id:"C02",purpose:"work-status",category:"ABOUT YOU",title:"你目前的工作狀態比較接近哪一種？",help:"選擇最接近目前情況的一項即可。",key:"workType",type:"radio",options:[["student","學生"],["employee","一般受雇工作者"],["manager","主管或管理職"],["self","自由工作者／自營工作者"],["business","企業經營者"],["homemaker","家庭照顧者"],["retired","已退休"],["unemployed","目前沒有工作"],["other","其他"],["unknown","不方便回答"]]},
   {id:"C03",purpose:"family-status",category:"ABOUT YOU",title:"你目前的家庭或感情狀態？",help:"依照目前生活情況回答即可，沒有標準答案。",key:"familyStatus",type:"radio",options:[["single","單身"],["dating","穩定交往中／正在規劃未來"],["married","已婚"],["marriedKids","已婚且有子女"],["singleParent","單親家庭"],["other","其他"],["unknown","不方便回答"]]},
   {id:"C04",purpose:"income-dependents",category:"FAMILY & RESPONSIBILITY",title:"目前是否有人需要依靠你的收入生活？",help:"例如父母、伴侶、子女或其他家人；不確定也可以跳過。",key:"dependents",type:"radio",options:[["yes","有，而且主要依靠我的收入"],["partial","有，但家人也有其他收入來源"],["no","目前沒有"],["unknown","不確定／不方便回答"]]},
-  {id:"C05",purpose:"family-roles",category:"FAMILY & RESPONSIBILITY",title:"目前生活中，你會照顧或協助哪些家人？",help:"以下可以複選；如果目前沒有相關責任，可選「目前沒有」。",key:"familyRoles",type:"multi",options:[["spouse","配偶／伴侶"],["children","子女"],["parents","父母"],["grandparents","祖父母"],["other","其他家人"],["none","目前沒有"],["unknown","不方便回答"]]},
+  {id:"C05",dedupeGroup:"family-support-members",purpose:"family-roles",category:"FAMILY & RESPONSIBILITY",title:"目前生活中，你會照顧或協助哪些家人？",help:"以下可以複選；如果目前沒有相關責任，可選「目前沒有」。",key:"familyRoles",type:"multi",options:[["spouse","配偶／伴侶"],["children","子女"],["parents","父母"],["grandparents","祖父母"],["other","其他家人"],["none","目前沒有"],["unknown","不方便回答"]]},
   {id:"C06",purpose:"financial-commitments",category:"FINANCIAL LIFE",title:"目前有哪些固定或長期財務負擔？",help:"可以複選；不需要填寫實際金額。",key:"financialLoad",type:"multi",options:[["mortgage","房屋貸款／房租"],["carLoan","車貸"],["otherDebt","其他貸款或分期"],["education","子女教育費"],["careCost","家庭照顧支出"],["insurance","保險費"],["none","目前沒有"],["unknown","不方便回答"]]},
   {id:"C07",purpose:"income-pattern",category:"FINANCIAL LIFE",title:"你的收入型態比較接近哪一種？",help:"只用來理解收入是否固定，不需要提供收入金額。",key:"incomeType",type:"radio",options:[["fixed","固定薪資"],["mixed","固定收入加額外收入"],["business","營業收入"],["freelance","接案／按工作量計酬"],["variable","收入每月有明顯變動"],["none","目前沒有固定收入"],["unknown","不方便回答"]]},
   {id:"C08",purpose:"life-priorities",category:"FUTURE & GOALS",title:"現階段你最重視哪些人生目標？",help:"可以選擇多個最符合你目前想法的方向。",key:"priority",type:"multi",options:[["income","增加收入"],["family","建立或照顧家庭"],["children","子女教育"],["career","事業與職涯發展"],["assets","累積資產"],["retirement","退休準備"],["quality","生活品質與個人興趣"],["other","其他"]]}
@@ -1590,7 +1590,7 @@ const insightGroupModules={
     {id:"F06",purpose:"family-goals",category:"BUILDING A FAMILY",title:"你們最希望優先完成哪些家庭目標？",help:"可以複選。",key:"familyGoals",type:"multi",options:[["home","購屋或改善居住環境"],["saving","建立家庭儲蓄"],["children","育兒或教育安排"],["career","工作與生活平衡"],["travel","旅行與共同生活體驗"],["retire","長期與退休準備"],["other","其他"]]}
   ],
   G03:[
-    {id:"R01",purpose:"family-support-members",category:"FAMILY RESPONSIBILITY",title:"目前你主要協助哪些家人的生活或照顧安排？",help:"可以複選。",key:"supportMembers",type:"multi",options:[["children","子女"],["parents","父母"],["grandparents","祖父母"],["spouse","配偶／伴侶"],["siblings","兄弟姊妹"],["other","其他家人"]]},
+    {id:"R01",dedupeGroup:"family-support-members",purpose:"family-support-members",category:"FAMILY RESPONSIBILITY",title:"目前你主要協助哪些家人的生活或照顧安排？",help:"可以複選。",key:"supportMembers",type:"multi",options:[["children","子女"],["parents","父母"],["grandparents","祖父母"],["spouse","配偶／伴侶"],["siblings","兄弟姊妹"],["other","其他家人"]]},
     {id:"R02",purpose:"family-expense-types",category:"FAMILY RESPONSIBILITY",title:"家庭固定支出通常包含哪些項目？",help:"可以複選。",key:"familyExpenses",type:"multi",options:[["daily","日常生活費"],["housing","房租／房貸"],["education","教育費"],["medical","醫療或照顧費"],["transport","交通費"],["insurance","保險費"],["other","其他"]]},
     {id:"R03",purpose:"family-care-tasks",category:"FAMILY RESPONSIBILITY",title:"你平常會參與哪些家庭照顧或安排？",help:"可以複選。",key:"careTasks",type:"multi",options:[["daily","日常生活照顧"],["medical","陪同就醫或醫療安排"],["finance","家庭經濟支援"],["education","子女教育安排"],["housework","家務與生活管理"],["coordination","協調其他家人或照顧資源"],["other","其他"]]},
     {id:"R04",purpose:"family-backup-resources",category:"FAMILY RESPONSIBILITY",title:"如果家庭主要收入暫時減少，目前有哪些資源可以協助？",help:"可以複選。",key:"familyBackup",type:"multi",options:[["otherIncome","其他家庭收入"],["savings","個人或家庭存款"],["emergency","緊急預備金"],["family","其他家人支援"],["social","可申請的社會資源"],["none","目前沒有特別安排"],["unknown","不確定"]]},
@@ -1639,12 +1639,29 @@ function insightSelectedGroups(){
   return [...new Set(groups)];
 }
 
-function insightUniqueQuestions(list){
-  const seen=new Set();
+function insightUniqueQuestions(list,alreadyAsked=[]){
+  // 以題目 ID、purpose、資料 key 及人工指定的 dedupeGroup 多層辨識。
+  // key 相同代表寫入同一份答案資料，不應要求使用者再次回答。
+  const seenIds=new Set();
+  const seenPurposes=new Set();
+  const seenKeys=new Set();
+  const seenGroups=new Set();
+  const mark=(q)=>{
+    if(!q)return;
+    if(q.id)seenIds.add(q.id);
+    if(q.purpose)seenPurposes.add(q.purpose);
+    if(q.key)seenKeys.add(q.key);
+    if(q.dedupeGroup)seenGroups.add(q.dedupeGroup);
+  };
+  alreadyAsked.forEach(mark);
   return list.filter(q=>{
-    const token=q.purpose||q.id;
-    if(seen.has(token))return false;
-    seen.add(token);
+    if(!q)return false;
+    const duplicate=(q.id&&seenIds.has(q.id))||
+      (q.purpose&&seenPurposes.has(q.purpose))||
+      (q.key&&seenKeys.has(q.key))||
+      (q.dedupeGroup&&seenGroups.has(q.dedupeGroup));
+    if(duplicate)return false;
+    mark(q);
     return true;
   });
 }
@@ -1662,6 +1679,8 @@ function insightBuildExploreQuestions(){
     }
     if(!added)break;
   }
+  // 保留完整題目陣列，讓 currentIndex 仍可從共同題數量接續；
+  // 共同題只作為已詢問索引，不會在第二階段再次顯示。
   return insightUniqueQuestions([...insightCommonQuestions,...selected,...insightProtectionQuestions]);
 }
 
