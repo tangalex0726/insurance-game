@@ -287,6 +287,20 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
 @media(max-width:800px){.risk-center-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.risk-center-grid{grid-template-columns:1fr}.risk-center-hero{padding:26px 20px}}
 @media(max-width:700px){.travel-grid{grid-template-columns:1fr}.travel-hero{padding:26px 20px}.travel-panel{padding:18px}.travel-kpis{grid-template-columns:1fr}.travel-table th,.travel-table td{font-size:11px;padding:8px 5px}}
+
+/* HOME INSIGHT */
+.home-insight-page{min-height:calc(100vh - 76px);background:#f5f7fa;padding:38px 18px 80px}
+.home-insight-inner{max-width:1000px;margin:auto}
+.home-insight-hero{background:linear-gradient(120deg,#10243a,#1b4264);color:#fff;padding:34px;border-radius:9px;margin:18px 0 22px}
+.home-insight-hero .kicker{color:#a9cbed}.home-insight-hero h1{font-size:clamp(28px,4vw,40px);margin:12px 0}.home-insight-hero p{color:#d1dce7;line-height:1.9;max-width:760px;font-size:13px}
+.home-stepbar{display:flex;gap:7px;margin:18px 0 22px}.home-stepbar span{height:5px;background:#dce4ec;border-radius:20px;flex:1}.home-stepbar span.done{background:#6e9fc9}
+.home-step-meta{display:flex;justify-content:space-between;gap:12px;color:#718397;font-size:12px;margin-bottom:10px}
+.home-card{background:#fff;border:1px solid #dfe6ee;border-radius:9px;padding:24px;margin:14px 0;box-shadow:0 5px 20px #14263a08}
+.home-card h3{margin:0 0 7px;color:#17324d;font-size:18px}.home-muted{font-size:12px;color:#718397;line-height:1.85}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.home-field{display:flex;flex-direction:column;gap:6px}.home-field label{font-size:12px;font-weight:700;color:#43566b}.home-field input,.home-field select,.home-field textarea{width:100%;min-height:43px;border:1px solid #d8e1e9;border-radius:6px;padding:10px 12px;background:#fff;color:#192638;font-size:13px}.home-field textarea{min-height:76px;resize:vertical}.home-help{font-size:11px;color:#8290a2;line-height:1.75}.home-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}.home-appliance-checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.home-appliance-checks .home-check{min-height:46px;align-items:center;padding:10px 12px;background:#fff}.home-check{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid #e2e8ef;border-radius:6px;background:#fbfcfd;color:#405368;font-size:12px;line-height:1.6;cursor:pointer}.home-check input{width:16px!important;min-width:16px!important;height:16px!important;min-height:16px!important;padding:0!important;margin:2px 0 0;flex:0 0 16px;accent-color:#477cae;appearance:auto;box-sizing:border-box}.home-appliance-checks .home-check{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0}.home-appliance-checks .home-check span{display:block;min-width:0;flex:1;overflow-wrap:anywhere}.home-guide{margin-top:11px;border:1px solid #e2e8ef;border-radius:6px;padding:12px 14px;background:#f8fafc}.home-guide summary{cursor:pointer;color:#315b80;font-size:12px;font-weight:700}.home-guide p{font-size:12px;color:#66798d;line-height:1.8;margin:10px 0 0}.home-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0}.home-btn{border:1px solid #d3dee8;border-radius:6px;padding:12px 17px;background:#fff;color:#24415c;font-weight:700;font-size:13px}.home-btn.primary{background:#183653;color:#fff;border-color:#183653}.home-btn:disabled{opacity:.45;cursor:not-allowed}.home-result{display:none}.home-result.show{display:block}.home-score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.home-score{border:1px solid #e0e7ee;background:#f8fafc;border-radius:7px;padding:15px}.home-score strong{display:block;font-size:25px;color:#173b5c}.home-score span{font-size:11px;color:#718397}.home-finding{border:1px solid #e1e7ed;border-left:4px solid #8aa7c2;border-radius:6px;padding:14px 15px;margin:10px 0;background:#fff}.home-finding.high{border-left-color:#bd7651}.home-finding.medium{border-left-color:#d1a64f}.home-finding h4{margin:0 0 6px;color:#243b53;font-size:14px}.home-finding p{margin:5px 0;color:#66798d;font-size:12px;line-height:1.8}.home-badge{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#eef2f6;color:#52677b;margin-bottom:6px}.home-badge.high{background:#f8ece7;color:#965132}.home-badge.medium{background:#fbf4e5;color:#8b6928}.home-table{width:100%;border-collapse:collapse;margin:10px 0}.home-table th,.home-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #e5ebf0;font-size:12px;vertical-align:top}.home-table th{background:#f6f8fa;color:#526579}.home-warning{background:#fff8e9;border-left:3px solid #d2a34a;padding:13px 15px;color:#725b2b;font-size:12px;line-height:1.85;margin:14px 0}.home-ok{background:#eff6f3;border-left:3px solid #6b9a81;padding:13px 15px;color:#416b55;font-size:12px;line-height:1.85;margin:14px 0}
+@media(max-width:650px){.home-insight-page{padding:25px 12px 60px}.home-insight-hero{padding:24px 20px}.home-card{padding:17px}.home-grid,.home-checks,.home-appliance-checks{grid-template-columns:1fr}.home-score-grid{grid-template-columns:1fr}.home-nav .home-btn{flex:1}}
+@media print{#homeInsightPage,.home-insight-page{display:none!important}}
+
 </style>
 </head>
 
@@ -606,12 +620,29 @@ footer{background:var(--navy);color:#9eafc2;padding:35px 24px;text-align:center;
       <div class="risk-center-grid" style="margin-top:18px">
         <button class="risk-category planned" type="button" disabled><h3>汽車保險</h3><p>車體損失、強制險、第三人責任、超額責任、乘客及駕駛人保障。</p><span class="risk-tag">AUTO INSURANCE · 規劃中</span></button>
         <button class="risk-category planned" type="button" disabled><h3>機車保險</h3><p>強制險、第三人責任、超額責任、駕駛人傷害及車輛相關風險。</p><span class="risk-tag">MOTORCYCLE · 規劃中</span></button>
-        <button class="risk-category planned" type="button" disabled><h3>住宅火災保險</h3><p>住宅建築物、室內裝潢、家庭財物及火災衍生損失等風險。</p><span class="risk-tag">HOME FIRE · 規劃中</span></button>
+        <button class="risk-category active" type="button" onclick="openHomeInsight()"><h3>住宅火災風險</h3><p>檢查全屋空間、電器、鋰電池、生活習慣、消防設備，並分析火災損失與保障缺口。</p><span class="risk-tag">HOME INSIGHT · 開始評估　↗</span></button>
         <button class="risk-category planned" type="button" disabled><h3>住宅地震保險</h3><p>地震造成住宅損害的保障範圍、承保條件與基本地震保險制度。</p><span class="risk-tag">EARTHQUAKE · 規劃中</span></button>
         <button class="risk-category active" type="button" onclick="enterTravelRisk()"><h3>旅平險／旅遊不便險</h3><p>依目的地、旅遊期間、活動及航班安排，檢視旅遊期間可能遇到的風險。</p><span class="risk-tag">TRAVEL INSIGHT · 進入分析　↗</span></button>
         <button class="risk-category planned" type="button" disabled><h3>個人意外與責任風險</h3><p>日常活動、運動休閒、第三人責任及其他意外事故風險。</p><span class="risk-tag">PERSONAL & LIABILITY · 規劃中</span></button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- HOME INSIGHT -->
+<section class="home-insight-page hidden" id="homeInsightPage">
+  <div class="home-insight-inner">
+    <button class="back-link" type="button" onclick="openRiskCenter()">← 返回風險分析類別</button>
+    <div class="home-insight-hero">
+      <div class="kicker">INSIGHT / RESIDENTIAL FIRE RISK RESEARCH</div>
+      <h1>HOME INSIGHT<br>住宅火災風險研究室</h1>
+      <p>從住宅條件、全屋空間、家庭設備與生活習慣出發，找出值得優先檢查的風險，再整理火災損失情境及住宅保險保障缺口。這是教育性自我檢視，不是消防檢查或理賠認定。</p>
+    </div>
+    <div class="home-step-meta"><span id="homeStepLabel">STEP 01 / 06</span><span id="homeStepName">住宅基本資料</span></div>
+    <div class="home-stepbar" id="homeStepbar"><span class="done"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div id="homeStepRoot"></div>
+    <div class="home-result" id="homeResult"></div>
+    <p class="small-note">請勿為了填答而拆卸插座、配電箱、設備外殼或接觸帶電部位。涉及內部線路、瓦斯、排氣及充電設備安裝的確認，請交由合格專業人員。</p>
   </div>
 </section>
 
@@ -983,7 +1014,7 @@ boot();draw();
 ================================================== */
 const pageIds=[
   "homePage","assessmentPage","questionPage","professionalPage","resultPage",
-  "personalityPage","personalityQuestionPage","personalityResultPage","simulationPage","riskCenterPage","travelPage","homeFooter"
+  "personalityPage","personalityQuestionPage","personalityResultPage","simulationPage","riskCenterPage","homeInsightPage","travelPage","homeFooter"
 ];
 const $=id=>document.getElementById(id);
 
@@ -1018,6 +1049,13 @@ function openRiskCenter(event){
 function enterTravelRisk(){
   hideMainPages();
   $("travelPage").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openHomeInsight(){
+  hideMainPages();
+  $("homeInsightPage").classList.remove("hidden");
+  homeStep=0;homeData={};homeRenderStep();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -3042,6 +3080,176 @@ function showComing(event,title,text){
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeModal();
 });
+
+
+/* =========================================================
+   HOME INSIGHT｜住宅火災風險與保障分析（第一階段可操作版）
+   本模組獨立運作，不修改原有保障評估、TRAVEL INSIGHT 或寄送流程。
+========================================================= */
+let homeStep=0;
+let homeData={};
+let homeLatestReport=null;
+const HOME_STEP_NAMES=["住宅基本資料","建築、逃生與消防","電力及家庭設備","全屋空間與生活習慣","電動車與鋰電池","財產及現有保障"];
+const HOME_OPTIONS={
+  homeType:[["公寓","公寓"],["大樓／華廈","大樓／華廈"],["透天厝","透天厝"],["其他","其他"]],
+  structure:[["RC","鋼筋混凝土 RC"],["SRC","鋼骨鋼筋混凝土 SRC"],["鋼構","鋼構"],["磚造／木造","磚造／木造"],["混合／其他","混合／其他"]],
+  occupancy:[["自住","自住"],["出租","出租"],["自住兼出租","自住兼出租"],["空置","空置"]],
+  wiringStatus:[["全屋更新且有紀錄","全屋更新且有紀錄"],["局部更新","局部更新"],["沒有更新紀錄","沒有更新紀錄"],["待專業人員確認","待專業人員確認"]],
+  extensionUse:[["沒有使用","沒有使用"],["單一延長線","單一延長線"],["多設備共用","多設備共用"],["多組延長線／串接","多組延長線／串接"]],
+  dryerType:[["電熱式","電熱式"],["熱泵式","熱泵式"],["瓦斯式","瓦斯式"],["其他／複合式","其他／複合式"]],
+  dryerLint:[["每次使用後清潔","每次使用後清潔"],["偶爾清潔","偶爾清潔"],["沒有固定清潔","沒有固定清潔"]],
+  waterHeater:[["屋外強制排氣式","屋外強制排氣式"],["屋內強制排氣式","屋內強制排氣式"],["屋外自然排氣／其他","屋外自然排氣／其他"],["電熱式","電熱式"]],
+  smokeAlarm:[["各樓層及適當位置均有","各樓層及適當位置均有"],["部分位置有","部分位置有"],["沒有安裝","沒有安裝"],["已安排安裝／待確認","已安排安裝／待確認"]],
+  extinguisher:[["每層或適當位置有配置","每層或適當位置有配置"],["只有一處","只有一處"],["沒有","沒有"]],
+  evType:[["沒有","沒有"],["電動汽車","電動汽車"],["電動機車","電動機車"],["電動自行車／電輔車","電動自行車／電輔車"],["兩種以上","兩種以上"]],
+  batteryCondition:[["外觀正常","外觀正常"],["曾異常發熱","曾異常發熱"],["膨脹、變形、異味或漏液","膨脹、變形、異味或漏液"],["曾摔落／撞擊","曾摔落／撞擊"]]
+};
+function homeEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function homeVal(k){return homeEsc(homeData[k]??"");}
+function homeField(k,label,type="text",opts=null,hint=""){
+  let control="";
+  if(type==="select") control=`<select data-home-key="${k}" ${["smoking","shrine","evType","homeType","smokeAlarm","extinguisher"].includes(k)?'onchange="homeCollect();homeRefreshConditional()"':""}><option value="">請選擇</option>${(opts||[]).map(([v,l])=>`<option value="${homeEsc(v)}" ${homeData[k]===v?"selected":""}>${homeEsc(l)}</option>`).join("")}</select>`;
+  else control=`<input data-home-key="${k}" type="${type}" value="${homeVal(k)}" ${type==="number"?'min="0" step="any"':''} placeholder="${type==="number"?"請填入數值":"請填寫"}">`;
+  return `<div class="home-field"><label>${label}</label>${control}${hint?`<div class="home-help">${hint}</div>`:""}</div>`;
+}
+function homeChecks(k,label,items,extraClass=""){return `<div class="home-field"><label>${label}</label><div class="home-checks ${extraClass}">${items.map(v=>`<label class="home-check"><input type="checkbox" data-home-group="${k}" onchange="homeCollect();homeRefreshConditional()" value="${homeEsc(v)}" ${(homeData[k]||[]).includes(v)?"checked":""}><span>${homeEsc(v)}</span></label>`).join("")}</div></div>`;}
+function homeGuide(title,body){return `<details class="home-guide"><summary>${title}｜查看查詢教學</summary><p>${body}</p></details>`;}
+function homePanel(title,desc,body){return `<section class="home-card"><h3>${title}</h3><p class="home-muted">${desc||""}</p>${body}</section>`;}
+function homeStepMarkup(){
+ const g=[];
+ if(homeStep===0){
+  g.push(homePanel("01｜住宅基本輪廓","先建立房屋條件。地址可只填縣市／行政區，不需要公開門牌。",`<div class="home-grid">${homeField("homeType","住宅類型","select",HOME_OPTIONS.homeType)}${homeField("structure","建築結構","select",HOME_OPTIONS.structure)}${homeField("buildYear","建築完工年份","number",null,"可參考權狀、建物謄本或買賣資料。")}${homeData.homeType!=="透天厝"?homeField("floor","住宅所在樓層","number"):""}${homeField("totalFloors","建築總樓層／地上樓層數","number")}${homeField("areaPing","室內／建物坪數","number")}${homeField("occupancy","住宅使用狀況","select",HOME_OPTIONS.occupancy)}${homeField("region","住宅所在縣市／行政區","text",null,"例如：新北市板橋區。暫不要求輸入完整門牌。")}</div>`));
+  g.push(homePanel("02｜家庭居住條件","用於分析夜間避難、家庭照顧與住宅使用情境。",`<div class="home-grid">${homeField("peopleCount","平時居住人數","number")}${homeField("bedroomCount","臥室數量","number")}${homeField("basement","是否有地下室","select",[["有","有"],["沒有","沒有"]])}${homeField("rooftopAdd","是否有頂樓加蓋／增建","select",[["有","有"],["沒有","沒有"],["不適用","不適用"]])}${homeField("dependents","家中是否有幼童、高齡者或行動不便者","select",[["有","有"],["沒有","沒有"]])}</div>`));
+ }else if(homeStep===1){
+  g.push(homePanel("03｜防火巷與建築周邊","防火巷、建築間隔及消防車通道是不同概念，不能只靠單一寬度判斷法規符合。",`<div class="home-grid">${homeField("alley","住宅旁是否有防火巷／建築間隔","select",[["有","有"],["沒有","沒有"],["不適用","不適用"]])}${homeField("alleyWidth","可查得的巷道／間隔寬度（公尺）","number",null,"請依現場可安全量測或建築圖面資料填寫；不要為了量測進入危險區域。")}${homeField("alleyBlocked","通道是否有堆物、停車或其他阻礙","select",[["有","有"],["沒有","沒有"],["部分時段有","部分時段有"]])}${homeField("fireTruckAccess","消防車是否容易接近建築物","select",[["容易","容易"],["有部分限制","有部分限制"],["明顯受限","明顯受限"],["尚待管理單位確認","尚待管理單位確認"]])}${homeField("stairsBlocked","樓梯間／公共走道是否堆放物品","select",[["有","有"],["沒有","沒有"],["部分區域有","部分區域有"]])}${["公寓","大樓／華廈"].includes(homeData.homeType)?homeField("fireDoor","公共區域防火門狀況","select",[["可正常關閉","可正常關閉"],["常被固定開啟／阻擋","常被固定開啟／阻擋"],["需要管理單位檢查","需要管理單位檢查"]]):""}</div>`));
+  g.push(homePanel("04｜住宅消防設備","請依設備實際安裝位置與維護狀態填寫。",`<div class="home-grid">${homeField("smokeAlarm","住宅用火災警報器","select",HOME_OPTIONS.smokeAlarm)}${homeField("extinguisher","滅火器配置","select",HOME_OPTIONS.extinguisher)}${["各樓層及適當位置均有","部分位置有"].includes(homeData.smokeAlarm)?homeField("alarmTest","警報器是否依說明測試","select",[["有定期測試","有定期測試"],["沒有固定測試","沒有固定測試"],["剛安裝／待測試","剛安裝／待測試"]]):""}${["每層或適當位置有配置","只有一處"].includes(homeData.extinguisher)?homeField("extinguisherExpiry","滅火器是否確認有效期限及壓力狀態","select",[["已確認","已確認"],["尚未確認","尚未確認"]]):""}</div>`));
+ }else if(homeStep===2){
+  g.push(homePanel("05｜全屋電線與用電環境","外皮印字可能是製造資訊，不等於全屋實際安裝或更新年份。",`<div class="home-grid">${homeField("wiringStatus","全屋電線更新紀錄","select",HOME_OPTIONS.wiringStatus)}${homeField("wireRenewYear","最近一次全屋／局部更新年份","number",null,"若只有局部更新，請在備註說明範圍。")}${homeField("wireMark","是否看過可安全接觸線材外皮上的印字","select",[["有","有"],["沒有","沒有"]])}${homeField("extensionUse","延長線使用情況","select",HOME_OPTIONS.extensionUse)}${homeField("sharedHighLoad","高耗電設備是否共用同一插座／電路","select",[["有","有"],["沒有","沒有"],["需電工確認","需電工確認"]])}${homeField("electricalSigns","是否曾有跳電、焦味、異常發熱或插座變色","select",[["曾發生","曾發生"],["沒有發生","沒有發生"]])}</div>${homeGuide("電線年份如何查","先查看既有、可安全看見的線材外皮印字，記錄製造商、規格及可能的製造資訊；再查找裝修合約、工程收據或詢問前屋主。印字不能證明全屋何時更新。不可拆插座、配電箱或碰觸裸露線路；需要確認內部線路時請由合格電工檢查。")}`));
+  g.push(homePanel("06｜大型家電盤點","勾選家中有的設備，後續只展開相關題目。此區採純文字清單，不使用圖片。",homeChecks("appliances","家中有哪些設備？",["冷氣","除濕機","烘衣機","洗衣機","電暖器／電熱毯","微波爐／烤箱","電磁爐／電陶爐","抽油煙機","瓦斯熱水器","電熱水器","太陽能逆變器／儲能設備","電動工具"],"home-appliance-checks")));
+  if((homeData.appliances||[]).includes("烘衣機"))g.push(homePanel("烘衣機專項","針對長時間運轉、棉絮清潔、排氣及電力配置進行檢視。",`<div class="home-grid">${homeField("dryerType","烘衣機種類","select",HOME_OPTIONS.dryerType)}${homeField("dryerLocation","烘衣機位置","select",[["陽台","陽台"],["洗衣間","洗衣間"],["浴室","浴室"],["室內其他位置","室內其他位置"]])}${homeField("dryerLint","每次使用後是否清潔棉絮濾網","select",HOME_OPTIONS.dryerLint)}${homeField("dryerVent","排氣管／通風狀況","select",[["依原廠要求設置且定期檢查","依原廠要求設置且定期檢查"],["曾有阻塞或排氣異常","曾有阻塞或排氣異常"],["熱泵式／無外排管","熱泵式／無外排管"],["尚待專業確認","尚待專業確認"]])}${homeField("dryerUnattended","是否常在睡眠或外出時運轉","select",[["經常","經常"],["偶爾","偶爾"],["不會","不會"]])}</div>`));
+  if((homeData.appliances||[]).includes("除濕機"))g.push(homePanel("除濕機專項","確認品牌型號、設備狀況及是否有官方安全公告。",`<div class="home-grid">${homeField("dehumidifierBrand","除濕機品牌及型號")}${homeField("dehumidifierYear","購買年份","number")}${homeField("dehumidifierRecall","是否查過型號召回／安全公告","select",[["已查詢，未發現符合公告","已查詢，未發現符合公告"],["已查詢，符合公告範圍","已查詢，符合公告範圍"],["尚未查詢","尚未查詢"]])}</div>`));
+ }else if(homeStep===3){
+  g.push(homePanel("07｜客廳風險","客廳常與出入口或主要動線相連，需同時看設備及逃生條件。",`<div class="home-grid">${homeField("livingExtension","電視櫃後方是否有多組延長線／插座共用","select",[["有","有"],["沒有","沒有"]])}${homeField("livingDust","電視櫃及電器周圍是否定期清潔","select",[["有固定清潔","有固定清潔"],["沒有固定清潔","沒有固定清潔"]])}${homeField("livingSmoking","是否有人在客廳吸菸","select",[["有","有"],["沒有","沒有"]])}${homeField("livingFlame","是否在客廳使用蚊香／蠟燭等明火","select",[["有","有"],["沒有","沒有"]])}${homeField("livingExit","客廳至大門的主要通道是否保持暢通","select",[["保持暢通","保持暢通"],["有物品可能阻礙","有物品可能阻礙"]])}</div>`));
+  g.push(homePanel("08｜廚房與燃氣設備","請依設備標示、安裝資料或合格人員檢查結果填寫。",`<div class="home-grid">${homeField("stoveType","主要爐具","select",[["瓦斯爐","瓦斯爐"],["電磁爐／電陶爐","電磁爐／電陶爐"],["兩者都有","兩者都有"],["其他／沒有","其他／沒有"]])}${homeField("stoveSafety","瓦斯爐是否有自動熄火等安全裝置","select",[["有","有"],["沒有","沒有"],["電磁爐／不適用","電磁爐／不適用"],["待查設備型號","待查設備型號"]])}${homeField("cookingUnattended","烹煮時是否曾離開現場","select",[["經常","經常"],["偶爾","偶爾"],["不會","不會"]])}${homeField("hoodClean","抽油煙機及濾網清潔情況","select",[["定期清潔","定期清潔"],["偶爾清潔","偶爾清潔"],["很少清潔","很少清潔"]])}${homeField("waterHeaterType","熱水器種類／排氣型式","select",HOME_OPTIONS.waterHeater)}${homeField("gasAlarm","瓦斯漏氣警報設備","select",[["有","有"],["沒有","沒有"],["電器設備／不適用","電器設備／不適用"]])}</div>`));
+  g.push(homePanel("09｜臥室、陽台及其他空間","選擇有的情境，系統會記錄位置與生活習慣。",`<div class="home-grid">${homeField("bedroomCharging","臥室是否在床鋪或衣物旁充電","select",[["有","有"],["沒有","沒有"]])}${homeField("heaterNearFabric","電暖器附近是否有窗簾、衣物或寢具","select",[["有","有"],["沒有","沒有"],["沒有電暖器","沒有電暖器"]])}${homeField("balconyStorage","陽台是否堆放紙箱、雜物或易燃物","select",[["有","有"],["沒有","沒有"]])}${homeField("storageCombustible","儲藏空間是否大量堆放紙箱或易燃物","select",[["有","有"],["沒有","沒有"],["沒有儲藏空間","沒有儲藏空間"]])}${homeField("atticWiring","天花板／頂樓空間是否有電線或電器設備","select",[["有","有"],["沒有","沒有"],["尚待確認","尚待確認"]])}</div>`));
+  g.push(homePanel("10｜吸菸習慣","先確認家中是否有人吸菸；沒有吸菸者即可略過後續題目。",`<div class="home-grid">${homeField("smoking","家中是否有人吸菸","select",[["有","有"],["沒有","沒有"]])}</div>`));
+  if(homeData.smoking==="有")g.push(homePanel("吸菸安全補充","聚焦吸菸位置、菸蒂處理及電子煙電池，不評價個人習慣。",`<div class="home-grid">${homeField("smokingPlace","主要吸菸位置","select",[["室內","室內"],["陽台","陽台"],["戶外","戶外"]])}${homeField("ashtray","是否使用穩固菸灰缸並確認完全熄滅","select",[["有","有"],["沒有","沒有"]])}${homeField("smokingFrequency","吸菸頻率","select",[["每天","每天"],["每週數次","每週數次"],["偶爾","偶爾"]])}${homeField("eCigarette","是否使用電子煙／加熱式菸品","select",[["有","有"],["沒有","沒有"]])}</div>`));
+  g.push(homePanel("11｜神明廳與祭祀安全","先確認家中是否設有神明廳或固定祭祀區。",`<div class="home-grid">${homeField("shrine","家中是否設有神明廳／祭祀區","select",[["有","有"],["沒有","沒有"]])}</div>`));
+  if(homeData.shrine==="有")g.push(homePanel("神明廳專項檢查","確認祭祀火源、神明燈、電力設備及周邊易燃物。",`<div class="home-grid">${homeField("shrineLocation","神明廳位置","select",[["客廳","客廳"],["獨立房間","獨立房間"],["頂樓／其他","頂樓／其他"]])}${homeField("incense","是否經常點香、蠟燭或燒金紙","select",[["有","有"],["沒有","沒有"]])}${homeField("incenseUnattended","燃燒中的香燭是否曾無人看管","select",[["曾經","曾經"],["不曾","不曾"],["沒有使用明火","沒有使用明火"]])}${homeField("shrineLight","神明燈是否長時間開啟","select",[["是","是"],["否","否"]])}${homeField("shrineElectrical","神明燈／設備是否使用延長線或多設備共用插座","select",[["有","有"],["沒有","沒有"]])}${homeField("shrineCombustible","香爐周圍是否有紙張、布料或木製易燃物","select",[["有","有"],["沒有","沒有"]])}</div>`));
+ }else if(homeStep===4){
+  g.push(homePanel("12｜電動車與充電設備","先選擇車輛類型；沒有電動車即可略過專項題目。",`<div class="home-grid">${homeField("evType","家中／社區是否有電動車","select",HOME_OPTIONS.evType)}</div>`));
+  if(homeData.evType&&homeData.evType!=="沒有")g.push(homePanel("電動車專項檢查","不同車型會有不同電池與充電方式，充電設備安裝及電路檢查應交由合格專業人員。",`<div class="home-grid">${homeField("evParking","主要停放位置","select",[["住宅室內／車庫","住宅室內／車庫"],["社區地下停車場","社區地下停車場"],["戶外","戶外"]])}${homeField("evCharging","充電方式","select",[["固定充電樁／壁掛式","固定充電樁／壁掛式"],["原廠充電設備","原廠充電設備"],["公共充電設施","公共充電設施"],["一般插座","一般插座"]])}${homeField("evInstall","充電設備是否由合格人員安裝並檢查","select",[["有相關紀錄","有相關紀錄"],["沒有紀錄","沒有紀錄"],["沒有固定充電設備","沒有固定充電設備"]])}${homeField("evCommunity","社區是否有充電管理規範／核准","select",[["有","有"],["沒有","沒有"],["獨棟／不適用","獨棟／不適用"]])}${homeField("evCircuit","是否有專用電路及適當保護裝置的檢查紀錄","select",[["有","有"],["沒有","沒有"],["待電氣專業人員確認","待電氣專業人員確認"]])}${homeField("evAbnormal","是否曾有充電異常、異味或異常發熱","select",[["曾發生","曾發生"],["沒有發生","沒有發生"]])}</div>`));
+  g.push(homePanel("12｜行動電源與家庭鋰電池","盤點行動電源、手機、筆電、相機、無人機、工具及車輛電池。",`<div class="home-grid">${homeField("powerBankCount","家中行動電源數量","number")}${homeField("batteryDevices","其他鋰電池設備","text",null,"例如手機、筆電、相機、無人機、電動工具電池。")}${homeField("batteryLocation","主要存放／充電位置","select",[["客廳／書房","客廳／書房"],["臥室／床邊","臥室／床邊"],["儲藏室","儲藏室"],["陽台／車庫","陽台／車庫"],["多處都有","多處都有"]])}${homeField("batteryCondition","是否有電池膨脹、變形、異味、漏液或異常發熱","select",HOME_OPTIONS.batteryCondition)}${homeField("batteryCharging","是否常在睡眠或外出時充電","select",[["經常","經常"],["偶爾","偶爾"],["不會","不會"]])}${homeField("batteryRecall","是否查過行動電源／電池型號安全公告","select",[["已查詢","已查詢"],["尚未查詢","尚未查詢"],["沒有可辨識型號","沒有可辨識型號"]])}</div>`));
+ }else if(homeStep===5){
+  g.push(homePanel("13｜住宅與家庭財產價值","請使用估算值即可；不需填寫個人證件或完整保單號碼。",`<div class="home-grid">${homeField("rebuildValue","建築物重建／修復估算金額（元）","number",null,"若沒有估算資料，可先向建築師、估價或相關專業人員確認。")}${homeField("decorValue","室內裝潢估算價值（元）","number")}${homeField("contentsValue","家具、家電及家庭動產估算價值（元）","number")}${homeField("otherAssets","其他重要家庭財產估算價值（元）","number")}</div>`));
+  g.push(homePanel("14｜目前住宅保險資料","先填保額或保障狀態；實際承保範圍仍須依保單條款確認。",`<div class="home-grid">${homeField("hasHomePolicy","目前是否有住宅火災保險","select",[["有","有"],["沒有","沒有"],["尚未確認","尚未確認"]])}${homeField("buildingCover","建築物目前保額（元）","number")}${homeField("contentsCover","家庭動產目前保額（元）","number")}${homeField("liabilityCover","住宅第三人責任相關保額（元）","number")}${homeField("earthquakeCover","是否有住宅地震基本保險","select",[["有","有"],["沒有","沒有"],["尚未確認","尚未確認"]])}${homeField("extraCover","是否有其他附加保障","select",[["有","有"],["沒有","沒有"],["尚未確認","尚未確認"]])}</div>`));
+ }
+ return g.join("");
+}
+function homeCollect(){
+ const root=$("homeStepRoot");if(!root)return;
+ root.querySelectorAll("[data-home-key]").forEach(el=>{homeData[el.dataset.homeKey]=el.value;});
+ const groups={};root.querySelectorAll("[data-home-group]").forEach(el=>{const k=el.dataset.homeGroup;(groups[k]??=[]);if(el.checked)groups[k].push(el.value);});
+ Object.entries(groups).forEach(([k,v])=>homeData[k]=v);
+}
+function homeRefreshConditional(){
+ if(homeData.homeType==="透天厝")delete homeData.floor;
+ if(!["各樓層及適當位置均有","部分位置有"].includes(homeData.smokeAlarm))delete homeData.alarmTest;
+ if(!["每層或適當位置有配置","只有一處"].includes(homeData.extinguisher))delete homeData.extinguisherExpiry;
+ if(!["公寓","大樓／華廈"].includes(homeData.homeType))delete homeData.fireDoor;
+ const y=window.scrollY;homeRenderStep();setTimeout(()=>window.scrollTo(0,y),0);
+}
+function homeRenderStep(){
+ const root=$("homeStepRoot");if(!root)return;
+ $("homeStepLabel").textContent=`STEP ${String(homeStep+1).padStart(2,"0")} / 06`;
+ $("homeStepName").textContent=HOME_STEP_NAMES[homeStep];
+ $("homeStepbar").innerHTML=HOME_STEP_NAMES.map((_,i)=>`<span class="${i<=homeStep?"done":""}"></span>`).join("");
+ root.innerHTML=homeStepMarkup()+`<div class="home-nav"><button class="home-btn" type="button" onclick="homePrev()" ${homeStep===0?"disabled":""}>← 上一步</button><button class="home-btn primary" type="button" onclick="homeNext()">${homeStep===5?"產生住宅風險分析 →":"下一步 →"}</button></div>`;
+ $("homeResult").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});
+}
+function homePrev(){homeCollect();if(homeStep>0){homeStep--;homeRenderStep();}}
+function homeNext(){homeCollect();if(homeStep<5){homeStep++;homeRenderStep();return;}homeLatestReport=homeAnalyze(homeData);homeRenderResult(homeLatestReport);}
+function homeFinding(level,title,detail,action,group){return {level,title,detail,action,group};}
+function homeAnalyze(d){
+ const f=[];
+ const add=(cond,level,title,detail,action,group)=>{if(cond)f.push(homeFinding(level,title,detail,action,group));};
+ add(d.electricalSigns==="曾發生","high","曾出現用電異常","填答顯示曾發生跳電、焦味、異常發熱或插座變色。","停止使用出現異常的設備，避免自行拆修，請合格電工檢查線路與設備。","電力");
+ add(d.extensionUse==="多組延長線／串接","high","延長線多組使用或串接","多組延長線或串接情況值得優先檢查。","避免延長線串接及超出額定負載；請依設備規格及專業建議調整固定插座與電路。","電力");
+ add(d.sharedHighLoad==="有","medium","高耗電設備共用插座／電路","多台高耗電設備共用可能造成電路負載問題。","請合格電工確認電路容量、配線及保護裝置，不要自行改接。","電力");
+ add(d.wiringStatus==="沒有更新紀錄"||d.wiringStatus==="待專業人員確認","medium","全屋電線更新狀況尚未確認","目前沒有足以確認全屋線路更新時間的紀錄。","查找裝修合約、工程收據或詢問前屋主；需要檢查內部線路時由合格電工確認。","電力");
+ add(d.dryerLint==="偶爾清潔"||d.dryerLint==="沒有固定清潔","medium","烘衣機棉絮濾網清潔頻率不足","棉絮累積可能影響設備散熱與排氣。","依原廠說明清潔棉絮濾網，並安排排氣路徑及設備保養檢查。","家電");
+ add(d.dryerVent==="曾有阻塞或排氣異常"||d.dryerVent==="尚待專業確認","medium","烘衣機排氣／通風需要確認","填答顯示曾有排氣異常或尚待確認。","依烘衣機類型及原廠安裝規範，由專業人員確認排氣、散熱及安裝條件。","家電");
+ add(d.dryerUnattended==="經常","medium","烘衣機常在睡眠或外出時運轉","長時間運轉且無人留意時，較難及早發現異常。","優先安排在有人能留意的時段使用，並依原廠安全說明操作。","家電");
+ add(d.dehumidifierRecall==="符合公告範圍","high","除濕機可能符合安全公告／召回範圍","需依公告所列品牌、型號及批次進一步核對。","停止依賴未確認設備安全狀態，立即依主管機關或製造商公告確認處置方式。","家電");
+ add(d.smokeAlarm==="沒有安裝","high","住宅未安裝住宅用火災警報器","目前填答未配置住宅用火災警報器。","依住宅格局與主管機關建議，於適當位置設置並定期測試。","消防設備");
+ add(d.smokeAlarm==="部分位置有","medium","住宅警報器配置可能不完整","目前只有部分位置有警報器。","檢查各樓層及臥室附近配置，依設備說明與消防機關建議補足。","消防設備");
+ add(d.stairsBlocked==="有"||d.stairsBlocked==="部分區域有","high","公共走道／樓梯間有阻礙物","逃生通道若堆放物品，可能影響通行及避難。","請管理單位協助保持公共逃生通道暢通。","逃生");
+ add(d.alleyBlocked==="有"||d.alleyBlocked==="部分時段有","medium","建築周邊通道有阻礙","通道占用可能影響人員通行或消防救災接近。","確認通道用途及管理規範，必要時向管理單位或主管機關反映。","逃生");
+ add(d.fireTruckAccess==="明顯受限","medium","消防車接近建築物可能受限","填答顯示消防車通行條件明顯受限。","向管委會或地方消防單位了解建築周邊消防救災動線。","逃生");
+ add(d.cookingUnattended==="經常"||d.cookingUnattended==="偶爾","high","烹煮時可能離開現場","烹調期間離開現場可能延誤發現異常。","烹煮時留在現場並留意爐火；離開前先確認火源已安全關閉。","廚房");
+ add(d.hoodClean==="很少清潔","medium","抽油煙機清潔頻率偏低","油垢可能增加廚房火源管理的負擔。","依設備說明定期清潔濾網及集油部位。","廚房");
+ add(d.livingFlame==="有"||d.incenseUnattended==="曾經","high","客廳／祭祀區有明火無人看管情況","蚊香、蠟燭、香燭等明火若無人看管，會增加火源管理風險。","明火使用期間應有人留意，遠離窗簾、紙張及其他易燃物；離開前確認已安全熄滅。","生活習慣");
+ add(d.smoking==="有"&&d.smokingPlace==="室內","medium","住宅室內吸菸","室內吸菸與家具、寢具及菸蒂處理方式需要一起檢視。","避免在床上或沙發吸菸，使用穩固菸灰缸並確認完全熄滅後再處理。","生活習慣");
+ add(d.ashtray==="沒有"&&d.smoking==="有","medium","菸蒂處理方式需要改善","目前未使用穩固菸灰缸或未確認熄滅。","使用穩固、不易燃的菸灰缸，確認完全熄滅後再處理，勿直接投入垃圾桶。","生活習慣");
+ add(d.shrineElectrical==="有","medium","神明廳燈具／設備使用延長線或共用插座","長時間使用的燈具及電器應確認電源配置。","請確認設備規格及插座負載；若有發熱、異味或線路疑慮，交由合格電工檢查。","神明廳");
+ add(d.shrineCombustible==="有","medium","祭祀火源周圍有易燃物","香爐及燭火周圍的紙張、布料及木製物品需要留意。","保持香爐及明火周圍淨空，使用期間有人看管，離開前確認火源已安全熄滅。","神明廳");
+ add(d.evAbnormal==="曾發生","high","電動車充電曾出現異常","充電異常、異味或發熱需要停止使用並檢查。","停止使用可疑充電設備，請合格電氣專業人員及原廠服務單位檢查。","電動車");
+ add(d.evCircuit==="待電氣專業人員確認"||d.evCircuit==="沒有","medium","電動車充電電路及保護裝置尚待確認","目前缺少專用電路及保護裝置的確認資料。","請合格電氣專業人員檢查充電設備、電路容量及保護裝置，不自行改接。","電動車");
+ add(d.batteryCondition==="膨脹、變形、異味或漏液","high","鋰電池出現外觀或氣味異常","這類異常不應繼續使用或充電。","停止使用及充電，不要擠壓、拆解或自行修理，依地方環保／消防單位或製造商安全指引處理。","鋰電池");
+ add(d.batteryCondition==="曾異常發熱","high","鋰電池曾有異常發熱","異常發熱需要確認電池、充電器及設備狀況。","停止使用可疑設備，待冷卻並依製造商或合格維修單位指引檢查。","鋰電池");
+ add(d.batteryLocation==="臥室／床邊","medium","鋰電池主要在臥室／床邊存放或充電","床鋪、寢具及衣物等可燃物可能增加設備異常時的風險。","改在乾燥、通風、遠離易燃物且符合製造商要求的位置存放與充電。","鋰電池");
+ add(d.batteryCharging==="經常","medium","鋰電池常在睡眠或外出時充電","無人留意時較難及早發現充電異常。","避免在睡眠或外出時充電，使用符合規格的充電器並依產品說明操作。","鋰電池");
+ add(d.evInstall==="沒有紀錄"&&d.evType!=="沒有","medium","電動車充電設備缺少安裝／檢查紀錄","目前無法確認固定充電設備的安裝及檢查狀態。","請合格電氣專業人員確認充電設備、專用電路、保護裝置及社區管理要求。","電動車");
+ add(d.heaterNearFabric==="有","medium","電暖器附近有窗簾、衣物或寢具","取暖設備與可燃物距離需要留意。","依產品說明保持安全距離，避免覆蓋設備或在旁邊晾掛衣物。","家電");
+ add(d.livingExit==="有物品可能阻礙","high","客廳至大門的主要動線可能受阻","客廳常與住宅出入口相連，動線受阻會影響避難。","保持通往出口的通道暢通，避免家具、紙箱及雜物阻擋。","逃生");
+ add(d.fireDoor==="常被固定開啟／阻擋","medium","公共防火門可能無法正常關閉","防火門被固定開啟或阻擋，可能影響其防煙防火功能。","通知管理單位檢查並恢復正常關閉功能，不自行改裝門體。","逃生");
+ const high=f.filter(x=>x.level==="high").length,medium=f.filter(x=>x.level==="medium").length;
+ const score=Math.max(0,100-high*12-medium*6);
+ const numOrNull=v=>v===undefined||v===null||String(v).trim()===""?null:Number(v);
+ const rebuild=numOrNull(d.rebuildValue),decor=numOrNull(d.decorValue),contents=numOrNull(d.contentsValue);
+ const buildingCover=numOrNull(d.buildingCover),contentsCover=numOrNull(d.contentsCover),liabilityCover=numOrNull(d.liabilityCover);
+ const sum=(a,b)=>a===null||b===null?null:Math.max(0,a-b);
+ return {date:new Date().toLocaleDateString("zh-TW"),data:{...d},findings:f,high,medium,score,rebuild,decor,contents,buildingCover,contentsCover,liabilityCover,gaps:{building:sum(rebuild,buildingCover),contents:sum(contents,contentsCover)},level:high?"優先改善項目":medium?"有待改善項目":"目前未觸發明確警示",scenarios:[{name:"局部空間受損情境",building:(rebuild||0)*.05,decor:(decor||0)*.10,contents:(contents||0)*.05,note:"示意假設：建築 5%、裝潢 10%、動產 5%"},{name:"室內重大火災情境",building:(rebuild||0)*.20,decor:(decor||0)*.40,contents:(contents||0)*.30,note:"示意假設：建築 20%、裝潢 40%、動產 30%"},{name:"建築重大損害情境",building:(rebuild||0)*.60,decor:(decor||0)*.75,contents:(contents||0)*.60,note:"示意假設：建築 60%、裝潢 75%、動產 60%"}]};
+}
+function homeMoney(v){return Number(v||0).toLocaleString("zh-TW",{maximumFractionDigits:0});}
+function homeMaybeMoney(v){return v===null||v===undefined?"資料不足，未計算":homeMoney(v);}
+function homeRenderResult(r){
+ const root=$("homeResult");root.classList.add("show");$("homeStepRoot").innerHTML="";$("homeStepbar").innerHTML=HOME_STEP_NAMES.map(()=>`<span class="done"></span>`).join("");$("homeStepLabel").textContent="ANALYSIS COMPLETE";$("homeStepName").textContent="住宅風險分析結果";
+ const findings=r.findings.length?r.findings.map(x=>`<article class="home-finding ${x.level}"><span class="home-badge ${x.level}">${x.level==="high"?"優先處理":"建議改善"}｜${homeEsc(x.group)}</span><h4>${homeEsc(x.title)}</h4><p>${homeEsc(x.detail)}</p><p><strong>建議：</strong>${homeEsc(x.action)}</p></article>`).join(""):`<div class="home-ok">依目前填答，尚未觸發已設定的明確警示。這不代表住宅沒有風險，也不等於通過消防檢查。</div>`;
+ const scenarios=r.scenarios.map(x=>`<tr><td><strong>${x.name}</strong><br><span class="home-muted">${x.note}</span></td><td>${homeMoney(x.building+x.decor+x.contents)} 元</td></tr>`).join("");
+ root.innerHTML=`<section class="home-card"><h3>HOME INSIGHT｜住宅風險摘要</h3><p class="home-muted">報告日期：${r.date}。此分數是 INSIGHT 依本版規則建立的教育性檢視指標，不是火災機率、官方評鑑或法規合格判定。</p><div class="home-score-grid"><div class="home-score"><strong>${r.score}/100</strong><span>住宅風險檢視指標</span></div><div class="home-score"><strong>${r.high}</strong><span>優先處理項目</span></div><div class="home-score"><strong>${r.medium}</strong><span>建議改善項目</span></div></div><p><strong>目前結論：</strong>${r.level}</p></section>
+ <section class="home-card"><h3>一、優先風險與改善建議</h3>${findings}</section>
+ <section class="home-card"><h3>二、火災損失情境模擬</h3><p class="home-muted">以下依使用者填入的建築、裝潢及動產價值，套用明確列出的示意損失比例。比例只是情境假設，並非統計預測、實際損害或理賠金額。</p><table class="home-table"><thead><tr><th>情境／假設</th><th>示意損失合計</th></tr></thead><tbody>${scenarios}</tbody></table><p class="home-muted">建築估值：${homeMaybeMoney(r.rebuild)} 元；裝潢估值：${homeMaybeMoney(r.decor)} 元；家庭動產估值：${homeMaybeMoney(r.contents)} 元。未填寫的資產不會被當成零價值。</p></section>
+ <section class="home-card"><h3>三、現有保障與初步缺口</h3><table class="home-table"><thead><tr><th>項目</th><th>估算價值／目前保額</th><th>初步差額</th></tr></thead><tbody><tr><td>建築物</td><td>${homeMaybeMoney(r.rebuild)}／${homeMaybeMoney(r.buildingCover)} 元</td><td>${homeMaybeMoney(r.gaps.building)} 元</td></tr><tr><td>家庭動產</td><td>${homeMaybeMoney(r.contents)}／${homeMaybeMoney(r.contentsCover)} 元</td><td>${homeMaybeMoney(r.gaps.contents)} 元</td></tr><tr><td>第三人責任</td><td>目前填寫 ${homeMaybeMoney(r.liabilityCover)} 元</td><td>需依住宅責任情境及保單條款另行核對</td></tr></tbody></table><p class="home-muted">這只是金額差額初篩，不代表保單實際承保範圍。住宅火險可能涉及重置成本、保險價額、共保／不足額保險、承保標的及除外責任，不能只用保額相減認定理賠缺口。</p></section>
+ <section class="home-card"><h3>四、下一步檢查清單</h3><ol class="home-muted"><li>先處理所有「優先處理」項目。</li><li>需要檢查內部線路、燃氣、排氣或充電設備時，安排合格專業人員確認。</li><li>查核住宅用火災警報器、滅火器及公共區域消防設備。</li><li>取得現有住宅火險保單，逐項確認建築物、動產、責任及附加保障。</li></ol></section>
+ <div class="home-warning"><strong>重要限制：</strong>本報告依使用者填答與簡化規則產生，不能取代消防安全檢查、建築／電氣／燃氣專業檢查、保險公司核保或理賠認定。電動車、鋰電池、家電等是否承保，必須依實際保單條款與財產歸屬確認。</div>
+ <div class="home-nav"><button class="home-btn" type="button" onclick="homeStep=5;homeRenderStep()">← 修改資料</button><button class="home-btn primary" type="button" onclick="downloadHomeInsightPDF()">下載 HOME INSIGHT PDF</button><button class="home-btn" type="button" onclick="openRiskCenter()">返回風險分析中心</button></div>`;
+ root.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function downloadHomeInsightPDF(){
+ if(!homeLatestReport){showModal("尚未產生分析","請先完成住宅問卷並產生分析報告。");return;}
+ try{
+  const r=homeLatestReport,W=1240,H=1754,M=90,CW=W-M*2,FOOT=110,pages=[];let canvas,ctx,y=0,first=true;
+  const C={navy:"#10243a",navy2:"#173b5c",blue:"#2f6ea5",ink:"#26384b",muted:"#6b7c8f",line:"#dfe6ee",soft:"#f1f5f9",warn:"#fff8e8"};
+  const font=(size,bold=false)=>`${bold?"700":"400"} ${size}px "Noto Sans TC","Microsoft JhengHei",Arial,sans-serif`;
+  const wrap=(text,size,bold,max)=>{ctx.font=font(size,bold);let out=[];String(text??"").split("\n").forEach(par=>{let line="";for(const ch of [...par]){if(ctx.measureText(line+ch).width>max&&line){out.push(line);line=ch;}else line+=ch;}out.push(line||" ");});return out;};
+  const txt=(t,x,yy,size=22,bold=false,color=C.ink)=>{ctx.font=font(size,bold);ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText(String(t??""),x,yy);};
+  const newPage=()=>{canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);if(first){const gr=ctx.createLinearGradient(0,0,W,0);gr.addColorStop(0,C.navy);gr.addColorStop(1,C.navy2);ctx.fillStyle=gr;ctx.fillRect(0,0,W,290);txt("INSIGHT｜保障研究所",M,100,32,true,"#fff");txt("HOME INSIGHT · RESIDENTIAL FIRE RISK REPORT",M,150,21,false,"#b8cce0");txt("住宅火災風險與保障分析",M,225,42,true,"#fff");txt(`報告日期：${r.date}`,M,265,19,false,"#d4e2ef");y=350;first=false;}else{ctx.fillStyle=C.navy;ctx.fillRect(0,0,W,82);txt("INSIGHT｜HOME INSIGHT",M,54,25,true,"#fff");y=135;}};
+  const ensure=h=>{if(y+h>H-FOOT){pages.push(canvas);newPage();}};
+  const heading=t=>{ensure(90);y+=12;ctx.fillStyle=C.blue;ctx.fillRect(M,y-25,8,36);txt(t,M+24,y,28,true,C.navy2);ctx.fillStyle=C.line;ctx.fillRect(M,y+17,CW,2);y+=62;};
+  const para=t=>{wrap(t,20,false,CW).forEach(line=>{ensure(32);txt(line,M,y,20,false,C.muted);y+=31;});y+=8;};
+  const row=(a,b)=>{const lines=wrap(b,19,false,CW-300),h=Math.max(54,lines.length*29+18);ensure(h);ctx.fillStyle="#f8fafc";ctx.fillRect(M,y,CW,h);txt(a,M+15,y+34,19,true,C.muted);lines.forEach((line,i)=>txt(line,M+300,y+34+i*29,19,false,C.ink));y+=h+2;};
+  newPage();heading("一、住宅基本資料");
+  [["住宅類型",r.data.homeType],["建築結構",r.data.structure],["建築完工年份",r.data.buildYear],[r.data.homeType==="透天厝"?"地上樓層數":"所在樓層／總樓層",r.data.homeType==="透天厝"?(r.data.totalFloors||"未填"):`${r.data.floor||"未填"}／${r.data.totalFloors||"未填"}`],["住宅坪數",r.data.areaPing],["住宅區域",r.data.region],["使用狀況",r.data.occupancy],["居住人數",r.data.peopleCount]].forEach(x=>row(x[0],x[1]||"未提供"));
+  heading("二、風險檢視摘要");row("風險檢視指標",`${r.score}/100（INSIGHT 教育性規則指標，非官方評鑑或火災機率）`);row("優先處理項目",String(r.high));row("建議改善項目",String(r.medium));
+  heading("三、風險發現與改善建議");if(!r.findings.length)para("依目前填答，尚未觸發本版規則中的明確警示；不代表住宅沒有風險。");r.findings.forEach(x=>{ensure(120);para(`${x.level==="high"?"【優先處理】":"【建議改善】"}${x.title}\n${x.detail}\n改善建議：${x.action}`);});
+  heading("四、火災損失情境模擬");para("以下是以填入資產價值套用示意比例的假設情境，不是統計預測或理賠金額。未填寫的資產欄位不會被當成零價值，因此結果可能只是部分資產的示意合計。");r.scenarios.forEach(x=>row(x.name,`${homeMoney(x.building+x.decor+x.contents)} 元；${x.note}`));
+  heading("五、現有保障與初步差額");row("建築物",`估算 ${homeMaybeMoney(r.rebuild)} 元；目前保額 ${homeMaybeMoney(r.buildingCover)} 元；初步差額 ${homeMaybeMoney(r.gaps.building)} 元`);row("家庭動產",`估算 ${homeMaybeMoney(r.contents)} 元；目前保額 ${homeMaybeMoney(r.contentsCover)} 元；初步差額 ${homeMaybeMoney(r.gaps.contents)} 元`);row("第三人責任",`目前填寫 ${homeMaybeMoney(r.liabilityCover)} 元；需依實際責任情境及條款核對`);
+  heading("六、重要限制與查證事項");para("本報告依使用者填答及簡化規則產生，不能取代消防安全檢查、建築／電氣／燃氣專業檢查、保險公司核保或理賠認定。外皮印字的製造資訊不等於全屋電線更新年份。電動車、鋰電池、家電及充電設備是否承保，應依保單條款、承保標的及財產歸屬確認。未填資料不視為安全。若設備出現膨脹、變形、異味、漏液或異常發熱，應停止使用及充電，不自行拆解，並依安全指引處理。");
+  pages.push(canvas);const images=[];for(const pg of pages)images.push(await canvasToJpegBytes(pg,.9));const blob=assessmentPdfBlob(images);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`INSIGHT_HOME_${new Date().toISOString().slice(0,10)}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }catch(error){console.error("HOME INSIGHT PDF 產生失敗",error);showModal("PDF 產生失敗",(error?.message||"未知錯誤")+"。請使用最新版 Chrome 或 Edge 再試；原有保障評估與旅平險 PDF 不受影響。");}
+}
+
 </script>
 
 </body>
