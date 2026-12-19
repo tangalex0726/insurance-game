@@ -1,7 +1,7 @@
 {
  "source": "衛生福利部疾病管制署－國際旅遊疫情建議等級表",
  "sourceUrl": "https://data.gov.tw/dataset/10567",
- "updatedAt": "2026-12-19 07:42",
+ "updatedAt": "2026-12-20 07:00",
  "count": 112,
  "alerts": [
   {
@@ -78,6 +78,12 @@
      "name": "M痘",
      "level": 1,
      "effective": "2025-05-08",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "中東呼吸症候群冠狀病毒感染症",
+     "level": 1,
+     "effective": "2026-12-19",
      "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
     },
     {
