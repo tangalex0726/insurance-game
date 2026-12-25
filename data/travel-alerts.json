@@ -1,7 +1,7 @@
 {
  "source": "衛生福利部疾病管制署－國際旅遊疫情建議等級表",
  "sourceUrl": "https://data.gov.tw/dataset/10567",
- "updatedAt": "2026-12-24 08:19",
+ "updatedAt": "2026-12-25 08:13",
  "count": 112,
  "alerts": [
   {
@@ -409,6 +409,20 @@
    ]
   },
   {
+   "iso": "DE",
+   "zh": "德國",
+   "en": "Germany",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 2,
+     "effective": "2025-03-05",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
    "iso": "LK",
    "zh": "斯里蘭卡",
    "en": "Sri Lanka",
@@ -488,6 +502,26 @@
      "name": "麻疹",
      "level": 1,
      "effective": "2026-02-03",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "SA",
+   "zh": "沙烏地阿拉伯",
+   "en": "Saudi Arabia",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 2,
+     "effective": "2025-03-05",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    },
+    {
+     "name": "麻疹",
+     "level": 1,
+     "effective": "2025-07-08",
      "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
     }
    ]
@@ -754,6 +788,20 @@
      "name": "麻疹",
      "level": 1,
      "effective": "2025-10-28",
+     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
+    }
+   ]
+  },
+  {
+   "iso": "ES",
+   "zh": "西班牙",
+   "en": "Spain",
+   "level": 2,
+   "diseases": [
+    {
+     "name": "M痘",
+     "level": 2,
+     "effective": "2025-03-05",
      "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
     }
    ]
@@ -1653,20 +1701,6 @@
    ]
   },
   {
-   "iso": "DE",
-   "zh": "德國",
-   "en": "Germany",
-   "level": 1,
-   "diseases": [
-    {
-     "name": "M痘",
-     "level": 1,
-     "effective": "2025-03-05",
-     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    }
-   ]
-  },
-  {
    "iso": "MA",
    "zh": "摩洛哥",
    "en": "Morocco",
@@ -1758,26 +1792,6 @@
      "name": "屈公病",
      "level": 1,
      "effective": "2025-10-21",
-     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    }
-   ]
-  },
-  {
-   "iso": "SA",
-   "zh": "沙烏地阿拉伯",
-   "en": "Saudi Arabia",
-   "level": 1,
-   "diseases": [
-    {
-     "name": "M痘",
-     "level": 1,
-     "effective": "2025-03-05",
-     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    },
-    {
-     "name": "麻疹",
-     "level": 1,
-     "effective": "2025-07-08",
      "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
     }
    ]
@@ -2140,20 +2154,6 @@
      "name": "屈公病",
      "level": 1,
      "effective": "2026-02-24",
-     "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
-    }
-   ]
-  },
-  {
-   "iso": "ES",
-   "zh": "西班牙",
-   "en": "Spain",
-   "level": 1,
-   "diseases": [
-    {
-     "name": "M痘",
-     "level": 1,
-     "effective": "2025-03-05",
      "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
     }
    ]
