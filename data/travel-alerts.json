@@ -1,7 +1,7 @@
 {
  "source": "衛生福利部疾病管制署－國際旅遊疫情建議等級表",
  "sourceUrl": "https://data.gov.tw/dataset/10567",
- "updatedAt": "2026-12-29 10:57",
+ "updatedAt": "2026-12-30 09:20",
  "count": 112,
  "alerts": [
   {
@@ -71,7 +71,7 @@
     {
      "name": "新型A型流感",
      "level": 2,
-     "effective": "2026-12-04",
+     "effective": "2026-12-29",
      "web": "https://www.cdc.gov.tw/InternationalEpidemicLevel/Index/NlUwZUNvckRWQ09CbDJkRVFjaExjUT09"
     },
     {
